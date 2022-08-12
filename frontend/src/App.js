@@ -11,7 +11,6 @@ import UserIcon from '@mui/icons-material/Group';
 
 import { InfrastructureList } from './infrastructure';
 import { LandingPage } from './LandingPage';
-import { Example } from "./example";
 
 const dataProvider = jsonServerProvider('http://localhost:8000');
 const ReactAdmin = () => {

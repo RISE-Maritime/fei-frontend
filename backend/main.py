@@ -26,9 +26,45 @@ async def root():
 
 {"name": "Thing 1", "type": "hydrogen"}
 dummy_infrastructure = [
-    {"id": 1, "name": "Thing 1", "type": "hydrogen"},
-    {"id": 2, "name": "Thing 2", "type": "hydrogen"},
-    {"id": 3, "name": "Thing 3", "type": "hydrogen"},
+    {
+        "id": 1,
+        "name": "Thing 1",
+        "type": "hydrogen",
+        "geom": {
+            "type": "Feature",
+            "properties": {},
+            "geometry": {
+                "type": "Point",
+                "coordinates": [11.578216552734375, 57.70267973009526],
+            },
+        },
+    },
+    {
+        "id": 2,
+        "name": "Thing 3",
+        "type": "hydrogen",
+        "geom": {
+            "type": "Feature",
+            "properties": {},
+            "geometry": {
+                "type": "Point",
+                "coordinates": [11.5878216552734375, 57.70267973009526],
+            },
+        },
+    },
+    {
+        "id": 3,
+        "name": "Thing 3",
+        "type": "hydrogen",
+        "geom": {
+            "type": "Feature",
+            "properties": {},
+            "geometry": {
+                "type": "Point",
+                "coordinates": [11.578216552734375, 57.72267973009526],
+            },
+        },
+    },
 ]
 
 
