@@ -1,19 +1,21 @@
 import * as React from "react"
 import axios from "axios"
 import Box from '@mui/material/Box'
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import Paper from '@mui/material/Paper';
 
-import Map, {NavigationControl} from 'react-map-gl';
-import {MapboxOverlay, MapboxOverlayProps} from '@deck.gl/mapbox/typed';
+import Map from 'react-map-gl';
+import {MapboxOverlay} from '@deck.gl/mapbox/typed';
 import {useControl} from 'react-map-gl';
 
 import {IconLayer} from '@deck.gl/layers';
-import {ScatterplotLayer} from '@deck.gl/layers/typed';
 
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 import DARK from './dark.json';
-
 
 const fetchInfrastructure = async () => {
   const {data} = await axios("http://localhost:8000/infrastructure?_end=100&_order=asc&_start=0&_sort=name")
@@ -60,20 +62,46 @@ const data = [
   }
 ]
 
+function renderTooltip(info) {
+  const {object, x, y} = info;
+
+  if (info.objects) {
+    return (
+      <div className="tooltip interactive" style={{left: x, top: y}}>
+        {info.objects.map(({name, year, mass, class: meteorClass}) => {
+          return (
+            <div key={name}>
+              <h5>{name}</h5>
+              <div>Year: {year || 'unknown'}</div>
+              <div>Class: {meteorClass}</div>
+              <div>Mass: {mass}g</div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  if (!object) {
+    return null;
+  }
+
+  return object.cluster ? (
+    <div className="tooltip" style={{left: x, top: y}}>
+      {object.point_count} records
+    </div>
+  ) : (
+    <div className="tooltip" style={{left: x, top: y}}>
+      {object.name} {object.year ? `(${object.year})` : ''}
+    </div>
+  );
+}
+
+
+
 function FeiMap() {
 
-  const scatterplotLayer = new ScatterplotLayer({
-    id: 'my-scatterplot',
-    data: [
-      {position: [
-        11.578216552734375,
-        57.70267973009526
-      ], size: 300}
-    ],
-    getPosition: d => d.position,
-    getRadius: d => d.size,
-    getFillColor: [255, 0, 0]
-  });
+  const [hoverInfo, setHoverInfo] = React.useState({})
 
   const layer = new IconLayer({
     id: 'icon-layer',
@@ -84,24 +112,36 @@ function FeiMap() {
     iconAtlas: 'https://raw.githubusercontent.com/visgl/deck.gl-data/master/website/icon-atlas.png',
     iconMapping: ICON_MAPPING,
     getIcon: d => 'marker',
-
     sizeScale: 15,
     getPosition: d => d.coordinates,
-    getSize: d => 5,
-    getColor: d => [Math.sqrt(d.exits), 140, 0]
+    getSize: d => 2.5,
+    getColor: d => [66,179,245],
+    onHover: info => setHoverInfo(info),  
+    onClick: info => console.log(info)
   });
 
-  return <Box position="absolute" height="99%" width="99%" zIndex={-100}>
-    <Map mapLib={maplibregl} mapStyle={DARK} initialViewState={{
-          latitude: 57.68477776430862,
-          longitude: 11.846957404275882,
-          zoom: 10,
-          pitch: 0,
-      }}>
-        <DeckGLOverlay  layers={[scatterplotLayer, layer]} />
-        <NavigationControl />
-    </Map>
-  </Box>;
+  return <>
+    <Box sx={{position: 'fixed', zIndex:-100, width:'100%', height:'100%'}}>
+      <Map mapLib={maplibregl} mapStyle={DARK} initialViewState={{
+            latitude: 57.68477776430862,
+            longitude: 11.846957404275882,
+            zoom: 10,
+            pitch: 0,
+        }}>
+          <DeckGLOverlay  layers={[layer]} />
+      </Map>
+    </Box>;
+    {hoverInfo.object && <Box sx={{top:hoverInfo.y, left:hoverInfo.x, position:'fixed',zIndex:9}}>
+        <Card>
+          <CardContent>
+            <Typography variant="h5" component="div">
+              {hoverInfo.object.name}
+            </Typography>
+          </CardContent>
+
+        </Card>
+    </Box>}
+  </>
 }
 
 /*
