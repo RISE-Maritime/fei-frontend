@@ -133,10 +133,11 @@ const DescriptionDrawer = () => {
 const LandingPage = () => {
   
   const setInfrastructure = useSetRecoilState(infrastructureAtom)
-  const { isLoading, isError, data, error } = useQuery(['todos'], async ()=>{
-    const {data} = await axios("http://localhost:8000/infrastructure")
+  const { isLoading, isError, data, error } = useQuery(['all_infrastructure'], async ()=>{
+    const {data} = await axios("http://localhost:8000/all_infrastructure")
     return data
   })
+
   React.useEffect(()=>{
     setInfrastructure(data)
   },[data, setInfrastructure])

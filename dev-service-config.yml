@@ -1,0 +1,28 @@
+## Dynamic configuration
+http:
+  routers:
+    to-webapp:
+      service: webapp
+      rule: "Host(`localhost`)"
+
+    to-api:
+      service: api
+      middlewares:
+        - "strip-api"
+      rule: "Host(`localhost`) && PathPrefix(`/api`)"
+
+  middlewares:
+    strip-api:
+      stripPrefix:
+        prefixes:
+          - "/api"
+
+  services:
+    webapp:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:3000"
+    api:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:8000"

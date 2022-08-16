@@ -9,7 +9,8 @@ import jsonServerProvider from 'ra-data-json-server';
 import {
   BrowserRouter,
   Routes, 
-  Route
+  Route,
+  useLocation
 } from 'react-router-dom';
 import UserIcon from '@mui/icons-material/Group';
 
@@ -17,7 +18,20 @@ import UserIcon from '@mui/icons-material/Group';
 import { InfrastructureList } from './infrastructure';
 import LandingPage from './LandingPage';
 
-const dataProvider = jsonServerProvider('http://localhost:8000');
+
+function NoMatch() {
+  let location = useLocation();
+
+  return (
+    <div>
+      <h3>
+        No match for <code>{location.pathname}</code>
+      </h3>
+    </div>
+  );
+}
+
+const dataProvider = jsonServerProvider(window.location.protocol + "//" + window.location.host + '/api');
 const ReactAdmin = () => {
   return (
     <Admin basename="/admin" dataProvider={dataProvider}>
@@ -35,6 +49,7 @@ const App = () => (
       <Routes>
         <Route path="/admin/*" element={<ReactAdmin />} />
         <Route path="/" element={<LandingPage />} />
+        <Route path="*" element={<NoMatch />} />
       </Routes>
     </BrowserRouter>
     </QueryClientProvider>
