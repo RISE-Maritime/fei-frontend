@@ -1,252 +1,164 @@
 import * as React from "react"
 import axios from "axios"
 import Box from '@mui/material/Box'
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
+import Drawer from '@mui/material/Drawer'
+import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography';
-import Paper from '@mui/material/Paper';
+import CloseIcon from '@mui/icons-material/Close';
+import IconButton from '@mui/material/IconButton'
 
-import Map from 'react-map-gl';
-import {MapboxOverlay} from '@deck.gl/mapbox/typed';
-import {useControl} from 'react-map-gl';
+import Map, {Marker, GeolocateControl} from 'react-map-gl';
 
-import {IconLayer} from '@deck.gl/layers';
+
+import {atom, selector, useRecoilState, useRecoilValue, useSetRecoilState} from 'recoil'
 
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
+import Pin from './pin';
+
 import DARK from './dark.json';
 
-const fetchInfrastructure = async () => {
-  const {data} = await axios("http://localhost:8000/infrastructure?_end=100&_order=asc&_start=0&_sort=name")
-  return data
-}
+import {useQuery} from '@tanstack/react-query'
 
+
+const chosenInfrastructureIndexAtom = atom({
+  key: 'chosen-infrastructure-index-atom',
+  default: null
+})
+
+const infrastructureAtom = atom ({
+  key: 'infrastructure-atom',
+  default: []
+})
+
+const chosenInfrastructureAtom = selector({
+  key: 'chosen-infrastructure',
+  get: ({get}) => {
+    const infrastructure = get(infrastructureAtom)
+    const chosenInfrastructureIndex = get(chosenInfrastructureIndexAtom)
+    if (infrastructure && chosenInfrastructureIndex !== null) {
+      return infrastructure[chosenInfrastructureIndex]
+    } else {
+      return null
+    }
+  }
+})
+
+/*
 // DeckGLOverlay is necessary to use DeckGL with react-map-gl v7
 // see: https://deck.gl/docs/api-reference/mapbox/mapbox-overlay
 function DeckGLOverlay(props) {
-  const overlay = useControl(() => new MapboxOverlay(props));
+  const overlay = useControl(() => new MapboxOverlay({interleaved:false,...props}));
   overlay.setProps(props);
   return null;
 }
+*/
 
 
-const ICON_MAPPING = {
-  marker: {x: 0, y: 0, width: 128, height: 128, mask: true}
-};
+const NewMap = ({infrastructure}) => {
 
-const data = [
-  {
-    name: 'Thing 1',
-    exits: 1000,
-    coordinates: [
-      11.578216552734375,
-      57.70267973009526
-    ]
-  },
-  {
-    name: 'Thing 2',
-    exits: 2000,
-    coordinates: [
-      11.588216552734375,
-      57.70267973009526
-    ]
-  },
-  {
-    name: 'Thing 3',
-    exits: 3000,
-    coordinates: [
-      11.578216552734375,
-      57.75267973009526
-    ]
-  }
-]
+  const [chosenInfrastructureIndex, setChosenInfrastructureIndex] = useRecoilState(chosenInfrastructureIndexAtom)
 
-function renderTooltip(info) {
-  const {object, x, y} = info;
-
-  if (info.objects) {
-    return (
-      <div className="tooltip interactive" style={{left: x, top: y}}>
-        {info.objects.map(({name, year, mass, class: meteorClass}) => {
-          return (
-            <div key={name}>
-              <h5>{name}</h5>
-              <div>Year: {year || 'unknown'}</div>
-              <div>Class: {meteorClass}</div>
-              <div>Mass: {mass}g</div>
-            </div>
-          );
-        })}
-      </div>
-    );
-  }
-
-  if (!object) {
-    return null;
-  }
-
-  return object.cluster ? (
-    <div className="tooltip" style={{left: x, top: y}}>
-      {object.point_count} records
-    </div>
-  ) : (
-    <div className="tooltip" style={{left: x, top: y}}>
-      {object.name} {object.year ? `(${object.year})` : ''}
-    </div>
+  const pins = React.useMemo(
+    () =>
+      infrastructure.map((elem, index) => {
+        return <Marker
+          key={`marker-${index}`}
+          longitude={elem.longitude}
+          latitude={elem.latitude}
+          anchor="bottom"
+          onClick={e => {
+            setChosenInfrastructureIndex(index)
+          }}
+        >
+          <Pin size={index === chosenInfrastructureIndex ? 30 : 20} />
+        </Marker>
+    }),
+    [infrastructure, setChosenInfrastructureIndex, chosenInfrastructureIndex]
   );
-}
 
-
-
-function FeiMap() {
-
-  const [hoverInfo, setHoverInfo] = React.useState({})
-
-  const layer = new IconLayer({
-    id: 'icon-layer',
-    data,
-    pickable: true,
-    // iconAtlas and iconMapping are required
-    // getIcon: return a string
-    iconAtlas: 'https://raw.githubusercontent.com/visgl/deck.gl-data/master/website/icon-atlas.png',
-    iconMapping: ICON_MAPPING,
-    getIcon: d => 'marker',
-    sizeScale: 15,
-    getPosition: d => d.coordinates,
-    getSize: d => 2.5,
-    getColor: d => [66,179,245],
-    onHover: info => setHoverInfo(info),  
-    onClick: info => console.log(info)
-  });
-
-  return <>
-    <Box sx={{position: 'fixed', zIndex:-100, width:'100%', height:'100%'}}>
+  return <Box sx={{position: 'fixed', zIndex:-100, width:'100%', height:'100%'}}>
       <Map mapLib={maplibregl} mapStyle={DARK} initialViewState={{
             latitude: 57.68477776430862,
             longitude: 11.846957404275882,
             zoom: 10,
             pitch: 0,
         }}>
-          <DeckGLOverlay  layers={[layer]} />
+          <GeolocateControl position="top-left" />
+          {pins}
       </Map>
-    </Box>;
-    {hoverInfo.object && <Box sx={{top:hoverInfo.y, left:hoverInfo.x, position:'fixed',zIndex:9}}>
-        <Card>
-          <CardContent>
-            <Typography variant="h5" component="div">
-              {hoverInfo.object.name}
-            </Typography>
-          </CardContent>
-
-        </Card>
-    </Box>}
-  </>
+    </Box>
 }
 
-/*
-async function fetchFromAPI() {
-    const {data} = await axios("http://localhost:8000/infrastructure?_end=100&_order=asc&_start=0&_sort=name")
-    return data
-}
+const DescriptionDrawer = () => {
+  const [open, setOpen] = React.useState(false)
+  const setChosenInfrastructureIndex = useSetRecoilState(chosenInfrastructureIndexAtom)
+  const chosenInfrastructure = useRecoilValue(chosenInfrastructureAtom)
 
-const infrastructure = () => {
-    
-    const {isLoading, isError, data, error} = useQuery(['infrastructure'], fetchFromAPI)
-    if (isLoading) {
-        console.log("Loading ...")
+  // Open when a infrastructure is chosen
+  React.useEffect(()=>{
+    console.log(chosenInfrastructure)
+    if (chosenInfrastructure) {
+      setOpen(true)
     }
-    console.log(data)
-    if (isError) {
-        console.log("Error:" + error)
-    }
+  },[chosenInfrastructure])
 
-    return data
-    
-}
-
-
-
-const testInfrastructure = {
-      "name": "blue",
-      "exits": 3233,
-       "coordinates": 
-              [
-                11.578216552734375,
-                57.70267973009526
-              ]
-      }
-  
-const layerStyle = {
-  id: 'point',
-  type: 'circle',
-  paint: {
-    'circle-radius': 10,
-    'circle-color': '#007cbf'
+  const handleDrawerClose = () => {
+    setOpen(false)
+    setChosenInfrastructureIndex(null)
   }
-};
 
-
-const Chart = () => {
-
-    const [viewstate, setViewState] = React.useState({
-      key: 'viewstate_state',
-      default: {
-          latitude: 57.68477776430862,
-          longitude: 11.846957404275882,
-          zoom: 13,
-          pitch: 0,
-      }
-    })
-    const [infrastructure, setInfrastructure] = React.useState(null)
-    React.useEffect(() => {
-      console.log("fetching ...")
-      fetchInfrastructure().then(infrastructure => {
-        console.log(infrastructure)
-        setInfrastructure(infrastructure)}).catch(err => console.log(err))
-    },[])
-
-    const layer = new IconLayer({
-      id: 'icon-layer',
-      testInfrastructure,
-      pickable: true,
-      // iconAtlas and iconMapping are required
-      // getIcon: return a string
-      iconAtlas: 'https://raw.githubusercontent.com/visgl/deck.gl-data/master/website/icon-atlas.png',
-      iconMapping: ICON_MAPPING,
-      getIcon: d => 'marker',
-  
-      sizeScale: 15,
-      getPosition: d => d.coordinates,
-      getSize: d => 5,
-      getColor: d => [Math.sqrt(d.exits), 140, 0]
-    });
-
-    return <Box>
-      <DeckGL
-
-            layers={layer}
-            viewState={viewstate}
-            onViewStateChange={e => setViewState(e.viewState)}      
-        >
-        <Map mapLib={maplibregl} mapStyle={DARK} />
-        </DeckGL>
-    </Box>
+  return (
+    <Drawer  anchor="left" open={open} variant="persistent">
+      <Box sx={{minWidth:200, padding:'10px'}}>
+        <Typography sx={{ fontSize: 16 }} color="text.primary" gutterBottom>Description</Typography>
+        <IconButton size="small" onClick={handleDrawerClose} sx={{position:'absolute', right:'1px', top:'4px'}}>
+          <CloseIcon />
+        </IconButton>
+      </Box>
+      <Divider />
+      <Box sx={{padding:'10px'}}>
+        {
+          chosenInfrastructure && <Box>
+            <Typography>{chosenInfrastructure.name}</Typography>
+            <Typography>{chosenInfrastructure.capacity}</Typography>
+          </Box>
+      }</Box>
+    </Drawer>
+  )
 }
 
-*/
 
-/*
-<DeckGL
-            layers={layers}
-            viewState={viewstate}
-            onViewStateChange={e => setViewState(e.viewState)}      
-        >
-        <Map mapLib={maplibregl} mapStyle={DARK} />
-        </DeckGL>
-    </Box>
-*/
+const LandingPage = () => {
+  
+  const setInfrastructure = useSetRecoilState(infrastructureAtom)
+  const { isLoading, isError, data, error } = useQuery(['todos'], async ()=>{
+    const {data} = await axios("http://localhost:8000/infrastructure")
+    return data
+  })
+  React.useEffect(()=>{
+    setInfrastructure(data)
+  },[data, setInfrastructure])
 
-export const LandingPage = () => (  
+  if (isLoading) {
+    return <h1>Loading ...</h1>
+  }
+  if (isError) {
+    return <h1>Error: {error}</h1>
+  }
+  
+  
+  return <>
+    <NewMap infrastructure={data}/>
+    <DescriptionDrawer />
+  </>
+  /*
+  return (<>
   <FeiMap />
-)
+  <DescriptionDrawer />
+  </>)
+  */
+}
+
+export default LandingPage

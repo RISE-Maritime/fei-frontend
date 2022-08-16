@@ -1,5 +1,10 @@
 import * as React from "react";
 import {Admin, Resource} from 'react-admin';
+import {RecoilRoot} from 'recoil';
+import {
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query'
 import jsonServerProvider from 'ra-data-json-server';
 import {
   BrowserRouter,
@@ -10,7 +15,7 @@ import UserIcon from '@mui/icons-material/Group';
 
 
 import { InfrastructureList } from './infrastructure';
-import { LandingPage } from './LandingPage';
+import LandingPage from './LandingPage';
 
 const dataProvider = jsonServerProvider('http://localhost:8000');
 const ReactAdmin = () => {
@@ -21,14 +26,19 @@ const ReactAdmin = () => {
   )
 };
 
+const queryClient = new QueryClient()
 
 const App = () => (
-  <BrowserRouter>
-    <Routes>
-      <Route path="/admin/*" element={<ReactAdmin />} />
-      <Route path="/" element={<LandingPage />} />
-    </Routes>
-  </BrowserRouter>
+  <RecoilRoot>
+    <QueryClientProvider client={queryClient}>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/admin/*" element={<ReactAdmin />} />
+        <Route path="/" element={<LandingPage />} />
+      </Routes>
+    </BrowserRouter>
+    </QueryClientProvider>
+  </RecoilRoot>
 )
 
 
