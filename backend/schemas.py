@@ -5,12 +5,12 @@ from pydantic import BaseModel
 from typing import Optional
 
 
-class Infrastructure(BaseModel):
+class InfrastructureCreate(BaseModel):
     name: str
     capacity: int
     operational: bool
     public: bool
-    operational_from: int
+    operational_from_year: int
     latitude: float
     longitude: float
     type: str
@@ -18,3 +18,10 @@ class Infrastructure(BaseModel):
     email: Optional[str]
     website: Optional[str]
     telephone: Optional[str]
+
+    class Config:
+        orm_mode = True
+
+
+class Infrastructure(InfrastructureCreate):
+    approved: bool

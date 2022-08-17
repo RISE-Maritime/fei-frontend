@@ -15,7 +15,7 @@ import {
 import UserIcon from '@mui/icons-material/Group';
 
 
-import { InfrastructureList } from './infrastructure';
+import { InfrastructureList, InfrastructureEdit, InfrastructureCreate } from './infrastructure';
 import LandingPage from './LandingPage';
 
 
@@ -35,7 +35,7 @@ const dataProvider = jsonServerProvider(window.location.protocol + "//" + window
 const ReactAdmin = () => {
   return (
     <Admin basename="/admin" dataProvider={dataProvider}>
-      <Resource name="infrastructure" list={InfrastructureList} icon={UserIcon}/> : null
+      <Resource name="infrastructure" list={InfrastructureList} icon={UserIcon} edit={InfrastructureEdit} create={InfrastructureCreate}/> : null
     </Admin>
   )
 };
