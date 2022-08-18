@@ -12,7 +12,7 @@ import Map, {Marker, GeolocateControl} from 'react-map-gl';
 
 import {atom, selector, useRecoilState, useRecoilValue, useSetRecoilState} from 'recoil'
 
-import maplibregl from 'maplibre-gl';
+//import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 import Pin from './pin';
@@ -21,7 +21,13 @@ import DARK from './dark.json';
 
 import {useQuery} from '@tanstack/react-query'
 
+// Solution to "Uncaught ReferenceError: y is not defined" 
+// Sauce: https://bytemeta.vip/repo/maplibre/maplibre-gl-js/issues/1011?page=2
+// eslint-disable-next-line import/no-webpack-loader-syntax
+import maplibregl from '!maplibre-gl';      // ! is important here
+import maplibreglWorker from 'maplibre-gl/dist/maplibre-gl-csp-worker';
 
+maplibregl.workerClass = maplibreglWorker;
 const chosenInfrastructureIndexAtom = atom({
   key: 'chosen-infrastructure-index-atom',
   default: null
@@ -78,6 +84,7 @@ const NewMap = ({infrastructure}) => {
     [infrastructure, setChosenInfrastructureIndex, chosenInfrastructureIndex]
   );
 
+  
   return <Box sx={{position: 'fixed', zIndex:-100, width:'100%', height:'100%'}}>
       <Map mapLib={maplibregl} mapStyle={DARK} initialViewState={{
             latitude: 57.68477776430862,
@@ -166,6 +173,8 @@ const LandingPage = () => {
     const {data} = await axios(window.location.protocol + "//" + window.location.host + "/api/approved_infrastructure")
     return data
   })
+
+  console.log(data)
 
   React.useEffect(()=>{
     setInfrastructure(data)

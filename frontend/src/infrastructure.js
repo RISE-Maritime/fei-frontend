@@ -1,5 +1,5 @@
 import * as React from "react";
-import { List, Edit, Create, NullableBooleanInput, required, SelectInput, useRecordContext, choices, SimpleForm, Datagrid, regex, email, TextField, NumberField, UrlField, BooleanField, EmailField, NumberInput, TextInput, BooleanInput, minValue, maxValue, minLength, maxLength } from 'react-admin';
+import { List, Edit, Create, required, SelectInput, useRecordContext, choices, SimpleForm, Datagrid, regex, email, TextField, NumberField, UrlField, BooleanField, EmailField, NumberInput, TextInput, BooleanInput, minValue, maxValue, minLength, maxLength } from 'react-admin';
 import { useWatch } from 'react-hook-form';
 
 const types = ['hydrogen', 'electricity']
@@ -78,7 +78,7 @@ export const InfrastructureEdit = () => (
             <TextInput disabled source="name" validate={validateName}/>
             <NumberInput source="capacity" validate={validateCapacity}/>
             <BooleanInput source="operational" validate={required("Mandatory input.")}/>
-            <BooleanInput source="public" validate={required("Mandatory input.")}/>>
+            <BooleanInput source="public" validate={required("Mandatory input.")}/>
             <NumberInput source="operational_from_year" validate={validateOperationalFrom} />
             <NumberInput source="latitude" validate={validateCoordinate}/>
             <NumberInput source="longitude" validate={validateCoordinate}/>

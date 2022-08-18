@@ -4,10 +4,13 @@ services:
   traefik:
     image: traefik:v2.7
     command: 
-      - "--api.insecure=true"
+      - "--log.level=DEBUG"
       - "--providers.docker=true"
-      - "--providers.docker.exposedbydefault=false"
+      - "--api.dashboard=true"
+      - "--api.insecure=true"
+      - "--providers.docker.exposedbydefault=true"
       - "--entrypoints.web.address=:80"
+      - "--entrypoints.web-secure.address=:443"
     ports:
       - "80:80"
       - "443:443"
@@ -15,28 +18,28 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 
-  fei-frontend:
+  frontend:
     restart: unless-stopped
     build:
       context: ./
       dockerfile: Dockerfile-frontend
     labels:
-      - traefik.http.routers.fei-frontend.rule=Host(`/`)
+      - "traefik.http.routers.fei-frontend.rule=Host(`localhost`)"
       - traefik.http.services.fei-frontend.loadbalancer.server.port=80
 
-  fei-backend:
+  backend:
     restart: unless-stopped
     build:
       context: ./
       dockerfile: Dockerfile-backend
     labels:
-      - traefik.http.routers.fei-frontend.rule=Host(`/`) && PathPrefix(`/api`)
+      - "traefik.http.routers.fei-backend.rule=Host(`localhost`) && PathPrefix(`/api`)"
       - traefik.http.middlewares.strip-api.stripprefix.prefixes=/api
-      - traefik.http.routers.fei-frontend.middlewares=strip-api
-      - traefik.http.services.fei-frontend.loadbalancer.server.port=80
+      - traefik.http.routers.fei-backend.middlewares=strip-api
+      - traefik.http.services.fei-backend.loadbalancer.server.port=80
     environment:
       - HOST=http://localhost
-      - DATABASE_URL=postgresql://admin:password@localhost:5432/fei
+      - DATABASE_URL=postgresql://admin:password@database:5432/fei
       - ADMIN_USER_PASSWORD=password
   
   database:

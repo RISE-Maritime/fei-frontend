@@ -23,12 +23,24 @@ jobs:
           username: ${{ secrets.DOCKER_USER }}
           password: ${{ secrets.DOCKER_PASSWORD }}
       -
-        name: Build and Push
+        name: Build and Push Fei-Frontend
         uses: docker/build-push-action@v2
         with:
           push: true
           platforms: linux/amd64
-          tags: docker-registry.mo.ri.se/fakecdis:latest
+          tags: docker-registry.mo.ri.se/fei-frontend:latest
+          file: {context}/Dockerfile-frontend
+          secrets: |
+            "user=${{ secrets.PYPI_USER }}"
+            "password=${{ secrets.PYPI_PASSWORD}}"
+      -
+        name: Build and Push Fei-Backend
+        uses: docker/build-push-action@v2
+        with:
+          push: true
+          platforms: linux/amd64
+          tags: docker-registry.mo.ri.se/fei-backend:latest
+          file: {context}/Dockerfile-frontend
           secrets: |
             "user=${{ secrets.PYPI_USER }}"
             "password=${{ secrets.PYPI_PASSWORD}}"
