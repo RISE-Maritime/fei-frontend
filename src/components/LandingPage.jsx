@@ -4,51 +4,26 @@ import Divider from "@mui/material/Divider"
 import Drawer from "@mui/material/Drawer"
 import IconButton from "@mui/material/IconButton"
 import Typography from "@mui/material/Typography"
-import axios from "axios"
+import { useQuery } from "@tanstack/react-query"
+import "maplibre-gl/dist/maplibre-gl.css"
 import * as React from "react"
 import Map, { GeolocateControl, Marker } from "react-map-gl"
-import Pin from "./Pin"
-import {
-  atom,
-  selector,
-  useRecoilState,
-  useRecoilValue,
-  useSetRecoilState,
-} from "recoil"
-//import maplibregl from 'maplibre-gl';
-import "maplibre-gl/dist/maplibre-gl.css"
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil"
 import DARK from "../dark.json"
-import { useQuery } from "@tanstack/react-query"
+import Pin from "./Pin"
 
 // Solution to "Uncaught ReferenceError: y is not defined"
 // Sauce: https://bytemeta.vip/repo/maplibre/maplibre-gl-js/issues/1011?page=2
 // eslint-disable-next-line import/no-webpack-loader-syntax
 import maplibregl from "!maplibre-gl" // ! is important here
 import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
+import {
+  chosenInfrastructureAtom,
+  chosenInfrastructureIndexAtom,
+  infrastructureAtom,
+} from "../recoil/atoms"
 
 maplibregl.workerClass = maplibreglWorker
-const chosenInfrastructureIndexAtom = atom({
-  key: "chosen-infrastructure-index-atom",
-  default: null,
-})
-
-const infrastructureAtom = atom({
-  key: "infrastructure-atom",
-  default: [],
-})
-
-const chosenInfrastructureAtom = selector({
-  key: "chosen-infrastructure",
-  get: ({ get }) => {
-    const infrastructure = get(infrastructureAtom)
-    const chosenInfrastructureIndex = get(chosenInfrastructureIndexAtom)
-    if (infrastructure && chosenInfrastructureIndex !== null) {
-      return infrastructure[chosenInfrastructureIndex]
-    } else {
-      return null
-    }
-  },
-})
 
 /*
 // DeckGLOverlay is necessary to use DeckGL with react-map-gl v7
@@ -215,17 +190,10 @@ const LandingPage = () => {
   const { isLoading, isError, data, error } = useQuery(
     ["all_infrastructure"],
     async () => {
-      const { data } = await axios(
-        window.location.protocol +
-          "//" +
-          window.location.host +
-          "/api/approved_infrastructure"
-      )
-      return data
+      const response = await fetch("/api/approved_infrastructure")
+      return response.json()
     }
   )
-
-  console.log(data)
 
   React.useEffect(() => {
     setInfrastructure(data)
