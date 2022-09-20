@@ -1,3 +1,4 @@
+import { styled } from "@mui/material"
 import { useQuery } from "@tanstack/react-query"
 import "maplibre-gl/dist/maplibre-gl.css"
 import * as React from "react"
@@ -5,6 +6,12 @@ import { useSetRecoilState } from "recoil"
 import { infrastructureState } from "../recoil/atoms"
 import InfrastructureInsight from "./InfrastructureInsight"
 import Map from "./Map"
+import TabPanel from "./TabPanel"
+
+const Container = styled("div")`
+  position: relative;
+  height: 100vh;
+`
 
 const LandingPage = () => {
   const setInfrastructure = useSetRecoilState(infrastructureState)
@@ -25,10 +32,11 @@ const LandingPage = () => {
   }
 
   return (
-    <>
+    <Container>
+      <TabPanel />
       <Map infrastructure={data} />
       <InfrastructureInsight />
-    </>
+    </Container>
   )
 }
 
