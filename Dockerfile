@@ -2,17 +2,17 @@
 FROM node:14 as builder
 
 # Build the frontend application
-WORKDIR /frontend
-COPY frontend/package.json .
-COPY frontend/src ./src
-COPY frontend/public ./public
+WORKDIR /.
+COPY package.json .
+COPY src ./src
+COPY public ./public
 RUN npm install
 RUN npm run build
 
 # EXTERNAL STAGE
 FROM nginx:stable-alpine
 
-COPY --from=builder /frontend/build /usr/share/nginx/html
+COPY --from=builder /build /usr/share/nginx/html
 
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d
