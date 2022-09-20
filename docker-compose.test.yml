@@ -26,12 +26,3 @@ services:
     labels:
       - "traefik.http.routers.fei-frontend.rule=Host(`localhost`)"
       - traefik.http.services.fei-frontend.loadbalancer.server.port=80
-
-  database:
-    image: "postgres:14.0-alpine"
-    ports:
-      - 5432:5432
-    environment:
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=password
-      - POSTGRES_DB=fei
