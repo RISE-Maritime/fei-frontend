@@ -2,7 +2,7 @@ import { useMemo } from "react"
 import MapGL, { GeolocateControl, Marker } from "react-map-gl"
 import { useRecoilState } from "recoil"
 import Box from "@mui/material/Box"
-import { chosenInfrastructureIndexAtom } from "../../recoil/atoms"
+import { selectedInfrastructureIndexState } from "../../recoil/atoms"
 import DARK from "./dark.json"
 
 // Solution to "Uncaught ReferenceError: y is not defined"
@@ -25,7 +25,7 @@ function DeckGLOverlay(props) {
 export default function Map({ infrastructure }) {
   console.log({ iL: infrastructure?.length })
   const [chosenInfrastructureIndex, setChosenInfrastructureIndex] =
-    useRecoilState(chosenInfrastructureIndexAtom)
+    useRecoilState(selectedInfrastructureIndexState)
 
   const pins = useMemo(
     () =>

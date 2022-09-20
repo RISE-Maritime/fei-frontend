@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
 import { useRecoilValue, useSetRecoilState } from "recoil"
 import {
-  chosenInfrastructureAtom,
-  chosenInfrastructureIndexAtom,
+  selectedInfrastructureState,
+  selectedInfrastructureIndexState,
 } from "../recoil/atoms"
 import { Drawer, Box, Divider, IconButton, Typography } from "@mui/material"
 import CloseIcon from "@mui/icons-material/Close"
@@ -10,9 +10,9 @@ import CloseIcon from "@mui/icons-material/Close"
 export default function DescriptionDrawer({}) {
   const [open, setOpen] = useState(false)
   const setChosenInfrastructureIndex = useSetRecoilState(
-    chosenInfrastructureIndexAtom
+    selectedInfrastructureIndexState
   )
-  const chosenInfrastructure = useRecoilValue(chosenInfrastructureAtom)
+  const chosenInfrastructure = useRecoilValue(selectedInfrastructureState)
 
   // Open when a infrastructure is chosen
   useEffect(() => {

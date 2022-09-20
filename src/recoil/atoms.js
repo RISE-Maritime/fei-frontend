@@ -1,20 +1,20 @@
 import { atom, selector } from "recoil"
 
-export const chosenInfrastructureIndexAtom = atom({
+export const selectedInfrastructureIndexState = atom({
   key: "chosen-infrastructure-index-atom",
   default: null,
 })
 
-export const infrastructureAtom = atom({
+export const infrastructureState = atom({
   key: "infrastructure-atom",
   default: [],
 })
 
-export const chosenInfrastructureAtom = selector({
+export const selectedInfrastructureState = selector({
   key: "chosen-infrastructure",
   get: ({ get }) => {
-    const infrastructure = get(infrastructureAtom)
-    const chosenInfrastructureIndex = get(chosenInfrastructureIndexAtom)
+    const infrastructure = get(infrastructureState)
+    const chosenInfrastructureIndex = get(selectedInfrastructureIndexState)
     if (infrastructure && chosenInfrastructureIndex !== null) {
       return infrastructure[chosenInfrastructureIndex]
     } else {

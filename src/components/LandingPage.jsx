@@ -2,12 +2,12 @@ import { useQuery } from "@tanstack/react-query"
 import "maplibre-gl/dist/maplibre-gl.css"
 import * as React from "react"
 import { useSetRecoilState } from "recoil"
-import { infrastructureAtom } from "../recoil/atoms"
+import { infrastructureState } from "../recoil/atoms"
 import InfrastructureInsight from "./InfrastructureInsight"
 import Map from "./Map"
 
 const LandingPage = () => {
-  const setInfrastructure = useSetRecoilState(infrastructureAtom)
+  const setInfrastructure = useSetRecoilState(infrastructureState)
   const { isLoading, isError, data, error } = useQuery(
     ["all_infrastructure"],
     () => fetch("/api/approved_infrastructure").then(res => res.json())
