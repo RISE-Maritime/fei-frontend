@@ -12,8 +12,10 @@ const Container = styled(Paper)`
   position: absolute;
   top: 3em;
   left: 10px;
+  max-width: 20%;
   background-color: white;
   padding: 1em;
+  z-index: 10;
 `
 
 const AccordionContainer = styled("div")`
@@ -21,7 +23,7 @@ const AccordionContainer = styled("div")`
 `
 
 const FilterAccordion = ({ title, children }) => (
-  <Accordion>
+  <Accordion elevation={3}>
     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
       <Typography>{title}</Typography>
     </AccordionSummary>
@@ -46,9 +48,9 @@ export default function TabPanel({}) {
           <Typography>1 + 1 = vätgas</Typography>
         </FilterAccordion>
       </AccordionContainer>
-      <Typography>
-        {"Copyright © RISE "} {new Date().getFullYear()} Future Energy
-        Infrastructure v0.0.1
+      <Typography variant="caption">
+        Copyright © <a href="https://ri.se">RISE</a> {new Date().getFullYear()}{" "}
+        FEI v0.0.1
       </Typography>
     </Container>
   )

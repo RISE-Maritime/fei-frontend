@@ -6,7 +6,7 @@ import { useSetRecoilState } from "recoil"
 import { infrastructureState } from "../recoil/atoms"
 import InfrastructureInsight from "./InfrastructureInsight"
 import Map from "./Map"
-import TabPanel from "./TabPanel"
+import TabPanel from "./MainPanel"
 
 const Container = styled("div")`
   position: relative;

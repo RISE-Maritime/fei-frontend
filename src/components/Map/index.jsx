@@ -4,6 +4,7 @@ import { useRecoilState } from "recoil"
 import Box from "@mui/material/Box"
 import { selectedInfrastructureIndexState } from "../../recoil/atoms"
 import DARK from "./dark.json"
+import VOYAGER from "./voyager.json"
 
 // Solution to "Uncaught ReferenceError: y is not defined"
 // Sauce: https://bytemeta.vip/repo/maplibre/maplibre-gl-js/issues/1011?page=2
@@ -11,6 +12,15 @@ import DARK from "./dark.json"
 import maplibregl from "!maplibre-gl" // ! is important here
 import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
 import Pin from "./Pin"
+import { styled } from "@mui/material"
+
+const Container = styled(Box)`
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+`
 
 maplibregl.workerClass = maplibreglWorker
 /*
@@ -48,12 +58,10 @@ export default function Map({ infrastructure }) {
   )
 
   return (
-    <Box
-      sx={{ position: "fixed", zIndex: -100, width: "100%", height: "100%" }}
-    >
+    <Container>
       <MapGL
         mapLib={maplibregl}
-        mapStyle={DARK}
+        mapStyle={VOYAGER}
         initialViewState={{
           latitude: 57.68477776430862,
           longitude: 11.846957404275882,
@@ -64,6 +72,6 @@ export default function Map({ infrastructure }) {
         <GeolocateControl position="top-left" />
         {pins}
       </MapGL>
-    </Box>
+    </Container>
   )
 }
