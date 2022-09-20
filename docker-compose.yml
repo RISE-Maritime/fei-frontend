@@ -22,7 +22,7 @@ services:
     restart: unless-stopped
     build:
       context: ./
-      dockerfile: Dockerfile-frontend
+      dockerfile: Dockerfile
     labels:
       - "traefik.http.routers.fei-frontend.rule=Host(`localhost`)"
       - traefik.http.services.fei-frontend.loadbalancer.server.port=80
