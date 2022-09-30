@@ -7,6 +7,7 @@ import { infrastructureState } from "../recoil/atoms"
 import InfrastructureInsight from "./InfrastructureInsight"
 import Map from "./Map"
 import TabPanel from "./MainPanel"
+import { MapProvider } from "react-map-gl"
 
 const Container = styled("div")`
   position: relative;
@@ -33,9 +34,11 @@ const LandingPage = () => {
 
   return (
     <Container>
-      <TabPanel />
-      <Map infrastructure={data} />
-      <InfrastructureInsight />
+      <MapProvider>
+        <TabPanel />
+        <Map infrastructure={data} />
+        <InfrastructureInsight />
+      </MapProvider>
     </Container>
   )
 }

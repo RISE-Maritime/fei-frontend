@@ -1,8 +1,11 @@
 import { useMemo } from "react"
 import MapGL, { GeolocateControl, Marker } from "react-map-gl"
-import { useRecoilState } from "recoil"
+import { useRecoilState, useRecoilValue } from "recoil"
 import Box from "@mui/material/Box"
-import { selectedInfrastructureIndexState } from "../../recoil/atoms"
+import {
+  infrastructureState,
+  selectedInfrastructureIndexState,
+} from "../../recoil/atoms"
 import DARK from "./dark.json"
 import VOYAGER from "./voyager.json"
 
@@ -13,6 +16,8 @@ import maplibregl from "!maplibre-gl" // ! is important here
 import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
 import Pin from "./Pin"
 import { styled } from "@mui/material"
+import InfrastructureIcon from "../InfrastructureIcon"
+import InfrastructurePin from "./InfrastructurePin"
 
 const Container = styled(Box)`
   position: absolute;
@@ -32,25 +37,28 @@ function DeckGLOverlay(props) {
   return null;
 }
 */
-export default function Map({ infrastructure }) {
-  console.log({ iL: infrastructure?.length })
+export default function Map({}) {
+  const infrastructure = useRecoilValue(infrastructureState)
   const [chosenInfrastructureIndex, setChosenInfrastructureIndex] =
     useRecoilState(selectedInfrastructureIndexState)
 
   const pins = useMemo(
     () =>
-      infrastructure.map((elem, index) => {
+      (infrastructure || []).map((installation, index) => {
         return (
           <Marker
-            key={`marker-${index}`}
-            longitude={elem.longitude}
-            latitude={elem.latitude}
+            key={installation.id}
+            longitude={installation.longitude}
+            latitude={installation.latitude}
             anchor="bottom"
             onClick={e => {
               setChosenInfrastructureIndex(index)
             }}
           >
-            <Pin size={index === chosenInfrastructureIndex ? 30 : 20} />
+            <InfrastructurePin
+              infrastructure={installation}
+              selected={index === chosenInfrastructureIndex}
+            />
           </Marker>
         )
       }),
@@ -60,6 +68,7 @@ export default function Map({ infrastructure }) {
   return (
     <Container>
       <MapGL
+        id="map"
         mapLib={maplibregl}
         mapStyle={VOYAGER}
         initialViewState={{
@@ -69,7 +78,7 @@ export default function Map({ infrastructure }) {
           pitch: 0,
         }}
       >
-        <GeolocateControl position="top-left" />
+        <GeolocateControl position="top-right" />
         {pins}
       </MapGL>
     </Container>
