@@ -39,7 +39,7 @@ const FilterAccordion = ({ title, children, ...props }) => (
 
 export default function TabPanel({}) {
   return (
-    <Container>
+    <Container elevation={3}>
       <div>
         <Typography variant="h6" gutterBottom>
           Vätgas- och elinfrastruktur för sveriges kuster

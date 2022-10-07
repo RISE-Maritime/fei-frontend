@@ -12,6 +12,8 @@ import {
   InfrastructureCreate,
 } from "./components/Infrastructure"
 import LandingPage from "./components/LandingPage"
+import { ThemeProvider } from "@mui/material"
+import theme from "./theme"
 
 function NoMatch() {
   let location = useLocation()
@@ -48,13 +50,15 @@ const queryClient = new QueryClient()
 const App = () => (
   <RecoilRoot>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/admin/*" element={<ReactAdmin />} />
-          <Route path="/" element={<LandingPage />} />
-          <Route path="*" element={<NoMatch />} />
-        </Routes>
-      </BrowserRouter>
+      <ThemeProvider theme={theme}>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/admin/*" element={<ReactAdmin />} />
+            <Route path="/" element={<LandingPage />} />
+            <Route path="*" element={<NoMatch />} />
+          </Routes>
+        </BrowserRouter>
+      </ThemeProvider>
     </QueryClientProvider>
   </RecoilRoot>
 )
