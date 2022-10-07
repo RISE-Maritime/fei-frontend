@@ -1,22 +1,15 @@
+import Box from "@mui/material/Box"
 import { useMemo } from "react"
 import MapGL, { GeolocateControl, Marker } from "react-map-gl"
-import { useRecoilState, useRecoilValue } from "recoil"
-import Box from "@mui/material/Box"
-import {
-  infrastructureState,
-  selectedInfrastructureIndexState,
-} from "../../recoil/atoms"
-import DARK from "./dark.json"
 import VOYAGER from "./voyager.json"
 
 // Solution to "Uncaught ReferenceError: y is not defined"
 // Sauce: https://bytemeta.vip/repo/maplibre/maplibre-gl-js/issues/1011?page=2
 // eslint-disable-next-line import/no-webpack-loader-syntax
 import maplibregl from "!maplibre-gl" // ! is important here
-import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
-import Pin from "./Pin"
 import { styled } from "@mui/material"
-import InfrastructureIcon from "../InfrastructureIcon"
+import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
+import { useMatch, useNavigate } from "react-router-dom"
 import InfrastructurePin from "./InfrastructurePin"
 
 const Container = styled(Box)`
@@ -37,32 +30,30 @@ function DeckGLOverlay(props) {
   return null;
 }
 */
-export default function Map({}) {
-  const infrastructure = useRecoilValue(infrastructureState)
-  const [chosenInfrastructureIndex, setChosenInfrastructureIndex] =
-    useRecoilState(selectedInfrastructureIndexState)
+export default function Map({ infrastructure }) {
+  const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {}
+  const navigate = useNavigate()
+  console.log({ infrastructureId })
 
   const pins = useMemo(
     () =>
-      (infrastructure || []).map((installation, index) => {
+      (infrastructure || []).map(installation => {
         return (
           <Marker
             key={installation.id}
             longitude={installation.longitude}
             latitude={installation.latitude}
             anchor="bottom"
-            onClick={e => {
-              setChosenInfrastructureIndex(index)
-            }}
+            onClick={() => navigate(`/${installation.id}/`)}
           >
             <InfrastructurePin
               infrastructure={installation}
-              selected={index === chosenInfrastructureIndex}
+              selected={`${installation.id}` === infrastructureId}
             />
           </Marker>
         )
       }),
-    [infrastructure, setChosenInfrastructureIndex, chosenInfrastructureIndex]
+    [infrastructure, infrastructureId, navigate]
   )
 
   return (

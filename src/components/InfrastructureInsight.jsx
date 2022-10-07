@@ -1,103 +1,35 @@
-import CloseIcon from "@mui/icons-material/Close"
-import { Box, Divider, Drawer, IconButton, Typography } from "@mui/material"
-import { useRecoilValue, useSetRecoilState } from "recoil"
-import {
-  selectedInfrastructureIndexState,
-  selectedInfrastructureState,
-} from "../recoil/atoms"
+import { IconButton, Paper, styled, Typography } from "@mui/material"
+import { useMatch, useNavigate } from "react-router-dom"
+import { useRecoilValue } from "recoil"
+import { infrastructureState } from "../recoil/atoms"
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
 
-export default function DescriptionDrawer({}) {
-  const setChosenInfrastructureIndex = useSetRecoilState(
-    selectedInfrastructureIndexState
-  )
-  const chosenInfrastructure = useRecoilValue(selectedInfrastructureState)
+const CloseButtonWrapper = styled(IconButton)`
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+`
 
-  const handleDrawerClose = () => {
-    setChosenInfrastructureIndex(null)
-  }
+const Container = styled(Paper)`
+  position: relative;
+  padding: 1em;
+`
+
+export default function InfrastructureInsight({ infrastructureId }) {
+  const navigate = useNavigate()
+
+  const infrastructure = useRecoilValue(infrastructureState)
+
+  const installation = infrastructure[infrastructureId]
 
   return (
-    <Drawer anchor="right" open={!!chosenInfrastructure} variant="persistent">
-      <Box sx={{ minWidth: 200, padding: "10px" }}>
-        <Typography sx={{ fontSize: 16 }} color="text.primary" gutterBottom>
-          Description
-        </Typography>
-        <IconButton
-          size="small"
-          onClick={handleDrawerClose}
-          sx={{ position: "absolute", right: "1px", top: "4px" }}
-        >
-          <CloseIcon />
-        </IconButton>
-      </Box>
-      <Divider />
-      <Box sx={{ padding: "10px" }}>
-        {chosenInfrastructure && (
-          <Box>
-            <Typography variant="caption">Name</Typography>
-            <Typography variant="button" display="block">
-              {chosenInfrastructure.name}
-            </Typography>
-
-            <Typography variant="caption" gutterBottom>
-              Capacity
-            </Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.capacity}
-            </Typography>
-
-            <Typography variant="caption">Operational</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.operational ? "Yes" : "No"}
-            </Typography>
-
-            <Typography variant="caption">Public</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.public ? "Yes" : "No"}
-            </Typography>
-
-            <Typography variant="caption">Operational from year</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.operational_from_year}
-            </Typography>
-
-            <Typography variant="caption">Type</Typography>
-            <Typography variant="body2">{chosenInfrastructure.type}</Typography>
-
-            <Typography variant="caption">Subtype</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.subtype}
-            </Typography>
-
-            {chosenInfrastructure.website && (
-              <>
-                <Typography variant="caption">Website</Typography>
-                <Typography variant="body2">
-                  {chosenInfrastructure.website}
-                </Typography>
-              </>
-            )}
-
-            {chosenInfrastructure.email && (
-              <>
-                <Typography variant="caption">Email</Typography>
-                <Typography variant="body2">
-                  {chosenInfrastructure.email}
-                </Typography>
-              </>
-            )}
-
-            {chosenInfrastructure.telephone && (
-              <>
-                <Typography variant="caption">Telephone</Typography>
-                <Typography variant="body2">
-                  {chosenInfrastructure.telephone}
-                </Typography>
-              </>
-            )}
-          </Box>
-        )}
-      </Box>
-    </Drawer>
+    <Container>
+      <CloseButtonWrapper onClick={() => navigate("/")}>
+        <CloseRoundedIcon fontSize="medium" />
+      </CloseButtonWrapper>
+      <Typography variant="h6" gutterBottom>
+        {installation?.name}
+      </Typography>
+    </Container>
   )
 }

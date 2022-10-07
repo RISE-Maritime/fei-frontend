@@ -2,15 +2,18 @@ import { styled } from "@mui/material"
 import InfrastructureIcon from "../InfrastructureIcon"
 import Pin from "./Pin"
 
+const large = "45px"
+const small = "40px"
+
 const Container = styled("div")`
-  width: 40px;
-  height: 40px;
+  width: ${({ selected }) => (selected ? large : small)};
+  height: ${({ selected }) => (selected ? large : small)};
 `
 
 const StyledPin = styled(Pin)`
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: ${({ selected }) => (selected ? large : small)};
+  height: ${({ selected }) => (selected ? large : small)};
   left: 0;
   right: 0;
   bottom: 0;
@@ -30,18 +33,18 @@ const StyledIcon = styled(InfrastructureIcon)`
   top: 0;
   margin: auto;
   padding-bottom: 5px;
-  height: 30px;
+  height: 40px;
   color: ${({ theme }) => theme.palette.secondary.light};
 `
 
 export default function InfrastructurePin({ infrastructure, selected }) {
   return (
-    <Container>
+    <Container selected={selected}>
       <StyledPin
         selected={selected}
         operational={infrastructure?.operational}
       />
-      <StyledIcon {...infrastructure} />
+      <StyledIcon selected={selected} {...infrastructure} />
     </Container>
   )
 }

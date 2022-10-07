@@ -10,18 +10,13 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore"
 import InfrastructureListing from "./InfrastructureListing"
 
 const Container = styled(Paper)`
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  bottom: 10px;
   overflow-y: auto;
-  max-width: 20%;
   background-color: white;
-  padding: 1em;
   z-index: 10;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding: 1em;
 `
 
 const AccordionContainer = styled("div")`

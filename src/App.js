@@ -54,7 +54,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/admin/*" element={<ReactAdmin />} />
-            <Route path="/" element={<LandingPage />} />
+            <Route path="/*" element={<LandingPage />} />
             <Route path="*" element={<NoMatch />} />
           </Routes>
         </BrowserRouter>

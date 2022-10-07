@@ -30,7 +30,7 @@ const example = {
 }
 
 export default function InfrastructureList({}) {
-  const infrastructure = useRecoilValue(infrastructureState) || []
+  const infrastructure = Object.values(useRecoilValue(infrastructureState))
   const [visibleInfrastructure, setVisibleInfrastructure] = useState([])
   const { map } = useMap()
 
