@@ -1,6 +1,6 @@
 import Box from "@mui/material/Box"
 import { useMemo } from "react"
-import MapGL, { GeolocateControl, Marker } from "react-map-gl"
+import MapGL, { GeolocateControl, Marker, useMap } from "react-map-gl"
 import VOYAGER from "./voyager.json"
 
 // Solution to "Uncaught ReferenceError: y is not defined"
@@ -11,6 +11,9 @@ import { styled } from "@mui/material"
 import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
 import { useMatch, useNavigate } from "react-router-dom"
 import InfrastructurePin from "./InfrastructurePin"
+import { useEffect } from "react"
+import { useRecoilValue } from "recoil"
+import { infrastructureState } from "../../recoil/atoms"
 
 const Container = styled(Box)`
   position: absolute;
@@ -30,13 +33,29 @@ function DeckGLOverlay(props) {
   return null;
 }
 */
-export default function Map({ infrastructure }) {
+export default function Map() {
   const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {}
   const navigate = useNavigate()
+  const infrastructure = useRecoilValue(infrastructureState)
+
+  const { map } = useMap()
+
+  useEffect(() => {
+    const selectedInfrastructure = infrastructure[infrastructureId]
+    if (infrastructureId && selectedInfrastructure && map) {
+      map.flyTo({
+        center: [
+          selectedInfrastructure.longitude,
+          selectedInfrastructure.latitude,
+        ],
+        //zoom: 10,
+      })
+    }
+  }, [infrastructureId, infrastructure, map])
 
   const pins = useMemo(
     () =>
-      (infrastructure || []).map(installation => {
+      Object.values(infrastructure).map(installation => {
         return (
           <Marker
             key={installation.id}

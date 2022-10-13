@@ -55,7 +55,10 @@ export default function InfrastructureInsight({ infrastructureId }) {
       <List dense>
         <ListItem secondaryAction={<></>}>
           <ListItemIcon>
-            <InfrastructureIcon {...installation} />
+            <InfrastructureIcon
+              {...installation}
+              color={installation.operational ? "success" : undefined}
+            />
           </ListItemIcon>
           <ListItemText
             primaryTypographyProps={{ variant: "h6" }}

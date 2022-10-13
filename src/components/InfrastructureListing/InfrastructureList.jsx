@@ -3,12 +3,13 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
+  MenuItem,
   styled,
   Typography,
 } from "@mui/material"
 import { useState } from "react"
 import { useMap } from "react-map-gl"
-import { Link } from "react-router-dom"
+import { Link, useMatch } from "react-router-dom"
 import { useRecoilValue } from "recoil"
 import { infrastructureState } from "../../recoil/atoms"
 import { getTypeName } from "../../util/translations"
@@ -40,6 +41,7 @@ export default function InfrastructureList({}) {
   const infrastructure = Object.values(useRecoilValue(infrastructureState))
   const [visibleInfrastructure, setVisibleInfrastructure] = useState([])
   const { map } = useMap()
+  const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {}
 
   const onMapBounds = installation =>
     map &&
@@ -61,15 +63,18 @@ export default function InfrastructureList({}) {
     <List dense>
       {visibleInfrastructure.map(installation => (
         <InvisibleLink key={installation.id} to={`/${installation.id}`}>
-          <ListItem button>
+          <MenuItem selected={String(installation.id) === infrastructureId}>
             <ListItemIcon>
-              <InfrastructureIcon {...installation} />
+              <InfrastructureIcon
+                color={installation.operational ? "success" : undefined}
+                {...installation}
+              />
             </ListItemIcon>
             <ListItemText
               primary={installation.name}
               secondary={getTypeName(installation)}
             />
-          </ListItem>
+          </MenuItem>
         </InvisibleLink>
       ))}
     </List>
