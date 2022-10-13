@@ -3,10 +3,12 @@ import {
   ListItem,
   ListItemIcon,
   ListItemText,
+  styled,
   Typography,
 } from "@mui/material"
 import { useState } from "react"
 import { useMap } from "react-map-gl"
+import { Link } from "react-router-dom"
 import { useRecoilValue } from "recoil"
 import { infrastructureState } from "../../recoil/atoms"
 import { getTypeName } from "../../util/translations"
@@ -28,6 +30,11 @@ const example = {
   telephone: "1234",
   approved: true,
 }
+
+const InvisibleLink = styled(Link)`
+  text-decoration: none;
+  color: inherit;
+`
 
 export default function InfrastructureList({}) {
   const infrastructure = Object.values(useRecoilValue(infrastructureState))
@@ -53,15 +60,17 @@ export default function InfrastructureList({}) {
   return (
     <List dense>
       {visibleInfrastructure.map(installation => (
-        <ListItem key={installation.id}>
-          <ListItemIcon>
-            <InfrastructureIcon {...installation} />
-          </ListItemIcon>
-          <ListItemText
-            primary={installation.name}
-            secondary={getTypeName(installation)}
-          />
-        </ListItem>
+        <InvisibleLink key={installation.id} to={`/${installation.id}`}>
+          <ListItem button>
+            <ListItemIcon>
+              <InfrastructureIcon {...installation} />
+            </ListItemIcon>
+            <ListItemText
+              primary={installation.name}
+              secondary={getTypeName(installation)}
+            />
+          </ListItem>
+        </InvisibleLink>
       ))}
     </List>
   )

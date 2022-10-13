@@ -63,7 +63,7 @@ const LandingPage = () => {
             <TabPanel />
           </OverlayItem>
           {infrastructureId && (
-            <OverlayItem item xs={4} md={3}>
+            <OverlayItem item xs={12} sm={5} md={4} lg={3} xl={2}>
               <InfrastructureInsight infrastructureId={infrastructureId} />
             </OverlayItem>
           )}

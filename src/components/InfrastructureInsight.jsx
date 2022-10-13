@@ -1,6 +1,7 @@
+import { Call, Email, Public } from "@mui/icons-material"
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
 import {
   Divider,
-  Grid,
   IconButton,
   List,
   ListItem,
@@ -8,29 +9,23 @@ import {
   ListItemText,
   Paper,
   styled,
-  Typography,
 } from "@mui/material"
-import { Call, Public, Email } from "@mui/icons-material"
-import { useMatch, useNavigate } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { useRecoilValue } from "recoil"
 import { infrastructureState } from "../recoil/atoms"
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
-import InfrastructureIcon from "./InfrastructureIcon"
 import { getTypeName } from "../util/translations"
+import InfrastructureIcon from "./InfrastructureIcon"
 
 const CloseButtonWrapper = styled(IconButton)`
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 6px;
+  right: 6px;
   z-index: 20;
 `
 
 const Container = styled(Paper)`
   position: relative;
-`
-
-const InfoRow = styled(Grid)`
-  align-items: center;
+  display: inline-block;
 `
 
 export default function InfrastructureInsight({ infrastructureId }) {
@@ -50,7 +45,7 @@ export default function InfrastructureInsight({ infrastructureId }) {
         <CloseRoundedIcon fontSize="medium" />
       </CloseButtonWrapper>
       <List>
-        <ListItem>
+        <ListItem secondaryAction={<></>}>
           <ListItemIcon>
             <InfrastructureIcon {...installation} />
           </ListItemIcon>
