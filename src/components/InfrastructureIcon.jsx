@@ -6,17 +6,23 @@ import {
   BatteryUnknown as IconUnknown,
 } from "@mui/icons-material"
 
-export default function InfrastructureIcon({ type, subtype, className }) {
+export default function InfrastructureIcon({
+  type,
+  subtype,
+  className,
+  color,
+}) {
   if (type === "electricity") {
     if (subtype === "charging")
-      return <IconElectricityCharging className={className} />
+      return <IconElectricityCharging className={className} color={color} />
     if (subtype === "land current")
-      return <IconElectricityLandCurrent className={className} />
+      return <IconElectricityLandCurrent className={className} color={color} />
   }
 
-  if (subtype === "liquid") return <IconLiquidHydrogen className={className} />
+  if (subtype === "liquid")
+    return <IconLiquidHydrogen className={className} color={color} />
   if (subtype === "compressed")
-    return <IconPressurizedHydrogen className={className} />
+    return <IconPressurizedHydrogen className={className} color={color} />
 
   return <IconUnknown />
 }

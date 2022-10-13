@@ -1,4 +1,12 @@
-import { Call, Email, Public } from "@mui/icons-material"
+import {
+  Call,
+  Email,
+  Public,
+  CheckCircle,
+  CalendarMonth,
+  BatteryFull,
+  HighlightOff,
+} from "@mui/icons-material"
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
 import {
   Divider,
@@ -44,7 +52,7 @@ export default function InfrastructureInsight({ infrastructureId }) {
       <CloseButtonWrapper onClick={() => navigate("/")}>
         <CloseRoundedIcon fontSize="medium" />
       </CloseButtonWrapper>
-      <List>
+      <List dense>
         <ListItem secondaryAction={<></>}>
           <ListItemIcon>
             <InfrastructureIcon {...installation} />
@@ -57,9 +65,27 @@ export default function InfrastructureInsight({ infrastructureId }) {
         </ListItem>
         <Divider />
         <ListItem>
+          <ListItemIcon>
+            {installation.operational ? (
+              <CheckCircle color="success" />
+            ) : (
+              <HighlightOff color="warning" />
+            )}
+          </ListItemIcon>
+          <ListItemText
+            primary={installation.operational ? "Driftsatt" : "Ej i drift"}
+          />
+        </ListItem>
+        <ListItem>
+          <ListItemIcon>
+            <BatteryFull color="primary" />
+          </ListItemIcon>
           <ListItemText primary={installation.capacity} secondary="Kapacitet" />
         </ListItem>
         <ListItem>
+          <ListItemIcon>
+            <CalendarMonth color="primary" />
+          </ListItemIcon>
           <ListItemText
             primary={installation.operational_from_year}
             secondary="Operativ från"
@@ -68,7 +94,7 @@ export default function InfrastructureInsight({ infrastructureId }) {
         {installation.telephone && (
           <ListItem>
             <ListItemIcon>
-              <Call />
+              <Call color="primary" />
             </ListItemIcon>
             <ListItemText
               secondary={
@@ -82,7 +108,7 @@ export default function InfrastructureInsight({ infrastructureId }) {
         {installation.email && (
           <ListItem>
             <ListItemIcon>
-              <Email />
+              <Email color="primary" />
             </ListItemIcon>
             <ListItemText
               secondary={
@@ -96,7 +122,7 @@ export default function InfrastructureInsight({ infrastructureId }) {
         {installation.website && (
           <ListItem>
             <ListItemIcon>
-              <Public />
+              <Public color="primary" />
             </ListItemIcon>
             <ListItemText
               secondary={
