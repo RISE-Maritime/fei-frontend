@@ -33,7 +33,6 @@ function DeckGLOverlay(props) {
 export default function Map({ infrastructure }) {
   const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {}
   const navigate = useNavigate()
-  console.log({ infrastructureId })
 
   const pins = useMemo(
     () =>

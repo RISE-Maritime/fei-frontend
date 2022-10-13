@@ -19,13 +19,13 @@ const OverlayContainer = styled(Grid)`
   position: absolute;
   top: 0;
   left: 0;
-  bottom: 0;
   right: 0;
   padding: 10px;
 `
 
 const OverlayItem = styled(Grid)`
   z-index: 10;
+  height: 100%;
 `
 
 const LandingPage = () => {
