@@ -1,103 +1,140 @@
-import CloseIcon from "@mui/icons-material/Close"
-import { Box, Divider, Drawer, IconButton, Typography } from "@mui/material"
-import { useRecoilValue, useSetRecoilState } from "recoil"
 import {
-  selectedInfrastructureIndexState,
-  selectedInfrastructureState,
-} from "../recoil/atoms"
+  Call,
+  Email,
+  Public,
+  CheckCircle,
+  CalendarMonth,
+  BatteryFull,
+  HighlightOff,
+} from "@mui/icons-material"
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
+import {
+  Divider,
+  IconButton,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  Paper,
+  styled,
+} from "@mui/material"
+import { useNavigate } from "react-router-dom"
+import { useRecoilValue } from "recoil"
+import { infrastructureState } from "../recoil/atoms"
+import { getTypeName } from "../util/translations"
+import InfrastructureIcon from "./InfrastructureIcon"
 
-export default function DescriptionDrawer({}) {
-  const setChosenInfrastructureIndex = useSetRecoilState(
-    selectedInfrastructureIndexState
-  )
-  const chosenInfrastructure = useRecoilValue(selectedInfrastructureState)
+const CloseButtonWrapper = styled(IconButton)`
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 20;
+`
 
-  const handleDrawerClose = () => {
-    setChosenInfrastructureIndex(null)
+const Container = styled(Paper)`
+  position: relative;
+  display: inline-block;
+`
+
+export default function InfrastructureInsight({ infrastructureId }) {
+  const navigate = useNavigate()
+
+  const infrastructure = useRecoilValue(infrastructureState)
+
+  const installation = infrastructure[infrastructureId]
+
+  if (!installation) {
+    return null
   }
 
   return (
-    <Drawer anchor="right" open={!!chosenInfrastructure} variant="persistent">
-      <Box sx={{ minWidth: 200, padding: "10px" }}>
-        <Typography sx={{ fontSize: 16 }} color="text.primary" gutterBottom>
-          Description
-        </Typography>
-        <IconButton
-          size="small"
-          onClick={handleDrawerClose}
-          sx={{ position: "absolute", right: "1px", top: "4px" }}
-        >
-          <CloseIcon />
-        </IconButton>
-      </Box>
-      <Divider />
-      <Box sx={{ padding: "10px" }}>
-        {chosenInfrastructure && (
-          <Box>
-            <Typography variant="caption">Name</Typography>
-            <Typography variant="button" display="block">
-              {chosenInfrastructure.name}
-            </Typography>
-
-            <Typography variant="caption" gutterBottom>
-              Capacity
-            </Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.capacity}
-            </Typography>
-
-            <Typography variant="caption">Operational</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.operational ? "Yes" : "No"}
-            </Typography>
-
-            <Typography variant="caption">Public</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.public ? "Yes" : "No"}
-            </Typography>
-
-            <Typography variant="caption">Operational from year</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.operational_from_year}
-            </Typography>
-
-            <Typography variant="caption">Type</Typography>
-            <Typography variant="body2">{chosenInfrastructure.type}</Typography>
-
-            <Typography variant="caption">Subtype</Typography>
-            <Typography variant="body2">
-              {chosenInfrastructure.subtype}
-            </Typography>
-
-            {chosenInfrastructure.website && (
-              <>
-                <Typography variant="caption">Website</Typography>
-                <Typography variant="body2">
-                  {chosenInfrastructure.website}
-                </Typography>
-              </>
+    <Container>
+      <CloseButtonWrapper onClick={() => navigate("/")}>
+        <CloseRoundedIcon fontSize="medium" />
+      </CloseButtonWrapper>
+      <List dense>
+        <ListItem secondaryAction={<></>}>
+          <ListItemIcon>
+            <InfrastructureIcon
+              {...installation}
+              color={installation.operational ? "success" : undefined}
+            />
+          </ListItemIcon>
+          <ListItemText
+            primaryTypographyProps={{ variant: "h6" }}
+            primary={installation.name}
+            secondary={getTypeName(installation)}
+          />
+        </ListItem>
+        <Divider />
+        <ListItem>
+          <ListItemIcon>
+            {installation.operational ? (
+              <CheckCircle color="success" />
+            ) : (
+              <HighlightOff color="warning" />
             )}
-
-            {chosenInfrastructure.email && (
-              <>
-                <Typography variant="caption">Email</Typography>
-                <Typography variant="body2">
-                  {chosenInfrastructure.email}
-                </Typography>
-              </>
-            )}
-
-            {chosenInfrastructure.telephone && (
-              <>
-                <Typography variant="caption">Telephone</Typography>
-                <Typography variant="body2">
-                  {chosenInfrastructure.telephone}
-                </Typography>
-              </>
-            )}
-          </Box>
+          </ListItemIcon>
+          <ListItemText
+            primary={installation.operational ? "Driftsatt" : "Ej i drift"}
+          />
+        </ListItem>
+        <ListItem>
+          <ListItemIcon>
+            <BatteryFull color="primary" />
+          </ListItemIcon>
+          <ListItemText primary={installation.capacity} secondary="Kapacitet" />
+        </ListItem>
+        <ListItem>
+          <ListItemIcon>
+            <CalendarMonth color="primary" />
+          </ListItemIcon>
+          <ListItemText
+            primary={installation.operational_from_year}
+            secondary="Operativ från"
+          />
+        </ListItem>
+        {installation.telephone && (
+          <ListItem>
+            <ListItemIcon>
+              <Call color="primary" />
+            </ListItemIcon>
+            <ListItemText
+              secondary={
+                <a href={`tel:${installation.telephone}`}>
+                  {installation.telephone}
+                </a>
+              }
+            />
+          </ListItem>
         )}
-      </Box>
-    </Drawer>
+        {installation.email && (
+          <ListItem>
+            <ListItemIcon>
+              <Email color="primary" />
+            </ListItemIcon>
+            <ListItemText
+              secondary={
+                <a href={`mailto:${installation.email}`}>
+                  {installation.email}
+                </a>
+              }
+            />
+          </ListItem>
+        )}
+        {installation.website && (
+          <ListItem>
+            <ListItemIcon>
+              <Public color="primary" />
+            </ListItemIcon>
+            <ListItemText
+              secondary={
+                <a href={installation.website}>{installation.website}</a>
+              }
+            />
+          </ListItem>
+        )}
+      </List>
+    </Container>
   )
 }

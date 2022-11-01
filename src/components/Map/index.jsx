@@ -1,16 +1,27 @@
-import { useMemo } from "react"
-import MapGL, { GeolocateControl, Marker } from "react-map-gl"
-import { useRecoilState } from "recoil"
 import Box from "@mui/material/Box"
-import { selectedInfrastructureIndexState } from "../../recoil/atoms"
-import DARK from "./dark.json"
+import { useMemo } from "react"
+import MapGL, { GeolocateControl, Marker, useMap } from "react-map-gl"
+import VOYAGER from "./voyager.json"
 
 // Solution to "Uncaught ReferenceError: y is not defined"
 // Sauce: https://bytemeta.vip/repo/maplibre/maplibre-gl-js/issues/1011?page=2
 // eslint-disable-next-line import/no-webpack-loader-syntax
 import maplibregl from "!maplibre-gl" // ! is important here
+import { styled } from "@mui/material"
 import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
-import Pin from "./Pin"
+import { useMatch, useNavigate } from "react-router-dom"
+import InfrastructurePin from "./InfrastructurePin"
+import { useEffect } from "react"
+import { useRecoilValue } from "recoil"
+import { infrastructureState } from "../../recoil/atoms"
+
+const Container = styled(Box)`
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+`
 
 maplibregl.workerClass = maplibreglWorker
 /*
@@ -22,38 +33,53 @@ function DeckGLOverlay(props) {
   return null;
 }
 */
-export default function Map({ infrastructure }) {
-  console.log({ iL: infrastructure?.length })
-  const [chosenInfrastructureIndex, setChosenInfrastructureIndex] =
-    useRecoilState(selectedInfrastructureIndexState)
+export default function Map() {
+  const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {}
+  const navigate = useNavigate()
+  const infrastructure = useRecoilValue(infrastructureState)
+
+  const { map } = useMap()
+
+  useEffect(() => {
+    const selectedInfrastructure = infrastructure[infrastructureId]
+    if (infrastructureId && selectedInfrastructure && map) {
+      map.flyTo({
+        center: [
+          selectedInfrastructure.longitude,
+          selectedInfrastructure.latitude,
+        ],
+        //zoom: 10,
+      })
+    }
+  }, [infrastructureId, infrastructure, map])
 
   const pins = useMemo(
     () =>
-      infrastructure.map((elem, index) => {
+      Object.values(infrastructure).map(installation => {
         return (
           <Marker
-            key={`marker-${index}`}
-            longitude={elem.longitude}
-            latitude={elem.latitude}
+            key={installation.id}
+            longitude={installation.longitude}
+            latitude={installation.latitude}
             anchor="bottom"
-            onClick={e => {
-              setChosenInfrastructureIndex(index)
-            }}
+            onClick={() => navigate(`/${installation.id}/`)}
           >
-            <Pin size={index === chosenInfrastructureIndex ? 30 : 20} />
+            <InfrastructurePin
+              infrastructure={installation}
+              selected={`${installation.id}` === infrastructureId}
+            />
           </Marker>
         )
       }),
-    [infrastructure, setChosenInfrastructureIndex, chosenInfrastructureIndex]
+    [infrastructure, infrastructureId, navigate]
   )
 
   return (
-    <Box
-      sx={{ position: "fixed", zIndex: -100, width: "100%", height: "100%" }}
-    >
+    <Container>
       <MapGL
+        id="map"
         mapLib={maplibregl}
-        mapStyle={DARK}
+        mapStyle={VOYAGER}
         initialViewState={{
           latitude: 57.68477776430862,
           longitude: 11.846957404275882,
@@ -61,9 +87,9 @@ export default function Map({ infrastructure }) {
           pitch: 0,
         }}
       >
-        <GeolocateControl position="top-left" />
+        <GeolocateControl position="top-right" />
         {pins}
       </MapGL>
-    </Box>
+    </Container>
   )
 }

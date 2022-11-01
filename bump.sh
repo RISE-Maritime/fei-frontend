@@ -1,0 +1,7 @@
+FILENAME="src/components/MainPanel.jsx"
+CURRENT_VERSION=$(cat $FILENAME | grep v[1-9]\.[1-99]\.[1-99] | xargs)
+read -p "Your current version is $CURRENT_VERSION, what would you like to bump it to? v" NEW_VERSION
+sed -i "" "s/$CURRENT_VERSION/v$NEW_VERSION/" $FILENAME
+git add $FILENAME
+git commit -m "Bump to version $NEW_VERSION"
+git push
