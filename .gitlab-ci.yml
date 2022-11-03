@@ -7,10 +7,10 @@ build:
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "ghcr.io/mo-rise/fei-frontend:${CI_COMMIT_TAG}"
+      --destination "${CI_COMMIT_TAG}"
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "ghcr.io/mo-rise/fei-frontend:latest"
+      --destination "latest"
   rules:
     - if: $CI_COMMIT_TAG
