@@ -4,11 +4,9 @@ build:
     name: gcr.io/kaniko-project/executor:v1.9.0-debug
     entrypoint: [""]
   script:
-    - echo "{\"auths\":{\"docker-registry.mo.ri.se\":{\"username\":\"${DOCKER_USER}\",\"password\":\"${DOCKER_PASSWORD}\"}}}" > /kaniko/.docker/config.json
-    - cat /kaniko/.docker/config.json
     - /kaniko/executor
       --context "${CI_PROJECT_DIR}"
       --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "docker-registry.mo.ri.se/fei-frontend:latest"
+      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}"
   rules:
-    - if: $CI_COMMIT_TAG
+    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"'
