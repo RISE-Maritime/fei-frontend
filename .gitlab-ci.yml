@@ -11,7 +11,7 @@ build:
   rules:
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
 
-try: 
+try-rules: 
   script: echo "Hello, Rules!"
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
