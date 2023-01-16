@@ -12,7 +12,7 @@ export const ENGINE_TYPES = [
     short: "High-Speed Diesel",
   },
   {
-    key: "LNG_Otto-MS",
+    key: "LNG-Otto-MS",
     short: "Four-stroke, medium speed",
   },
   {

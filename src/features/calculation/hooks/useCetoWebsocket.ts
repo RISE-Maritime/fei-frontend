@@ -24,12 +24,14 @@ const useCetoWebsocket = (
     if (
       Object.values(vesselInformation).some((val) => val == null) ||
       voyage.length <= 0 ||
+      voyageData.time_anchored == null ||
+      voyageData.time_at_berth == null ||
       voyage.some((leg) => Object.values(leg).some((val) => val == null))
     )
       return;
 
     const json = {
-      function: "suggest_alternative_energy_systems", //"estimate_vessel_gas_hydrogen_system",
+      function: "suggest_alternative_energy_systems",
       vessel_data: {
         ...vesselInformation,
       },
@@ -47,7 +49,7 @@ const useCetoWebsocket = (
   }, [vesselInformation, voyage, voyageData, sendMessage, enabled]);
 
   return {
-    lastMessage: lastMessage?.data ? JSON.parse(lastMessage?.data) : null,
+    lastMessage: lastMessage?.data ? JSON.parse(lastMessage.data) : null,
   };
 };
 

@@ -27,9 +27,9 @@ interface Props {
 
 const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
   return (
-    <Stack>
+    <Stack gap={2}>
       <FormControlLabel
-        label="Längd (m)"
+        label="Längd"
         labelPlacement="top"
         control={
           <Slider
@@ -37,29 +37,70 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
             size="small"
             step={0.5}
             min={0}
-            max={150}
+            max={200}
             onChange={(_, value) => updateData("length", value)}
-            valueLabelDisplay="on"
+            valueLabelDisplay="auto"
+            marks={[
+              {
+                value: 0,
+                label: "0m",
+              },
+              {
+                value: 50,
+                label: "50m",
+              },
+              {
+                value: 100,
+                label: "100m",
+              },
+              {
+                value: 150,
+                label: "150m",
+              },
+              {
+                value: 200,
+                label: "200m",
+              },
+            ]}
           />
         }
       />
       <FormControlLabel
-        label="Bredd (m)"
+        label="Bredd"
         labelPlacement="top"
         control={
           <Slider
             value={data.beam ?? 0}
             size="small"
-            step={0.5}
+            step={0.1}
             min={0}
             max={20}
             onChange={(_, value) => updateData("beam", value)}
-            valueLabelDisplay="on"
+            valueLabelDisplay="auto"
+            marks={[
+              { value: 0, label: "0m" },
+              {
+                value: 5,
+                label: "5m",
+              },
+              {
+                value: 10,
+                label: "10m",
+              },
+              {
+                value: 15,
+                label: "15m",
+              },
+              {
+                value: 20,
+                label: "20m",
+              },
+            ]}
           />
         }
       />
       <FormControlLabel
-        label="Hastighet (kn)"
+        label="Hastighet"
         labelPlacement="top"
         control={
           <Slider
@@ -69,13 +110,35 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
             min={0}
             max={50}
             onChange={(_, value) => updateData("design_speed", value)}
-            valueLabelDisplay="on"
+            valueLabelDisplay="auto"
+            marks={[
+              {
+                value: 0,
+                label: "0kn",
+              },
+              {
+                value: 12.5,
+                label: "12.5kn",
+              },
+              {
+                value: 25,
+                label: "25kn",
+              },
+              {
+                value: 37.5,
+                label: "37.5kn",
+              },
+              {
+                value: 50,
+                label: "50kn",
+              },
+            ]}
           />
         }
       />
       <FormControlLabel
         value={data.design_draft ?? 0}
-        label="Djupgående (m)"
+        label="Djupgående"
         labelPlacement="top"
         control={
           <Slider
@@ -85,7 +148,29 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
             min={0}
             max={25}
             onChange={(_, value) => updateData("design_draft", value)}
-            valueLabelDisplay="on"
+            valueLabelDisplay="auto"
+            marks={[
+              {
+                value: 0,
+                label: "0m",
+              },
+              {
+                value: 6.25,
+                label: "6.25m",
+              },
+              {
+                value: 12.5,
+                label: "12.25m",
+              },
+              {
+                value: 18.5,
+                label: "18.5m",
+              },
+              {
+                value: 25,
+                label: "25m",
+              },
+            ]}
           />
         }
       />
@@ -105,6 +190,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           labelPlacement="top"
           control={
             <Checkbox
+              size="small"
               checked={data.double_ended ?? false}
               onChange={(_, checked) => updateData("double_ended", checked)}
             />
@@ -114,17 +200,17 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           label="Antal motorer"
           labelPlacement="top"
           control={
-            <Slider
-              value={data.number_of_propulsion_engines ?? 0}
+            <Select
               size="small"
-              step={1}
-              min={1}
-              max={2}
-              onChange={(_, value) =>
-                updateData("number_of_propulsion_engines", value)
+              fullWidth
+              value={data.number_of_propulsion_engines ?? 1}
+              onChange={(e) =>
+                updateData("number_of_propulsion_engines", e.target.value)
               }
-              valueLabelDisplay="auto"
-            />
+            >
+              <MenuItem value={1}>1</MenuItem>
+              <MenuItem value={2}>2</MenuItem>
+            </Select>
           }
         />
       </Stack>
@@ -145,6 +231,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           labelPlacement="top"
           control={
             <Select
+              size="small"
               fullWidth
               value={data.propulsion_engine_type ?? "HSD"}
               onChange={(e) =>
@@ -164,6 +251,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           labelPlacement="top"
           control={
             <Select
+              size="small"
               fullWidth
               value={data.propulsion_engine_fuel_type ?? "HFO"}
               onChange={(e) =>
@@ -195,6 +283,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           labelPlacement="top"
           control={
             <Select
+              size="small"
               fullWidth
               value={data.propulsion_engine_age ?? "1984-2000"}
               onChange={(e) =>
@@ -214,9 +303,17 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           labelPlacement="top"
           control={
             <TextField
+              size="small"
               value={data.propulsion_engine_power ?? ""}
               inputMode="numeric"
               variant="outlined"
+              InputProps={{
+                inputProps: {
+                  type: "number",
+                  min: 0,
+                  max: 5000,
+                },
+              }}
               onChange={(e) =>
                 updateData(
                   "propulsion_engine_power",
@@ -243,6 +340,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           labelPlacement="top"
           control={
             <Select
+              size="small"
               fullWidth
               value={data.type ?? "bulk_carrier"}
               onChange={(e) => updateData("type", e.target.value)}
@@ -265,9 +363,17 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           labelPlacement="top"
           control={
             <TextField
+              size="small"
               value={data.size ?? ""}
               inputMode="numeric"
               variant="outlined"
+              InputProps={{
+                inputProps: {
+                  type: "number",
+                  min: 0,
+                  max: 500000,
+                },
+              }}
               onChange={(e) =>
                 updateData(
                   "size",
