@@ -45,6 +45,23 @@ const useCalculation = () => {
     });
   }, []);
 
+  const onReplaceVoyageLegs = useCallback(
+    (
+      deleteAtIndex: number,
+      deleteCount: number,
+      replaceWith?: Partial<VoyageLeg>
+    ) => {
+      setVoyageLegs((prev) => {
+        const copy = JSON.parse(JSON.stringify(prev));
+        if (!!replaceWith) copy.splice(deleteAtIndex, deleteCount, replaceWith);
+        else copy.splice(deleteAtIndex, deleteCount);
+
+        return copy;
+      });
+    },
+    []
+  );
+
   const onSetVesselInformation = useCallback(
     (key: keyof CalculationVessel, value: any) => {
       setVesselInformation((prev) => ({ ...prev, [key]: value }));
@@ -65,6 +82,7 @@ const useCalculation = () => {
     onRemoveVoyageLeg,
     onSetVesselInformation,
     onSetVoyageData,
+    onReplaceVoyageLegs,
     voyageData,
     voyageLegs,
     vesselInformation,

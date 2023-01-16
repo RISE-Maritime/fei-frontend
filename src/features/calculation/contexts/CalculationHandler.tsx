@@ -16,6 +16,7 @@ export const CalculationContext = React.createContext<
   onSetVoyageData: () => {},
   enabled: false,
   setEnabled: () => {},
+  onReplaceVoyageLegs: () => {},
 });
 
 interface Props {

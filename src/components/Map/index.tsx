@@ -65,6 +65,7 @@ export default function Map() {
     onSetVoyageData,
     enabled,
     setEnabled,
+    onReplaceVoyageLegs,
   } = useContext(CalculationContext);
 
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
@@ -104,11 +105,32 @@ export default function Map() {
 
   const removeVoyagePoint = useCallback(
     (point: VoyagePoint) => {
+      const pointIndex = voyagePoints.findIndex((p) => p.key === point.key);
+
+      const isFirst = pointIndex === 0;
+      const isLast = pointIndex === voyagePoints.length - 1;
+
+      const firstPoint = isFirst
+        ? voyagePoints[0]
+        : voyagePoints[pointIndex - 1];
+      const secondPoint = isLast ? null : voyagePoints[pointIndex + 1];
+
+      const dist =
+        !isLast && secondPoint != null
+          ? distanceFromCoordinates(firstPoint, secondPoint)
+          : null;
+
+      onReplaceVoyageLegs(
+        pointIndex - 1,
+        isLast ? 1 : 2,
+        dist != null ? { length: parseFloat(dist.toFixed(1)) } : undefined
+      );
+
       setVoyagePoints(
         voyagePoints.filter((oldPoint) => point.key !== oldPoint.key)
       );
     },
-    [voyagePoints]
+    [voyagePoints, onReplaceVoyageLegs]
   );
 
   const addVoyagePoint = useCallback(
