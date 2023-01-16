@@ -144,6 +144,39 @@ export const getBatteryResult = (lastWsMessage: any) => {
       ],
     },
     {
+      header: "Elektriska motorer",
+      values: [
+        {
+          label: "Antal motorer",
+          value:
+            lastWsMessage[1].details?.electrical_engines?.number_of_engines,
+          decimals: 0,
+          unit: "st",
+        },
+        {
+          label: "Kraft per motor",
+          value:
+            lastWsMessage[1].details?.electrical_engines?.power_per_engine_kW,
+          decimals: 3,
+          unit: "kW",
+        },
+        {
+          label: "Volym per motor",
+          value:
+            lastWsMessage[1].details?.electrical_engines?.volume_per_engine_m3,
+          decimals: 3,
+          unit: "m³",
+        },
+        {
+          label: "Vikt per motor",
+          value:
+            lastWsMessage[1].details?.electrical_engines?.weight_per_engine_kg,
+          decimals: 3,
+          unit: "kg",
+        },
+      ],
+    },
+    {
       header: "Batterisystem",
       values: [
         {
@@ -163,39 +196,6 @@ export const getBatteryResult = (lastWsMessage: any) => {
           value: lastWsMessage[1].details?.battery_system?.capacity_kWh,
           decimals: 3,
           unit: "kWh",
-        },
-      ],
-    },
-    {
-      header: "Elektriska system",
-      values: [
-        {
-          label: "Antal motorer",
-          value:
-            lastWsMessage[1].details?.electrical_engines?.number_of_engines,
-          decimals: 0,
-          unit: "st",
-        },
-        {
-          label: "Vikt per motor",
-          value:
-            lastWsMessage[1].details?.electrical_engines?.weight_per_engine_kg,
-          decimals: 3,
-          unit: "kg",
-        },
-        {
-          label: "Volym per motor",
-          value:
-            lastWsMessage[1].details?.electrical_engines?.volume_per_engine_m3,
-          decimals: 3,
-          unit: "m³",
-        },
-        {
-          label: "Kraft per motor",
-          value:
-            lastWsMessage[1].details?.electrical_engines?.power_per_engine_kW,
-          decimals: 3,
-          unit: "kW",
         },
       ],
     },

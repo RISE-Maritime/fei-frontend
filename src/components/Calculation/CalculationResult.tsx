@@ -11,13 +11,19 @@ interface Props {}
 const CalculationResult: React.FC<Props> = () => {
   const { lastMessage, enabled } = useContext(CalculationContext);
 
-  if (
-    !lastMessage ||
-    lastMessage.errors != null ||
-    !lastMessage[0] ||
-    !lastMessage[1] ||
-    !enabled
-  )
+  if (lastMessage != null && lastMessage.errors != null) {
+    return (
+      <Container>
+        {lastMessage.errors.map((error: string, i: number) => (
+          <Typography key={i} sx={{ textAlign: "center" }}>
+            {error}
+          </Typography>
+        ))}
+      </Container>
+    );
+  }
+
+  if (!lastMessage || !lastMessage[0] || !lastMessage[1] || !enabled)
     return null;
 
   const outputGasHydrogen = getGasHydrogenResult(lastMessage);
@@ -78,6 +84,7 @@ const InfoDisplay: React.FC<{
   value: number;
   unit?: string;
   decimals?: number;
+  color?: "success" | "warning";
 }> = ({ label, value, unit, decimals = 3 }) => {
   return (
     <div>
