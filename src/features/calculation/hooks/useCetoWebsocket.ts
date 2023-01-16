@@ -28,8 +28,6 @@ const useCetoWebsocket = (
     )
       return;
 
-    console.log(voyage);
-
     const json = {
       function: "suggest_alternative_energy_systems", //"estimate_vessel_gas_hydrogen_system",
       vessel_data: {

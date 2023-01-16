@@ -74,8 +74,8 @@ const LandingPage = () => {
               <CalculationResult />
             </OverlayItem>
           </OverlayContainer>
+          <Map infrastructure={data} />
         </CalculationHandler>
-        <Map infrastructure={data} />
       </MapProvider>
     </Container>
   );

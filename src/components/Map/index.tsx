@@ -1,22 +1,25 @@
-import Box from "@mui/material/Box"
-import { useCallback, useContext, useMemo, useState } from "react"
+import Box from "@mui/material/Box";
+import { useCallback, useContext, useMemo, useState } from "react";
 import MapGL, {
   GeolocateControl,
+  Layer,
   MapLayerMouseEvent,
   Marker,
+  Source,
   useMap,
-} from "react-map-gl"
-import VOYAGER from "./voyager.json"
+} from "react-map-gl";
+import VOYAGER from "./voyager.json";
 
-import maplibregl from "maplibre-gl" // ! is important here
-import { styled } from "@mui/material"
+import maplibregl from "maplibre-gl"; // ! is important here
+import { styled } from "@mui/material";
 //import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
-import { useMatch, useNavigate } from "react-router-dom"
-import InfrastructurePin from "./InfrastructurePin"
-import { useEffect } from "react"
-import { useRecoilValue } from "recoil"
-import { infrastructureState } from "../../recoil/atoms"
-import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler"
+import { useMatch, useNavigate } from "react-router-dom";
+import InfrastructurePin from "./InfrastructurePin";
+import { useEffect } from "react";
+import { useRecoilValue } from "recoil";
+import { infrastructureState } from "../../recoil/atoms";
+import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
+import CalculationPopup from "./CalculationPopup";
 
 const Container = styled(Box)`
   position: absolute;
@@ -24,7 +27,7 @@ const Container = styled(Box)`
   right: 0;
   bottom: 0;
   left: 0;
-`
+`;
 
 //maplibregl.workerClass = maplibreglWorker
 /*
@@ -38,18 +41,18 @@ function DeckGLOverlay(props) {
 */
 
 type VoyagePoint = {
-  key: string
-  lat: number
-  lng: number
-}
+  key: string;
+  lat: number;
+  lng: number;
+};
 
 export default function Map() {
   const { infrastructureId = "" } =
-    useMatch("/:infrastructureId/")?.params || {}
-  const navigate = useNavigate()
-  const infrastructure = useRecoilValue(infrastructureState)
+    useMatch("/:infrastructureId/")?.params || {};
+  const navigate = useNavigate();
+  const infrastructure = useRecoilValue(infrastructureState);
 
-  const { map } = useMap()
+  const { map } = useMap();
 
   const {
     onAddVoyageLeg,
@@ -62,13 +65,13 @@ export default function Map() {
     onSetVoyageData,
     enabled,
     setEnabled,
-  } = useContext(CalculationContext)
+  } = useContext(CalculationContext);
 
-  const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([])
-  const [editingVoyage, setEditingVoyage] = useState(true)
+  const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
+  const [editingVoyage, setEditingVoyage] = useState(true);
 
   useEffect(() => {
-    const selectedInfrastructure = infrastructure[infrastructureId]
+    const selectedInfrastructure = infrastructure[infrastructureId];
     if (infrastructureId && selectedInfrastructure && map) {
       map.flyTo({
         center: [
@@ -76,9 +79,9 @@ export default function Map() {
           selectedInfrastructure.latitude,
         ],
         //zoom: 10,
-      })
+      });
     }
-  }, [infrastructureId, infrastructure, map])
+  }, [infrastructureId, infrastructure, map]);
 
   const pins = useMemo(
     () =>
@@ -97,43 +100,99 @@ export default function Map() {
         </Marker>
       )),
     [infrastructure, infrastructureId, navigate]
-  )
+  );
 
   const removeVoyagePoint = useCallback(
     (point: VoyagePoint) => {
       setVoyagePoints(
-        voyagePoints.filter(oldPoint => point.key !== oldPoint.key)
-      )
+        voyagePoints.filter((oldPoint) => point.key !== oldPoint.key)
+      );
     },
     [voyagePoints]
-  )
+  );
 
   const addVoyagePoint = useCallback(
     (e: MapLayerMouseEvent) => {
       if (editingVoyage) {
-        const { lng, lat } = e.lngLat
-        setVoyagePoints([...voyagePoints, { lng, lat, key: `(${lat},${lng})` }])
+        const { lng, lat } = e.lngLat;
+        if (voyagePoints.length > 0) {
+          const lastVoyagePoint = voyagePoints.slice(-1)[0];
+          const dist = distanceFromCoordinates(
+            { lat, lng },
+            { ...lastVoyagePoint }
+          );
+
+          onAddVoyageLeg(parseFloat(dist.toFixed(1)));
+        }
+        setVoyagePoints([
+          ...voyagePoints,
+          { lng, lat, key: `(${lat},${lng})` },
+        ]);
       }
     },
-    [voyagePoints, editingVoyage]
-  )
+    [voyagePoints, editingVoyage, onAddVoyageLeg]
+  );
 
   const voyageMarkers = useMemo(
     () =>
-      voyagePoints.map(point => (
+      voyagePoints.map((point) => (
         <Marker
           key={point.key}
           longitude={point.lng}
           latitude={point.lat}
           anchor="center"
-          onClick={e => {
-            e.originalEvent.stopPropagation()
-            return removeVoyagePoint(point)
+          onClick={(e) => {
+            e.originalEvent.stopPropagation();
+            return removeVoyagePoint(point);
           }}
         ></Marker>
       )),
     [voyagePoints, removeVoyagePoint]
-  )
+  );
+
+  const voyageLines = useMemo(() => {
+    return (
+      <Source
+        type="geojson"
+        data={{
+          type: "Feature",
+          properties: {},
+          geometry: {
+            type: "LineString",
+            coordinates: voyagePoints.map((point) => [point.lng, point.lat]),
+          },
+        }}
+      >
+        <Layer
+          type="line"
+          layout={{ "line-join": "round" }}
+          paint={{
+            "line-width": 3,
+            "line-color": "#90caf9",
+          }}
+        />
+      </Source>
+    );
+  }, [voyagePoints]);
+
+  const popups = useMemo(() => {
+    return voyagePoints.map((vp, i) => {
+      if (i < 1) return null;
+
+      const prevPoint = voyagePoints[i - 1];
+      const coord = halfwayPoint(vp, prevPoint);
+      console.log(vp, coord);
+      return (
+        <CalculationPopup
+          key={i}
+          index={i - 1}
+          coord={coord}
+          onSetVoyageInformation={onSetVoyageInformation}
+          voyageLeg={voyageLegs[i - 1]}
+        />
+      );
+    });
+  }, [voyagePoints, onSetVoyageInformation, voyageLegs]);
 
   return (
     <Container>
@@ -152,7 +211,55 @@ export default function Map() {
         <GeolocateControl position="top-right" />
         {pins}
         {voyageMarkers}
+        {voyageLines}
+        {voyagePoints.length > 1 && popups}
       </MapGL>
     </Container>
-  )
+  );
+}
+
+type Point = {
+  lng: number;
+  lat: number;
+};
+
+const EARTH_RADIUS_KM = 3963;
+
+function distanceFromCoordinates(p1: Point, p2: Point): number {
+  const lat1 = p1.lat * (Math.PI / 180);
+  const lat2 = p2.lat * (Math.PI / 180);
+  const lng1 = p1.lng * (Math.PI / 180);
+  const lng2 = p2.lng * (Math.PI / 180);
+
+  return (
+    Math.acos(
+      Math.sin(lat1) * Math.sin(lat2) +
+        Math.cos(lat1) * Math.cos(lat2) * Math.cos(lng2 - lng1)
+    ) * EARTH_RADIUS_KM
+  );
+}
+
+function halfwayPoint(p1: Point, p2: Point): Point {
+  const lat1 = p1.lat * (Math.PI / 180);
+  const lat2 = p2.lat * (Math.PI / 180);
+  const lng1 = p1.lng * (Math.PI / 180);
+  const lng2 = p2.lng * (Math.PI / 180);
+
+  const dLon = (p2.lng - p1.lng) * (Math.PI / 180);
+
+  const Bx = Math.cos(lat2) * Math.cos(dLon);
+  const By = Math.cos(lat2) * Math.sin(dLon);
+  const lat3 = Math.atan2(
+    Math.sin(lat1) + Math.sin(lat2),
+    Math.sqrt((Math.cos(lat1) + Bx) * (Math.cos(lat1) + Bx) + By * By)
+  );
+  const lon3 = lng1 + Math.atan2(By, Math.cos(lat1) + Bx);
+
+  const lat = lat3 * (180 / Math.PI);
+  const lng = lon3 * (180 / Math.PI);
+
+  return {
+    lat,
+    lng,
+  };
 }

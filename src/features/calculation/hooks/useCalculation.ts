@@ -20,8 +20,8 @@ const useCalculation = () => {
   });
   const [enabled, setEnabled] = useState(true);
 
-  const onAddVoyageLeg = useCallback(() => {
-    setVoyageLegs((prev) => [{}, ...prev]);
+  const onAddVoyageLeg = useCallback((length?: number) => {
+    setVoyageLegs((prev) => [...prev, { length }]);
   }, []);
 
   const onSetVoyageInformation = useCallback(
