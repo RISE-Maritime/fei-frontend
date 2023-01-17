@@ -24,6 +24,8 @@ const Calculation = () => {
     onSetVoyageData,
     enabled,
     setEnabled,
+    editingVoyage,
+    onSetEdititingVoyage,
   } = useContext(CalculationContext);
 
   return (
@@ -48,6 +50,8 @@ const Calculation = () => {
           setVoyageInformation={onSetVoyageInformation}
           setVoyageSummary={onSetVoyageData}
           voyageSummary={voyageData}
+          editingVoyage={editingVoyage}
+          setEditingVoyage={onSetEdititingVoyage}
         />
       )}
     </>

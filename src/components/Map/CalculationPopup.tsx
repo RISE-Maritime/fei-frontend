@@ -83,10 +83,10 @@ const InputContainer = styled("div")`
 `;
 
 export default memo(
-  CalculationPopup,
-  (prev, next) =>
-    prev.coord.lat !== next.coord.lat &&
-    prev.coord.lng !== next.coord.lng &&
-    prev.voyageLeg.depth !== next.voyageLeg.depth &&
-    prev.voyageLeg.speed !== next.voyageLeg.speed
+  CalculationPopup
+  // (prev, next) =>
+  //   prev.coord.lat !== next.coord.lat &&
+  //   prev.coord.lng !== next.coord.lng &&
+  //   prev.voyageLeg.depth !== next.voyageLeg?.depth &&
+  //   prev.voyageLeg.speed !== next.voyageLeg.speed
 );

@@ -56,20 +56,13 @@ export default function Map() {
 
   const {
     onAddVoyageLeg,
-    onRemoveVoyageLeg,
-    onSetVesselInformation,
     onSetVoyageInformation,
-    vesselInformation,
     voyageLegs,
-    voyageData,
-    onSetVoyageData,
-    enabled,
-    setEnabled,
     onReplaceVoyageLegs,
+    editingVoyage,
   } = useContext(CalculationContext);
 
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
-  const [editingVoyage, setEditingVoyage] = useState(true);
 
   useEffect(() => {
     const selectedInfrastructure = infrastructure[infrastructureId];
@@ -116,12 +109,12 @@ export default function Map() {
       const secondPoint = isLast ? null : voyagePoints[pointIndex + 1];
 
       const dist =
-        !isLast && secondPoint != null
+        !isLast && !isFirst && secondPoint != null
           ? distanceFromCoordinates(firstPoint, secondPoint)
           : null;
 
       onReplaceVoyageLegs(
-        pointIndex - 1,
+        Math.max(pointIndex - 1, 0),
         isLast ? 1 : 2,
         dist != null ? { length: parseFloat(dist.toFixed(1)) } : undefined
       );
@@ -265,7 +258,6 @@ function halfwayPoint(p1: Point, p2: Point): Point {
   const lat1 = p1.lat * (Math.PI / 180);
   const lat2 = p2.lat * (Math.PI / 180);
   const lng1 = p1.lng * (Math.PI / 180);
-  const lng2 = p2.lng * (Math.PI / 180);
 
   const dLon = (p2.lng - p1.lng) * (Math.PI / 180);
 

@@ -6,7 +6,10 @@ import {
 } from "../types/calculationTypes";
 
 const useCalculation = () => {
-  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({});
+  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({
+    time_anchored: 0,
+    time_at_berth: 0,
+  });
   const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);
   const [vesselInformation, setVesselInformation] = useState<
     Partial<CalculationVessel>
@@ -19,6 +22,7 @@ const useCalculation = () => {
     number_of_propulsion_engines: 1,
   });
   const [enabled, setEnabled] = useState(true);
+  const [editingVoyage, setEdititingVoyage] = useState(false);
 
   const onAddVoyageLeg = useCallback((length?: number) => {
     setVoyageLegs((prev) => [...prev, { length }]);
@@ -76,6 +80,11 @@ const useCalculation = () => {
     []
   );
 
+  const onSetEdititingVoyage = useCallback(
+    (editing: boolean) => setEdititingVoyage(editing),
+    [setEdititingVoyage]
+  );
+
   return {
     onAddVoyageLeg,
     onSetVoyageInformation,
@@ -88,6 +97,8 @@ const useCalculation = () => {
     vesselInformation,
     enabled,
     setEnabled,
+    onSetEdititingVoyage,
+    editingVoyage,
   };
 };
 
