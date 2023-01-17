@@ -1,5 +1,5 @@
 import React, { memo, useContext, useState } from "react";
-import { Tab, Tabs } from "@mui/material";
+import { styled, Tab, Tabs } from "@mui/material";
 import Voyage from "./Voyage";
 import Vessel from "./Vessel";
 import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
@@ -29,7 +29,7 @@ const Calculation = () => {
   } = useContext(CalculationContext);
 
   return (
-    <>
+    <Container>
       <Tabs value={tab} onChange={(_, tab) => setTab(tab)}>
         <Tab label="Fartyg"></Tab>
         <Tab label="Rutt"></Tab>
@@ -54,8 +54,14 @@ const Calculation = () => {
           setEditingVoyage={onSetEdititingVoyage}
         />
       )}
-    </>
+    </Container>
   );
 };
+
+const Container = styled("div")`
+  height: calc(100vh - 25rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+`;
 
 export default memo(Calculation);

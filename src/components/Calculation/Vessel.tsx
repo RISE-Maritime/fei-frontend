@@ -27,7 +27,7 @@ interface Props {
 
 const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
   return (
-    <Stack gap={2}>
+    <Container gap={2}>
       <FormControlLabel
         label="Längd"
         labelPlacement="top"
@@ -384,7 +384,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled, setEnabled }) => {
           }
         />
       </Stack>
-    </Stack>
+    </Container>
   );
 };
 
@@ -395,5 +395,9 @@ const HalfWidthLabel = styled(FormControlLabel)(({ theme }) => ({
     width: "50%",
   },
 }));
+
+const Container = styled(Stack)`
+  margin-right: 2px;
+`;
 
 export default Vessel;
