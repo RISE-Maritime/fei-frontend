@@ -17,6 +17,7 @@ const useCetoWebsocket = (
     `${getWsBaseUrl()}/api/ceto_ws`,
     {
       onOpen: () => console.log("websocket open"),
+      onClose: () => console.log("websocket close"),
     }
   );
 

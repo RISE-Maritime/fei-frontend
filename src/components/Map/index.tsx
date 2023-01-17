@@ -196,7 +196,7 @@ export default function Map() {
 
       const prevPoint = voyagePoints[i - 1];
       const coord = halfwayPoint(vp, prevPoint);
-      console.log(vp, coord);
+
       return (
         <CalculationPopup
           key={i}
@@ -254,6 +254,9 @@ function distanceFromCoordinates(p1: Point, p2: Point): number {
   );
 }
 
+/**
+ * Halfwaypoint between p1 and p2
+ */
 function halfwayPoint(p1: Point, p2: Point): Point {
   const lat1 = p1.lat * (Math.PI / 180);
   const lat2 = p2.lat * (Math.PI / 180);

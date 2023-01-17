@@ -30,8 +30,6 @@ const useCalculation = () => {
 
   const onSetVoyageInformation = useCallback(
     (index: number, updated: Partial<VoyageLeg>) => {
-      // if (Object.values(updated).some(Number.isNaN)) return;
-
       setVoyageLegs((prev) => {
         const localRouteLegs = [...prev];
         localRouteLegs[index] = { ...localRouteLegs[index], ...updated };
