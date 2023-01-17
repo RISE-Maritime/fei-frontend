@@ -1,0 +1,76 @@
+import { useCallback, useState } from "react";
+import {
+  CalculationVessel,
+  VoyageData,
+  VoyageLeg,
+} from "../types/calculationTypes";
+
+const useCalculation = () => {
+  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({});
+  const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);
+  const [vesselInformation, setVesselInformation] = useState<
+    Partial<CalculationVessel>
+  >({
+    propulsion_engine_type: "SSD",
+    propulsion_engine_fuel_type: "HFO",
+    propulsion_engine_age: "after_2000",
+    type: "bulk_carrier",
+    double_ended: false,
+    number_of_propulsion_engines: 1,
+  });
+  const [enabled, setEnabled] = useState(true);
+
+  const onAddVoyageLeg = useCallback(() => {
+    setVoyageLegs((prev) => [{}, ...prev]);
+  }, []);
+
+  const onSetVoyageInformation = useCallback(
+    (index: number, updated: Partial<VoyageLeg>) => {
+      // if (Object.values(updated).some(Number.isNaN)) return;
+
+      setVoyageLegs((prev) => {
+        const localRouteLegs = [...prev];
+        localRouteLegs[index] = { ...localRouteLegs[index], ...updated };
+        return localRouteLegs;
+      });
+    },
+    []
+  );
+
+  const onRemoveVoyageLeg = useCallback((index: number) => {
+    setVoyageLegs((prev) => {
+      const localRouteLegs = [...prev];
+      localRouteLegs.splice(index, 1);
+      return localRouteLegs;
+    });
+  }, []);
+
+  const onSetVesselInformation = useCallback(
+    (key: keyof CalculationVessel, value: any) => {
+      setVesselInformation((prev) => ({ ...prev, [key]: value }));
+    },
+    []
+  );
+
+  const onSetVoyageData = useCallback(
+    (key: keyof VoyageData, value: number) => {
+      setVoyageData((prev) => ({ ...prev, [key]: value }));
+    },
+    []
+  );
+
+  return {
+    onAddVoyageLeg,
+    onSetVoyageInformation,
+    onRemoveVoyageLeg,
+    onSetVesselInformation,
+    onSetVoyageData,
+    voyageData,
+    voyageLegs,
+    vesselInformation,
+    enabled,
+    setEnabled,
+  };
+};
+
+export default useCalculation;

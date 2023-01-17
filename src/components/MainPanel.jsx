@@ -5,9 +5,10 @@ import {
   Accordion,
   AccordionSummary,
   AccordionDetails,
-} from "@mui/material"
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore"
-import InfrastructureListing from "./InfrastructureListing"
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import InfrastructureListing from "./InfrastructureListing";
+import Calculation from "./Calculation";
 
 const Container = styled(Paper)`
   overflow-y: auto;
@@ -17,11 +18,11 @@ const Container = styled(Paper)`
   flex-direction: column;
   justify-content: space-between;
   padding: 1em;
-`
+`;
 
 const AccordionContainer = styled("div")`
   padding: 1em 0;
-`
+`;
 
 const FilterAccordion = ({ title, children, ...props }) => (
   <Accordion elevation={3} {...props}>
@@ -30,7 +31,7 @@ const FilterAccordion = ({ title, children, ...props }) => (
     </AccordionSummary>
     <AccordionDetails>{children}</AccordionDetails>
   </Accordion>
-)
+);
 
 export default function TabPanel({}) {
   return (
@@ -47,7 +48,7 @@ export default function TabPanel({}) {
             <Typography>What if...?</Typography>
           </FilterAccordion>
           <FilterAccordion title="Räkna">
-            <Typography>1 + 1 = vätgas</Typography>
+            <Calculation />
           </FilterAccordion>
         </AccordionContainer>
       </div>
@@ -56,5 +57,5 @@ export default function TabPanel({}) {
         FEI v0.0.1
       </Typography>
     </Container>
-  )
+  );
 }

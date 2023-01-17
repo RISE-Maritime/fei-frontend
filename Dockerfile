@@ -5,8 +5,10 @@ FROM node:14 as builder
 WORKDIR /.
 COPY package.json .
 COPY src ./src
+COPY tsconfig.json .
 COPY public ./public
 RUN npm install
+
 RUN npm run build
 
 # EXTERNAL STAGE
