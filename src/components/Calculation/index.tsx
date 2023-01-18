@@ -59,7 +59,7 @@ const Calculation = () => {
 };
 
 const Container = styled("div")`
-  height: calc(100vh - 25rem);
+  height: calc(100vh - 32rem);
   overflow-y: auto;
   overflow-x: hidden;
 `;
