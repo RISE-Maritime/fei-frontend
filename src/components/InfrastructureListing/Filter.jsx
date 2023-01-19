@@ -6,6 +6,10 @@ export default function Filter({}) {
       <FormControlLabel control={<Checkbox defaultChecked />} label="El" />
       <FormControlLabel
         control={<Checkbox defaultChecked />}
+        label="Vätgas flytande"
+      />
+      <FormControlLabel
+        control={<Checkbox defaultChecked />}
         label="Vätgas trycksatt"
       />
     </div>
