@@ -101,6 +101,7 @@ const InfoDisplay: React.FC<{
 const Container = styled(Paper)`
   position: relative;
   padding: 20px;
+  max-height: calc(100vh - 65px);
 `;
 
 const CalculationSectionCard = styled("div")`

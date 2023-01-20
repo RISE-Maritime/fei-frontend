@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   Fab,
   FormControlLabel,
+  FormLabel,
   IconButton,
   Input,
   Stack,
@@ -22,6 +23,8 @@ interface Props {
   voyageLegs: Array<Partial<VoyageLeg>>;
   voyageSummary: Partial<VoyageData>;
   setVoyageSummary: (field: keyof VoyageData, value: number) => void;
+  editingVoyage: boolean;
+  setEditingVoyage: (editing: boolean) => void;
 }
 
 const Voyage: React.FC<Props> = ({
@@ -31,15 +34,52 @@ const Voyage: React.FC<Props> = ({
   removeVoyageLeg,
   voyageSummary,
   setVoyageSummary,
+  editingVoyage,
+  setEditingVoyage,
 }) => {
+  const fabMenu = useMemo(
+    () => (
+      <Stack
+        sx={{ mt: 4 }}
+        direction="row"
+        alignItems="center"
+        justifyContent="center"
+      >
+        <Fab
+          sx={{ mr: 2 }}
+          disabled={editingVoyage && voyageInformation.length > 0}
+          color="primary"
+          variant="extended"
+          onClick={() => {
+            setEditingVoyage(false);
+            addVoyageLeg();
+          }}
+        >
+          <AddIcon sx={{ mr: 1 }} />
+          Lägg till i lista
+        </Fab>
+        <Fab
+          disabled={voyageInformation.length > 0 && !editingVoyage}
+          color="secondary"
+          variant="extended"
+          onClick={() => {
+            setEditingVoyage(true);
+          }}
+        >
+          <AddIcon sx={{ mr: 1 }} />
+          {editingVoyage ? "Använder karta" : "Använd karta"}
+        </Fab>
+      </Stack>
+    ),
+    [addVoyageLeg, editingVoyage, setEditingVoyage, voyageInformation.length]
+  );
+
   if (voyageInformation.length <= 0) {
     return (
       <Container>
         <Stack alignItems="center" spacing={3}>
           <Typography>Inga distanser hittade</Typography>
-          <Fab color="primary" onClick={addVoyageLeg}>
-            <AddIcon />
-          </Fab>
+          {fabMenu}
         </Stack>
       </Container>
     );
@@ -95,6 +135,7 @@ const Voyage: React.FC<Props> = ({
         {voyageInformation.map((voyage, i) => (
           <React.Fragment key={i}>
             <Input
+              disabled={editingVoyage}
               type="number"
               size="small"
               onChange={(e) =>
@@ -136,17 +177,17 @@ const Voyage: React.FC<Props> = ({
               value={voyage.speed ?? ""}
               placeholder="kn"
             />
-            <IconButton size="small" onClick={() => removeVoyageLeg(i)}>
+            <IconButton
+              disabled={editingVoyage}
+              size="small"
+              onClick={() => removeVoyageLeg(i)}
+            >
               <ClearIcon />
             </IconButton>
           </React.Fragment>
         ))}
       </Table>
-      <Stack alignItems="center">
-        <Fab color="primary" onClick={addVoyageLeg}>
-          <AddIcon />
-        </Fab>
-      </Stack>
+      {fabMenu}
     </Container>
   );
 };
@@ -157,6 +198,7 @@ const Container = styled("div")`
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  margin-right: 20px;
 `;
 
 const Table = styled("div")`
@@ -169,7 +211,7 @@ const Table = styled("div")`
   align-items: top;
 `;
 
-const Header = styled("span")`
+const Header = styled(FormLabel)`
   font-size: 14px;
   font-weight: 600;
 `;

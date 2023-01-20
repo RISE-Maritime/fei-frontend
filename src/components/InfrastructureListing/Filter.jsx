@@ -1,4 +1,4 @@
-import { Checkbox, FormControlLabel } from "@mui/material"
+import { Checkbox, FormControlLabel } from "@mui/material";
 
 export default function Filter({}) {
   return (
@@ -13,5 +13,5 @@ export default function Filter({}) {
         label="Vätgas trycksatt"
       />
     </div>
-  )
+  );
 }

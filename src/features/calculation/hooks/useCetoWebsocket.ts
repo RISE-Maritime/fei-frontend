@@ -14,10 +14,7 @@ const useCetoWebsocket = (
   enabled: boolean
 ) => {
   const { sendMessage, lastMessage } = useWebSocket(
-    `${getWsBaseUrl()}/api/ceto_ws`,
-    {
-      onOpen: () => console.log("websocket open"),
-    }
+    `${getWsBaseUrl()}/api/ceto_ws`
   );
 
   useEffect(() => {
@@ -29,8 +26,6 @@ const useCetoWebsocket = (
       voyage.some((leg) => Object.values(leg).some((val) => val == null))
     )
       return;
-
-    console.log(voyage);
 
     const json = {
       function: "suggest_alternative_energy_systems",
