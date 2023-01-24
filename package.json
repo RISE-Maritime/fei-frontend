@@ -14,12 +14,16 @@
     "@types/react": "^18.0.25",
     "@types/react-dom": "^18.0.8",
     "deck.gl": "^8.8.7",
+    "i18next": "^22.4.9",
+    "i18next-browser-languagedetector": "^7.0.1",
+    "i18next-parser": "^7.6.0",
     "mapbox-gl": "npm:empty-npm-package@^1.0.0",
     "maplibre-gl": "^2.4.0",
     "ra-data-json-server": "^4.2.6",
     "react": "^18.2.0",
     "react-admin": "^4.2.6",
     "react-dom": "^18.2.0",
+    "react-i18next": "^12.1.4",
     "react-map-gl": "^7.0.18",
     "react-router-dom": "^6.4.2",
     "react-scripts": "5.0.1",
@@ -34,7 +38,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "translations": "npx i18next 'src/**/*.{js,ts,jsx,tsx}' [-oc]"
   },
   "eslintConfig": {
     "extends": [

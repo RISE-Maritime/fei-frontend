@@ -5,10 +5,12 @@ import {
   Accordion,
   AccordionSummary,
   AccordionDetails,
+  AccordionProps,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import InfrastructureListing from "./InfrastructureListing";
 import Calculation from "./Calculation";
+import { useTranslation } from "react-i18next";
 
 const Container = styled(Paper)`
   overflow-y: auto;
@@ -24,7 +26,11 @@ const AccordionContainer = styled("div")`
   padding: 1em 0;
 `;
 
-const FilterAccordion = ({ title, children, ...props }) => (
+interface Props extends AccordionProps {
+  title: string;
+}
+
+const FilterAccordion: React.FC<Props> = ({ title, children, ...props }) => (
   <Accordion elevation={3} {...props}>
     <AccordionSummary expandIcon={<ExpandMoreIcon />}>
       <Typography>{title}</Typography>
@@ -33,12 +39,13 @@ const FilterAccordion = ({ title, children, ...props }) => (
   </Accordion>
 );
 
-export default function TabPanel({}) {
+export default function TabPanel() {
+  const { t } = useTranslation();
   return (
     <Container elevation={3}>
       <div>
         <Typography variant="h6" gutterBottom>
-          Vätgas- och elinfrastruktur för sveriges kuster
+          {t("mainPanel.header")}
         </Typography>
         <AccordionContainer>
           <FilterAccordion defaultExpanded title="Fasta installationer">
@@ -47,7 +54,7 @@ export default function TabPanel({}) {
           <FilterAccordion title="Scenarion">
             <Typography>What if...?</Typography>
           </FilterAccordion>
-          <FilterAccordion title="Räkna">
+          <FilterAccordion title={t("mainPanel.actions.count", "Räkna")}>
             <Calculation />
           </FilterAccordion>
         </AccordionContainer>
