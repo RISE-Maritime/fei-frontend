@@ -1,22 +1,22 @@
-import * as React from "react"
-import { Admin, Resource } from "react-admin"
-import { RecoilRoot } from "recoil"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import jsonServerProvider from "ra-data-json-server"
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
-import UserIcon from "@mui/icons-material/Group"
+import * as React from "react";
+import { Admin, Resource } from "react-admin";
+import { RecoilRoot } from "recoil";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import jsonServerProvider from "ra-data-json-server";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import UserIcon from "@mui/icons-material/Group";
 
 import {
   InfrastructureList,
   InfrastructureEdit,
   InfrastructureCreate,
-} from "./components/Infrastructure"
-import LandingPage from "./components/LandingPage"
-import { ThemeProvider } from "@mui/material"
-import theme from "./theme"
+} from "./components/Infrastructure";
+import LandingPage from "./components/LandingPage";
+import { ThemeProvider } from "@mui/material";
+import theme from "./theme";
 
 function NoMatch() {
-  let location = useLocation()
+  let location = useLocation();
 
   return (
     <div>
@@ -24,12 +24,12 @@ function NoMatch() {
         No match for <code>{location.pathname}</code>
       </h3>
     </div>
-  )
+  );
 }
 
 const dataProvider = jsonServerProvider(
   window.location.protocol + "//" + window.location.host + "/api"
-)
+);
 const ReactAdmin = () => {
   return (
     <Admin basename="/admin" dataProvider={dataProvider}>
@@ -42,10 +42,10 @@ const ReactAdmin = () => {
       />{" "}
       : null
     </Admin>
-  )
-}
+  );
+};
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 const App = () => (
   <RecoilRoot>
@@ -61,6 +61,6 @@ const App = () => (
       </ThemeProvider>
     </QueryClientProvider>
   </RecoilRoot>
-)
+);
 
-export default App
+export default App;
