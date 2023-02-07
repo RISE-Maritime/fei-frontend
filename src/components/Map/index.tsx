@@ -12,7 +12,7 @@ import VOYAGER from "./voyager.json";
 
 import maplibregl from "maplibre-gl"; // ! is important here
 import { styled } from "@mui/material";
-//import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker"
+import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
 import { useMatch, useNavigate } from "react-router-dom";
 import InfrastructurePin from "./InfrastructurePin";
 import { useEffect } from "react";
@@ -29,7 +29,8 @@ const Container = styled(Box)`
   left: 0;
 `;
 
-//maplibregl.workerClass = maplibreglWorker
+(maplibregl as any).workerClass = maplibreglWorker;
+
 /*
 // DeckGLOverlay is necessary to use DeckGL with react-map-gl v7
 // see: https://deck.gl/docs/api-reference/mapbox/mapbox-overlay

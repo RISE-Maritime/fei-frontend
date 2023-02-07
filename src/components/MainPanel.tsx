@@ -61,7 +61,7 @@ export default function TabPanel() {
       </div>
       <Typography variant="caption">
         Copyright © <a href="https://ri.se">RISE</a> {new Date().getFullYear()}{" "}
-        FEI v0.0.1
+        FEI v0.0.2
       </Typography>
     </Container>
   );
