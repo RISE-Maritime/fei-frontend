@@ -1,4 +1,4 @@
-import Box from "@mui/material/Box";
+import React, { useEffect } from "react";
 import { useCallback, useContext, useMemo, useState } from "react";
 import MapGL, {
   GeolocateControl,
@@ -11,11 +11,9 @@ import MapGL, {
 import VOYAGER from "./voyager.json";
 
 import maplibregl from "maplibre-gl"; // ! is important here
-import { styled } from "@mui/material";
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
 import { useMatch, useNavigate } from "react-router-dom";
 import InfrastructurePin from "./InfrastructurePin";
-import { useEffect } from "react";
 import { useRecoilValue } from "recoil";
 import { infrastructureState } from "../../recoil/atoms";
 import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";

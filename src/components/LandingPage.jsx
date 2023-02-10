@@ -1,7 +1,7 @@
+import React, { Suspense } from "react";
 import { Grid, styled } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import "maplibre-gl/dist/maplibre-gl.css";
-import * as React from "react";
 import { useSetRecoilState } from "recoil";
 import { infrastructureState } from "../recoil/atoms";
 import InfrastructureInsight from "./InfrastructureInsight";
@@ -11,27 +11,27 @@ import { MapProvider } from "react-map-gl";
 import { useMatch } from "react-router-dom";
 import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
 import CalculationResult from "./Calculation/CalculationResult";
-import Layout from "./Layout";
-import Header from "./Header";
 import { useTranslation } from "react-i18next";
 
-const Container = styled("div")`
-  position: relative;
-  height: 100vh;
-`;
+const LazyMap = React.lazy(() => import("./Map"));
 
-const OverlayContainer = styled(Grid)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 10px;
-`;
+// const Container = styled("div")`
+//   position: relative;
+//   height: 100vh;
+// `;
 
-const OverlayItem = styled(Grid)`
-  z-index: 10;
-  height: 100%;
-`;
+// const OverlayContainer = styled(Grid)`
+//   position: absolute;
+//   top: 0;
+//   left: 0;
+//   right: 0;
+//   padding: 10px;
+// `;
+
+// const OverlayItem = styled(Grid)`
+//   z-index: 10;
+//   height: 100%;
+// `;
 
 const LandingPage = () => {
   const setInfrastructure = useSetRecoilState(infrastructureState);
@@ -59,9 +59,6 @@ const LandingPage = () => {
     }
   }, [data, setInfrastructure]);
 
-  if (isLoading) {
-    return <h1>Loading ...</h1>;
-  }
   if (isError) {
     return <h1>Error: {error}</h1>;
   }
@@ -69,10 +66,9 @@ const LandingPage = () => {
   return (
     <MapProvider>
       <CalculationHandler>
-        <Layout>
-          <Header />
-          <Map infrastructure={data} />
-        </Layout>
+        <Suspense>
+          <LazyMap infrastructure={data} />
+        </Suspense>
       </CalculationHandler>
     </MapProvider>
     // <Container>

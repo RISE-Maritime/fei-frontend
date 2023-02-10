@@ -22,8 +22,7 @@ const DEFAULT_LANGUAGES = new Map<string, string>([
 const LanguageSelector: React.FC<Props> = ({
   languages = DEFAULT_LANGUAGES,
 }) => {
-  const { t, i18n } = useTranslation();
-  console.log(i18n.language);
+  const { i18n } = useTranslation();
 
   const onSelect = useCallback(
     (e: string) => {
