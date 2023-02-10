@@ -38,6 +38,12 @@ const LandingPage = () => {
   );
   const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {};
 
+  const { t } = useTranslation();
+
+  React.useEffect(() => {
+    document.title = t("general.projectName");
+  }, [t]);
+
   React.useEffect(() => {
     // Reduce to save by ID
     if (data && data.length > 0) {
