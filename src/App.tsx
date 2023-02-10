@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import jsonServerProvider from "ra-data-json-server";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import UserIcon from "@mui/icons-material/Group";
+import { ThemeProvider } from "styled-components";
 
 import {
   InfrastructureList,
@@ -12,7 +13,6 @@ import {
   InfrastructureCreate,
 } from "./components/Infrastructure";
 import LandingPage from "./components/LandingPage";
-import { ThemeProvider } from "@mui/material";
 import theme from "./theme";
 
 function NoMatch() {

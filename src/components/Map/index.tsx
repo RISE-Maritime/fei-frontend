@@ -21,26 +21,6 @@ import { infrastructureState } from "../../recoil/atoms";
 import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
 import CalculationPopup from "./CalculationPopup";
 
-const Container = styled(Box)`
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-`;
-
-// (maplibregl as any).workerClass = maplibreglWorker;
-
-/*
-// DeckGLOverlay is necessary to use DeckGL with react-map-gl v7
-// see: https://deck.gl/docs/api-reference/mapbox/mapbox-overlay
-function DeckGLOverlay(props) {
-  const overlay = useControl(() => new MapboxOverlay({interleaved:false,...props}));
-  overlay.setProps(props);
-  return null;
-}
-*/
-
 type VoyagePoint = {
   key: string;
   lat: number;
@@ -211,26 +191,24 @@ export default function Map() {
   }, [voyagePoints, onSetVoyageInformation, voyageLegs]);
 
   return (
-    <Container>
-      <MapGL
-        id="map"
-        mapLib={maplibregl}
-        mapStyle={VOYAGER as any}
-        initialViewState={{
-          latitude: 57.68477776430862,
-          longitude: 11.846957404275882,
-          zoom: 10,
-          pitch: 0,
-        }}
-        onClick={addVoyagePoint}
-      >
-        <GeolocateControl position="top-right" />
-        {pins}
-        {voyageMarkers}
-        {voyageLines}
-        {voyagePoints.length > 1 && popups}
-      </MapGL>
-    </Container>
+    <MapGL
+      id="map"
+      mapLib={maplibregl}
+      mapStyle={VOYAGER as any}
+      initialViewState={{
+        latitude: 57.68477776430862,
+        longitude: 11.846957404275882,
+        zoom: 10,
+        pitch: 0,
+      }}
+      onClick={addVoyagePoint}
+    >
+      <GeolocateControl position="top-right" />
+      {pins}
+      {voyageMarkers}
+      {voyageLines}
+      {voyagePoints.length > 1 && popups}
+    </MapGL>
   );
 }
 

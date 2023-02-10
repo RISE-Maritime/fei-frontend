@@ -11,6 +11,9 @@ import { MapProvider } from "react-map-gl";
 import { useMatch } from "react-router-dom";
 import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
 import CalculationResult from "./Calculation/CalculationResult";
+import Layout from "./Layout";
+import Header from "./Header";
+import { useTranslation } from "react-i18next";
 
 const Container = styled("div")`
   position: relative;
@@ -64,26 +67,34 @@ const LandingPage = () => {
   }
 
   return (
-    <Container>
-      <MapProvider>
-        <CalculationHandler>
-          <OverlayContainer container spacing={2}>
-            <OverlayItem item xs={4} md={3}>
-              <TabPanel />
-            </OverlayItem>
-            {infrastructureId && (
-              <OverlayItem item xs={12} sm={5} md={4} lg={3} xl={2}>
-                <InfrastructureInsight infrastructureId={infrastructureId} />
-              </OverlayItem>
-            )}
-            <OverlayItem item xs={4} md={3}>
-              <CalculationResult />
-            </OverlayItem>
-          </OverlayContainer>
+    <MapProvider>
+      <CalculationHandler>
+        <Layout>
+          <Header />
           <Map infrastructure={data} />
-        </CalculationHandler>
-      </MapProvider>
-    </Container>
+        </Layout>
+      </CalculationHandler>
+    </MapProvider>
+    // <Container>
+    //   <MapProvider>
+    //     <CalculationHandler>
+    //       <OverlayContainer container spacing={2}>
+    //         <OverlayItem item xs={4} md={3}>
+    //           <TabPanel />
+    //         </OverlayItem>
+    //         {infrastructureId && (
+    //           <OverlayItem item xs={12} sm={5} md={4} lg={3} xl={2}>
+    //             <InfrastructureInsight infrastructureId={infrastructureId} />
+    //           </OverlayItem>
+    //         )}
+    //         <OverlayItem item xs={4} md={3}>
+    //           <CalculationResult />
+    //         </OverlayItem>
+    //       </OverlayContainer>
+    //       <Map infrastructure={data} />
+    //     </CalculationHandler>
+    //   </MapProvider>
+    // </Container>
   );
 };
 

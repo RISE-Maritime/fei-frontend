@@ -1,4 +1,10 @@
 {
+  "actions": {
+    "help": "Hjälp"
+  },
+  "general": {
+    "projectName": "Vätgas- och elinfrastruktur för sveriges kuster"
+  },
   "mainPanel": {
     "actions": {
       "count": "Räkna"

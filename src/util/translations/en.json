@@ -1,4 +1,10 @@
 {
+  "actions": {
+    "help": "Help"
+  },
+  "general": {
+    "projectName": "Future energy investments for swedish coasts"
+  },
   "mainPanel": {
     "actions": {
       "count": "Calculate"
