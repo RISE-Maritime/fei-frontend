@@ -39,8 +39,7 @@ const ReactAdmin = () => {
         icon={UserIcon}
         edit={InfrastructureEdit}
         create={InfrastructureCreate}
-      />{" "}
-      : null
+      />
     </Admin>
   );
 };
