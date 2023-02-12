@@ -5,6 +5,7 @@ import i18n from "../../i18n";
 import * as Select from "@radix-ui/react-select";
 import Icon from "./Icon";
 import { faLanguage, faCheck } from "@fortawesome/free-solid-svg-icons";
+import { faCircleQuestion } from "@fortawesome/free-regular-svg-icons";
 
 type Props = {
   languages?: Map<string, string>;
@@ -32,12 +33,16 @@ const LanguageSelector: React.FC<Props> = ({
   );
 
   return (
-    <SelectRoot onValueChange={onSelect} defaultValue={i18n.language}>
+    <SelectRoot
+      value={i18n.language}
+      onValueChange={onSelect}
+      defaultValue={i18n.language}
+    >
       <SelectTrigger aria-label="Language">
-        <SelectValue />
         <SelectIcon>
-          <Icon icon={faLanguage} />
+          <Icon size="lg" icon={faLanguage} />
         </SelectIcon>
+        <SelectValue />
       </SelectTrigger>
       <SelectPortal>
         <SelectContent>
@@ -59,23 +64,32 @@ const LanguageSelector: React.FC<Props> = ({
 
 const SelectRoot = styled(Select.Root)``;
 const SelectTrigger = styled(Select.Trigger)`
+  all: unset;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 4px;
+  padding: 0 15px;
+  font-size: 13px;
+  line-height: 1;
+  height: 35px;
   gap: 5px;
-  border-radius: 0px;
+  background-color: ${({ theme }) => theme.colors.navbarBg};
+  color: ${({ theme }) => theme.colors.text.bright};
+  cursor: pointer;
 `;
 const SelectValue = styled(Select.Value)``;
 const SelectIcon = styled(Select.Icon)``;
 const SelectPortal = styled(Select.Portal)``;
 const SelectContent = styled(Select.Content)`
   overflow: hidden;
-  background-color: white;
+  background-color: ${({ theme }) => theme.colors.navbarBg};
 `;
 const SelectViewPort = styled(Select.Viewport)`
   padding: 5px;
 `;
 const SelectItem = styled(Select.Item)`
+  padding: 4px;
   font-size: 13px;
   line-height: 1;
   display: flex;
@@ -84,6 +98,7 @@ const SelectItem = styled(Select.Item)`
   padding: 0 35px 0 25px;
   position: relative;
   user-select: none;
+  color: white;
 `;
 const SelectItemText = styled(Select.ItemText)``;
 const SelectItemIndicator = styled(Select.ItemIndicator)``;

@@ -14,9 +14,15 @@ type Props = BaseProps & {
   children?: React.ReactNode;
 };
 
-const Flex: React.FC<Props> = ({ children, ...props }) => {
-  return <StyledFlex {...props}>{children}</StyledFlex>;
-};
+const Flex = React.forwardRef<HTMLDivElement, Props>(
+  ({ children, ...props }, forwardedRef) => {
+    return (
+      <StyledFlex ref={forwardedRef} {...props}>
+        {children}
+      </StyledFlex>
+    );
+  }
+);
 
 const StyledFlex = styled.div<BaseProps>`
   display: flex;

@@ -4,7 +4,7 @@ import {
   FontAwesomeIconProps,
 } from "@fortawesome/react-fontawesome";
 import { Flex } from "../containers";
-import styled from "styled-components";
+import styled from "styled-components/macro";
 
 type Props = {
   icon: FontAwesomeIconProps["icon"];
@@ -13,14 +13,22 @@ type Props = {
   onClick?: () => void;
 };
 
-const Icon: React.FC<Props> = ({ label, onClick, ...props }) => {
-  return (
-    <Flex align="bottom" gap="8px" onClick={onClick}>
-      <FontAwesomeIcon {...props} />
-      {label && <Label size={props.size}>{label}</Label>}
-    </Flex>
-  );
-};
+const Icon = React.forwardRef<HTMLDivElement, Props>(
+  ({ label, onClick, ...props }, forwardedRef) => {
+    return (
+      <StyledFlex
+        onClick={onClick}
+        ref={forwardedRef}
+        {...props}
+        align="bottom"
+        gap="8px"
+      >
+        <FontAwesomeIcon {...props} />
+        {label && <Label size={props.size}>{label}</Label>}
+      </StyledFlex>
+    );
+  }
+);
 
 // fa-xs {
 //   font-size: 0.75em;
@@ -52,6 +60,10 @@ const FONT_SIZES = {
   lg: "1.0em",
   xl: "1.25em",
 };
+
+const StyledFlex = styled(Flex)<{ onClick?: () => void }>`
+  cursor: ${({ onClick }) => (!!onClick ? "pointer" : "")};
+`;
 
 const Label = styled.span<{
   size?: "xs" | "sm" | "lg" | "xl";
