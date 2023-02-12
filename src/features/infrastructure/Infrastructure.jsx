@@ -22,20 +22,20 @@ import {
   maxValue,
   minLength,
   maxLength,
-} from "react-admin"
-import { useWatch } from "react-hook-form"
+} from "react-admin";
+import { useWatch } from "react-hook-form";
 
-const types = ["hydrogen", "electricity"]
+const types = ["hydrogen", "electricity"];
 
 const subtypes = {
   hydrogen: ["liquid", "compressed", ""],
   electricity: ["charging", "land current", ""],
-}
+};
 
-const toChoices = items => items.map(item => ({ id: item, name: item }))
+const toChoices = (items) => items.map((item) => ({ id: item, name: item }));
 
-const SubtypeInput = props => {
-  const type = useWatch({ name: "type" })
+const SubtypeInput = (props) => {
+  const type = useWatch({ name: "type" });
   return (
     <SelectInput
       choices={type ? toChoices(subtypes[type]) : []}
@@ -45,22 +45,22 @@ const SubtypeInput = props => {
       ]}
       {...props}
     />
-  )
-}
+  );
+};
 
 // Fix for null values
 // Source: https://github.com/marmelab/react-admin/issues/7782#issuecomment-1163234000
 const NullableTextInput = ({
-  format = value => value,
-  parse = input => input,
+  format = (value) => value,
+  parse = (input) => input,
   ...props
 }) => (
   <TextInput
     {...props}
-    format={value => format(value || "")}
-    parse={input => parse(input === "" ? null : input)}
+    format={(value) => format(value || "")}
+    parse={(input) => parse(input === "" ? null : input)}
   />
-)
+);
 
 export const InfrastructureList = () => (
   <List>
@@ -81,46 +81,46 @@ export const InfrastructureList = () => (
       <BooleanField source="approved" />
     </Datagrid>
   </List>
-)
+);
 
 const InfrastructureName = () => {
-  const record = useRecordContext()
-  return <span>Infrastructure: {record ? `"${record.name}"` : ""}</span>
-}
+  const record = useRecordContext();
+  return <span>Infrastructure: {record ? `"${record.name}"` : ""}</span>;
+};
 
 const validateName = [
   minLength(3, "Must be at least 3 characters."),
   maxLength(255, "Must not exceed 255 characters."),
   required("Mandatory input."),
-]
+];
 const validateCoordinate = [
   minValue(-90, "Must be a value between -90.0 and 90.0"),
   maxValue(90, "Must be a value between -90.0 and 90.0"),
   required("Mandatory input."),
-]
+];
 const validateCapacity = [
   minValue(100, "Must be a value between 100 and 10,0000"),
   maxValue(10000, "Must be a value between 100 and 10,0000"),
   required("Mandatory input."),
-]
+];
 const validateOperationalFrom = [
   minValue(1900, "Must be a value between 1900 to 2100"),
   maxValue(2100, "Must be a value between 1900 to 2100"),
   required("Mandatory input."),
-]
+];
 const validateType = [
   choices(types, "Must choose a type."),
   required("Mandatory input."),
-]
+];
 const validateWebsite = regex(
   /[-a-zA-Z0-9@:%._+~#=]{1,256}.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&//=]*)/,
   "Must be a valid URL"
-)
-const validateEmail = email("Must be a valid email.")
+);
+const validateEmail = email("Must be a valid email.");
 const validateTelephone = regex(
   /^[+]?[(]?[0-9]{2,3}[)]?([-\s.]?[0-9])+/,
   "Must be a valide telephone number (e.g. +46 123 123)"
-)
+);
 
 export const InfrastructureEdit = () => (
   <Edit title={<InfrastructureName />}>
@@ -150,9 +150,9 @@ export const InfrastructureEdit = () => (
       <BooleanInput source="approved" />
     </SimpleForm>
   </Edit>
-)
+);
 
-export const InfrastructureCreate = props => (
+export const InfrastructureCreate = (props) => (
   <Create {...props}>
     <SimpleForm>
       <TextInput source="name" validate={validateName} />
@@ -179,4 +179,4 @@ export const InfrastructureCreate = props => (
       <NullableTextInput source="telephone" validate={validateTelephone} />
     </SimpleForm>
   </Create>
-)
+);

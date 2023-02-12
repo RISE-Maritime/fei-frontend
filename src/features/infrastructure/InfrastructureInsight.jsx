@@ -6,8 +6,8 @@ import {
   CalendarMonth,
   BatteryFull,
   HighlightOff,
-} from "@mui/icons-material"
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
+} from "@mui/icons-material";
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import {
   Divider,
   IconButton,
@@ -17,34 +17,34 @@ import {
   ListItemText,
   Paper,
   styled,
-} from "@mui/material"
-import { useNavigate } from "react-router-dom"
-import { useRecoilValue } from "recoil"
-import { infrastructureState } from "../recoil/atoms"
-import { getTypeName } from "../util/translations"
-import InfrastructureIcon from "./InfrastructureIcon"
+} from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { useRecoilValue } from "recoil";
+import { infrastructureState } from "../../recoil/atoms";
+import { getTypeName } from "../../util/translations";
+import InfrastructureIcon from "./InfrastructureIcon";
 
 const CloseButtonWrapper = styled(IconButton)`
   position: absolute;
   top: 6px;
   right: 6px;
   z-index: 20;
-`
+`;
 
 const Container = styled(Paper)`
   position: relative;
   display: inline-block;
-`
+`;
 
 export default function InfrastructureInsight({ infrastructureId }) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const infrastructure = useRecoilValue(infrastructureState)
+  const infrastructure = useRecoilValue(infrastructureState);
 
-  const installation = infrastructure[infrastructureId]
+  const installation = infrastructure[infrastructureId];
 
   if (!installation) {
-    return null
+    return null;
   }
 
   return (
@@ -136,5 +136,5 @@ export default function InfrastructureInsight({ infrastructureId }) {
         )}
       </List>
     </Container>
-  )
+  );
 }

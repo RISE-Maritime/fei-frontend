@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useSetRecoilState } from "recoil";
 import { infrastructureState } from "../recoil/atoms";
-import InfrastructureInsight from "./InfrastructureInsight";
+import InfrastructureInsight from "../features/infrastructure/InfrastructureInsight";
 import Map from "./Map";
 import TabPanel from "./MainPanel";
 import { MapProvider } from "react-map-gl";

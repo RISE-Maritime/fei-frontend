@@ -5,7 +5,7 @@ import {
   InfrastructureList,
   InfrastructureEdit,
   InfrastructureCreate,
-} from "../../components/Infrastructure";
+} from "../infrastructure/Infrastructure";
 import UserIcon from "@mui/icons-material/Group";
 
 const dataProvider = jsonServerProvider(

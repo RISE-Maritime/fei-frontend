@@ -6,14 +6,14 @@ import {
   MenuItem,
   styled,
   Typography,
-} from "@mui/material"
-import { useState } from "react"
-import { useMap } from "react-map-gl"
-import { Link, useMatch } from "react-router-dom"
-import { useRecoilValue } from "recoil"
-import { infrastructureState } from "../../recoil/atoms"
-import { getTypeName } from "../../util/translations"
-import InfrastructureIcon from "../InfrastructureIcon"
+} from "@mui/material";
+import { useState } from "react";
+import { useMap } from "react-map-gl";
+import { Link, useMatch } from "react-router-dom";
+import { useRecoilValue } from "recoil";
+import { infrastructureState } from "../../recoil/atoms";
+import { getTypeName } from "../../util/translations";
+import InfrastructureIcon from "../../features/infrastructure/InfrastructureIcon";
 
 const example = {
   id: 1,
@@ -30,38 +30,38 @@ const example = {
   email: "test@test.se",
   telephone: "1234",
   approved: true,
-}
+};
 
 const InvisibleLink = styled(Link)`
   text-decoration: none;
   color: inherit;
-`
+`;
 
 export default function InfrastructureList({}) {
-  const infrastructure = Object.values(useRecoilValue(infrastructureState))
-  const [visibleInfrastructure, setVisibleInfrastructure] = useState([])
-  const { map } = useMap()
-  const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {}
+  const infrastructure = Object.values(useRecoilValue(infrastructureState));
+  const [visibleInfrastructure, setVisibleInfrastructure] = useState([]);
+  const { map } = useMap();
+  const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {};
 
-  const onMapBounds = installation =>
+  const onMapBounds = (installation) =>
     map &&
-    map.getBounds().contains([installation.longitude, installation.latitude])
+    map.getBounds().contains([installation.longitude, installation.latitude]);
 
   map?.on("move", () =>
     setVisibleInfrastructure(infrastructure.filter(onMapBounds))
-  )
+  );
 
   if (visibleInfrastructure.length === 0) {
     return (
       <Typography fontStyle="italic" variant="caption">
         Inga installationer hittades här
       </Typography>
-    )
+    );
   }
 
   return (
     <List dense>
-      {visibleInfrastructure.map(installation => (
+      {visibleInfrastructure.map((installation) => (
         <InvisibleLink key={installation.id} to={`/${installation.id}`}>
           <MenuItem selected={String(installation.id) === infrastructureId}>
             <ListItemIcon>
@@ -78,5 +78,5 @@ export default function InfrastructureList({}) {
         </InvisibleLink>
       ))}
     </List>
-  )
+  );
 }
