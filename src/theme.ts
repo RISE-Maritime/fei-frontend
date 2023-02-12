@@ -1,5 +1,7 @@
 import { DefaultTheme } from "styled-components";
 
+export type SizeOptions = "xs" | "sm" | "lg" | "xl";
+
 const theme: DefaultTheme = {
   colors: {
     navbarBg: "#222222",

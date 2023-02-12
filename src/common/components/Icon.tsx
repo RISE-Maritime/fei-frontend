@@ -5,10 +5,11 @@ import {
 } from "@fortawesome/react-fontawesome";
 import { Flex } from "../containers";
 import styled from "styled-components/macro";
+import { SizeOptions } from "../../theme";
 
 type Props = {
   icon: FontAwesomeIconProps["icon"];
-  size?: "xs" | "sm" | "lg" | "xl"; //FontAwesomeIconProps["size"];
+  size?: SizeOptions; //FontAwesomeIconProps["size"];
   label?: string;
   onClick?: () => void;
 };
@@ -57,6 +58,7 @@ const Icon = React.forwardRef<HTMLDivElement, Props>(
 const FONT_SIZES = {
   xs: "0.60em",
   sm: "0.75em",
+  md: "0.85em",
   lg: "1.0em",
   xl: "1.25em",
 };
@@ -66,9 +68,9 @@ const StyledFlex = styled(Flex)<{ onClick?: () => void }>`
 `;
 
 const Label = styled.span<{
-  size?: "xs" | "sm" | "lg" | "xl";
+  size?: SizeOptions;
 }>`
-  font-size: ${({ size }) => (!!size ? FONT_SIZES[size] : "0.85em")};
+  font-size: ${({ size }) => FONT_SIZES[size ?? "md"]};
 `;
 
 export default Icon;

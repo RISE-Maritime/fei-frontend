@@ -64,7 +64,8 @@ const LanguageSelector: React.FC<Props> = ({
 
 const SelectRoot = styled(Select.Root)``;
 const SelectTrigger = styled(Select.Trigger)`
-  all: unset;
+  border: none;
+  font-family: unset;
   display: inline-flex;
   align-items: center;
   justify-content: center;

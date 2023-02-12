@@ -5,6 +5,7 @@ import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 import { Dialog, Icon, LanguageSelector } from "../../common/components";
 import RiseLogo from "../../common/RiseLogo/RiseLogo";
 import { Flex } from "../../common/containers";
+import HelpDialog from "./HelpDialog";
 
 type Props = {};
 
@@ -19,12 +20,7 @@ const Header: React.FC<Props> = (props) => {
       </Flex>
       <Flex align="center" gap="18px">
         <LanguageSelector />
-
-        <Dialog
-          trigger={
-            <Icon label={t("actions.help")} size="lg" icon={faQuestionCircle} />
-          }
-        />
+        <HelpDialog />
       </Flex>
     </StyledHeader>
   );
