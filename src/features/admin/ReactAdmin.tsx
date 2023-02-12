@@ -20,8 +20,7 @@ const ReactAdmin: React.FC<{}> = () => {
         icon={UserIcon}
         edit={InfrastructureEdit}
         create={InfrastructureCreate}
-      />{" "}
-      : null
+      />
     </Admin>
   );
 };
