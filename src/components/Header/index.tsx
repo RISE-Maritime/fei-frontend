@@ -1,8 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
-import { Dialog, Icon, LanguageSelector } from "../../common/components";
+import { LanguageSelector } from "../../common/components";
 import RiseLogo from "../../common/RiseLogo/RiseLogo";
 import { Flex } from "../../common/containers";
 import HelpDialog from "./HelpDialog";
