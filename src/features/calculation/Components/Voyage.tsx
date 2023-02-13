@@ -11,10 +11,7 @@ import {
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import ClearIcon from "@mui/icons-material/Clear";
-import {
-  VoyageData,
-  VoyageLeg,
-} from "../../features/calculation/types/calculationTypes";
+import { VoyageData, VoyageLeg } from "../types/calculationTypes";
 
 interface Props {
   setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;

@@ -41,6 +41,7 @@ const DialogOverlay = styled(RadixDialog.Overlay)`
   inset: 0;
   animation: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
   background-color: rgba(34, 34, 34, 0.3);
+  z-index: 1005;
 `;
 const DialogContent = styled(RadixDialog.Content)`
   background-color: white;

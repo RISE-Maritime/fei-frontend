@@ -2,7 +2,7 @@ import React, { memo, useContext, useState } from "react";
 import { styled, Tab, Tabs } from "@mui/material";
 import Voyage from "./Voyage";
 import Vessel from "./Vessel";
-import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
+import { CalculationContext } from "../contexts/CalculationHandler";
 
 const TAB_VESSEL = 0;
 const TAB_ROUTE = 1;

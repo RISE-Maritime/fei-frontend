@@ -15,8 +15,8 @@ import {
   ENGINE_FUEL_TYPES,
   ENGINE_TYPES,
   VESSEL_TYPE,
-} from "../../features/calculation/model/vesselInformation";
-import { CalculationVessel } from "../../features/calculation/types/calculationTypes";
+} from "../model/vesselInformation";
+import { CalculationVessel } from "../types/calculationTypes";
 
 interface Props {
   data: Partial<CalculationVessel>;

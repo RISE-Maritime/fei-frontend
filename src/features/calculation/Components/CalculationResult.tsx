@@ -1,10 +1,10 @@
 import React, { useContext } from "react";
 import { Card, Paper, Stack, styled, Typography } from "@mui/material";
-import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
+import { CalculationContext } from "../contexts/CalculationHandler";
 import {
   getBatteryResult,
   getGasHydrogenResult,
-} from "../../features/calculation/utils/getCalculationResultData";
+} from "../utils/getCalculationResultData";
 
 interface Props {}
 

@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import InfrastructureListing from "./InfrastructureListing";
-import Calculation from "./Calculation";
+import Calculation from "../features/calculation/Components";
 import { useTranslation } from "react-i18next";
 
 const Container = styled(Paper)`
