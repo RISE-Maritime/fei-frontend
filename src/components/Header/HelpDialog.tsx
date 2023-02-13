@@ -3,7 +3,6 @@ import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Dialog, Icon } from "../../common/components";
-import { Flex } from "../../common/containers";
 import RiseLogo from "../../common/RiseLogo/RiseLogo";
 import Tabs from "../../common/components/Tabs";
 
@@ -31,7 +30,6 @@ const HelpDialog: React.FC<Props> = (props) => {
           t("helpDialog.disclaimer"),
           t("helpDialog.contact"),
         ]}
-        // headers={["Getting started", "Disclaimer", "Contact"]}
       >
         <TabContentContainer>
           GETTING STARTED Maecenas sed diam eget risus varius blandit sit amet
@@ -94,7 +92,7 @@ const HelpDialog: React.FC<Props> = (props) => {
 };
 
 const StyledIcon = styled(Icon)`
-  padding: 3px 0;
+  font-family: Lato;
 `;
 const TabContentContainer = styled.div``;
 const StartButton = styled.button``;

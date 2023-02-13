@@ -59,17 +59,16 @@ const LanguageSelector: React.FC<Props> = ({
 const SelectRoot = styled(Select.Root)``;
 const SelectTrigger = styled(Select.Trigger)`
   border: none;
-  font-family: unset;
+  font-family: Lato;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 0 15px;
+  /* padding: 0 15px; */
   font-size: 1em;
-  line-height: 1;
-  height: 35px;
+  /* height: 35px; */
   gap: 5px;
-  background-color: ${({ theme }) => theme.colors.navbarBg};
-  color: ${({ theme }) => theme.colors.text.bright};
+  background-color: transparent;
+  color: inherit;
   cursor: pointer;
 `;
 const SelectValue = styled(Select.Value)``;
