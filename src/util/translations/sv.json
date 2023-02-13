@@ -10,5 +10,11 @@
       "count": "Räkna"
     },
     "header": "Vätgas- och elinfrastruktur för sveriges kuster"
+  },
+  "helpDialog": {
+    "title": "Välkommen till NÅGONTING",
+    "disclaimer": "Ansvarsfriskrivning",
+    "gettingStarted": "Komma igång",
+    "contact": "Kontakt"
   }
 }

@@ -14,20 +14,29 @@ type Props = {
   onClick?: () => void;
 };
 
-const Icon = React.forwardRef<HTMLDivElement, Props>(
+const Icon = React.forwardRef<any, Props>(
   ({ label, onClick, ...props }, forwardedRef) => {
-    return (
+    let usedProps = !onClick ? { ...props } : {};
+    let component = (
       <StyledFlex
-        onClick={onClick}
-        ref={forwardedRef}
-        {...props}
-        align="bottom"
+        {...usedProps}
+        ref={!onClick ? forwardedRef : undefined}
+        align="center"
         gap="8px"
       >
         <FontAwesomeIcon {...props} />
         {label && <Label size={props.size}>{label}</Label>}
       </StyledFlex>
     );
+
+    if (!!onClick)
+      return (
+        <UnstyledButton onClick={onClick} {...props} ref={forwardedRef}>
+          {component}
+        </UnstyledButton>
+      );
+
+    return component;
   }
 );
 
@@ -63,10 +72,20 @@ const FONT_SIZES = {
   xl: "1.25em",
 };
 
-const StyledFlex = styled(Flex)<{ onClick?: () => void }>`
-  cursor: ${({ onClick }) => (!!onClick ? "pointer" : "")};
+const UnstyledButton = styled.button`
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  &:focus {
+    border: none;
+    box-shadow: none;
+  }
+  cursor: pointer;
 `;
 
+const StyledFlex = styled(Flex)``;
 const Label = styled.span<{
   size?: SizeOptions;
 }>`

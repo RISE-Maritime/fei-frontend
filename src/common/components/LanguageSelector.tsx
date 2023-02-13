@@ -1,20 +1,14 @@
-import React, { memo, useCallback, useMemo } from "react";
+import React, { memo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
-import i18n from "../../i18n";
 import * as Select from "@radix-ui/react-select";
 import Icon from "./Icon";
 import { faLanguage, faCheck } from "@fortawesome/free-solid-svg-icons";
-import { faCircleQuestion } from "@fortawesome/free-regular-svg-icons";
 
 type Props = {
   languages?: Map<string, string>;
 };
 
-// const DEFAULT_LANGUAGES: Map<string, string> = new Map({
-//   "sv-SE": "Svenska",
-//   "en-UK": "English",
-// });
 const DEFAULT_LANGUAGES = new Map<string, string>([
   ["sv-SE", "Svenska"],
   ["en-UK", "English"],
@@ -69,9 +63,8 @@ const SelectTrigger = styled(Select.Trigger)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
   padding: 0 15px;
-  font-size: 13px;
+  font-size: 1em;
   line-height: 1;
   height: 35px;
   gap: 5px;
