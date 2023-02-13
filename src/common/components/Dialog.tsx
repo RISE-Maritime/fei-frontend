@@ -10,11 +10,18 @@ type Props = {
   title: string;
   children: React.ReactNode;
   logo?: React.ReactNode;
+  defaultOpen?: boolean;
 };
 
-const Dialog: React.FC<Props> = ({ trigger, children, title, logo }) => {
+const Dialog: React.FC<Props> = ({
+  trigger,
+  children,
+  title,
+  logo,
+  defaultOpen,
+}) => {
   return (
-    <DialogRoot modal>
+    <DialogRoot defaultOpen={defaultOpen} modal>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogPortal>
         <DialogOverlay>

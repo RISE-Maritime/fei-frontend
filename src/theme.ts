@@ -12,24 +12,14 @@ const theme: DefaultTheme = {
   fontFamilies: {
     headerText: "Code pro",
   },
+  spacing: {
+    xs: "0.5rem",
+    sm: "0.75rem",
+    default: "1rem",
+    md: "1.5rem",
+    lg: "2rem",
+    xl: "3rem",
+  },
 };
-
-// const theme = createTheme({
-//   palette: {
-//     primary: {
-//       light: "#e3f2fd",
-//       main: "#90caf9",
-//       dark: "#97a7b2",
-//     },
-//     secondary: {
-//       main: "#cbe1e4",
-//       light: "#fcf8f4",
-//     },
-//     success: {
-//       main: "#66bb6a",
-//       light: "#81c784",
-//     },
-//   },
-// })
 
 export default theme;

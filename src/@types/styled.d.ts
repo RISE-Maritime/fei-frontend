@@ -13,5 +13,13 @@ declare module "styled-components" {
     fontFamilies: {
       headerText: string;
     };
+    spacing: {
+      xs: string;
+      sm: string;
+      default: string;
+      md: string;
+      lg: string;
+      xl: string;
+    };
   }
 }
