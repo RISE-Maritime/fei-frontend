@@ -16,5 +16,10 @@
     "disclaimer": "Ansvarsfriskrivning",
     "gettingStarted": "Komma igång",
     "contact": "Kontakt"
+  },
+  "sidemenu": {
+    "calculation": "Räkna",
+    "infrastructure": "Infrastruktur",
+    "scenario": "Scenario"
   }
 }

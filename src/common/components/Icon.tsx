@@ -12,6 +12,7 @@ type Props = {
   size?: SizeOptions; //FontAwesomeIconProps["size"];
   label?: string;
   onClick?: () => void;
+  className?: string;
 };
 
 const Icon = React.forwardRef<any, Props>(

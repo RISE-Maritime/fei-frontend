@@ -68,7 +68,7 @@ const DialogTitle = styled(RadixDialog.Title)`
   letter-spacing: 0;
   line-height: 26px;
 `;
-const DialogDescription = styled(RadixDialog.Description)``;
+// const DialogDescription = styled(RadixDialog.Description)``;
 const DialogClose = styled(RadixDialog.Close)`
   position: fixed;
   top: 10px;

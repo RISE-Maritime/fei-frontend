@@ -13,8 +13,11 @@ import CalculationHandler from "../features/calculation/contexts/CalculationHand
 import CalculationResult from "../features/calculation/Components/CalculationResult";
 import { useTranslation } from "react-i18next";
 import Drawer from "../common/components/Drawer";
+import MultipleAccordion from "../common/components/MultipleAccordion";
+import { Flex } from "../common/containers";
 
 const LazyMap = React.lazy(() => import("./Map"));
+const LazyMenu = React.lazy(() => import("./Sidemenu"));
 
 const OverlayContainer = styled(Grid)`
   width: 100%;
@@ -59,21 +62,9 @@ const LandingPage = () => {
     <MapProvider>
       <CalculationHandler>
         <Content ref={containerRef}>
-          <StyledDrawer parentRef={containerRef}>
-            <OverlayContainer container spacing={2}>
-              <OverlayItem item xs={4} md={12}>
-                <TabPanel />
-              </OverlayItem>
-              {infrastructureId && (
-                <OverlayItem item xs={12} sm={5} md={4} lg={3} xl={2}>
-                  <InfrastructureInsight infrastructureId={infrastructureId} />
-                </OverlayItem>
-              )}
-              <OverlayItem item xs={4} md={3}>
-                <CalculationResult />
-              </OverlayItem>
-            </OverlayContainer>
-          </StyledDrawer>
+          <Suspense>
+            <LazyMenu parentRef={containerRef} />
+          </Suspense>
           <Suspense>
             <LazyMap infrastructure={data} />
           </Suspense>
@@ -105,12 +96,6 @@ const LandingPage = () => {
 
 const Content = styled.main`
   position: relative;
-`;
-
-const StyledDrawer = styled(Drawer)`
-  position: absolute;
-  top: 0;
-  left: 0;
 `;
 
 export default LandingPage;

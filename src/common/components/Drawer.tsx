@@ -25,13 +25,13 @@ const Drawer: React.FC<Props> = ({
 
   return (
     <DialogRoot open={open} onOpenChange={onOpenChange} modal={false}>
-      <DialogTrigger>
-        <Icon size="xl" icon={faBars} />
+      <DialogTrigger aria-label="Open functions">
+        <Icon size="lg" icon={faBars} />
       </DialogTrigger>
       <DialogPortal container={parentRef.current}>
         <DialogOverlay />
         <DialogContent onInteractOutside={onInteractOutside}>
-          <DialogClose>
+          <DialogClose aria-label="Close">
             <Icon size="lg" icon={faChevronLeft} />
           </DialogClose>
           {children}
@@ -102,8 +102,8 @@ const DialogClose = styled(RadixDialog.Close)`
   align-items: center;
   justify-content: flex-end;
   background-color: transparent;
-  padding: 8px 16px;
   cursor: pointer;
+  padding: 8px 16px;
 `;
 
 export default Drawer;
