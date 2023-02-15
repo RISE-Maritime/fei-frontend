@@ -11,8 +11,9 @@ type Props = {
   icon: FontAwesomeIconProps["icon"];
   size?: SizeOptions; //FontAwesomeIconProps["size"];
   label?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   className?: string;
+  "aria-label"?: string;
 };
 
 const Icon = React.forwardRef<any, Props>(

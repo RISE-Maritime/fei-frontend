@@ -30,6 +30,7 @@ const StyledFlex = styled.div<BaseProps>`
   align-items: ${({ align }) => align ?? ""};
   justify-content: ${({ justify }) => justify ?? ""};
   gap: ${({ gap }) => gap ?? ""};
+
   cursor: ${({ onClick }) => (!!onClick ? "pointer" : "")};
 `;
 

@@ -1,32 +1,17 @@
 import React, { Suspense, useRef } from "react";
 import styled from "styled-components";
-import { Grid } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useSetRecoilState } from "recoil";
 import { infrastructureState } from "../recoil/atoms";
-import InfrastructureInsight from "../features/infrastructure/InfrastructureInsight";
-import TabPanel from "./MainPanel";
 import { MapProvider } from "react-map-gl";
-import { useMatch } from "react-router-dom";
 import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
-import CalculationResult from "../features/calculation/Components/CalculationResult";
+
 import { useTranslation } from "react-i18next";
-import Drawer from "../common/components/Drawer";
-import MultipleAccordion from "../common/components/MultipleAccordion";
-import { Flex } from "../common/containers";
 
 const LazyMap = React.lazy(() => import("./Map"));
 const LazyMenu = React.lazy(() => import("./Sidemenu"));
 
-const OverlayContainer = styled(Grid)`
-  width: 100%;
-`;
-
-const OverlayItem = styled(Grid)`
-  z-index: 10;
-  height: 100%;
-`;
 const LandingPage = () => {
   const containerRef = useRef(null);
   const setInfrastructure = useSetRecoilState(infrastructureState);
@@ -34,7 +19,6 @@ const LandingPage = () => {
     ["all_infrastructure"],
     () => fetch("/api/approved_infrastructure").then((res) => res.json())
   );
-  const { infrastructureId } = useMatch("/:infrastructureId/")?.params || {};
 
   const { t } = useTranslation();
 

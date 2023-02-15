@@ -44,6 +44,7 @@ const CheckboxRoot = styled(RadixCheckbox.Root)`
   &[data-state="checked"] {
     background-color: #019ca6;
   }
+  cursor: pointer;
 `;
 const CheckboxIndicator = styled(RadixCheckbox.Indicator)`
   align-items: "center";

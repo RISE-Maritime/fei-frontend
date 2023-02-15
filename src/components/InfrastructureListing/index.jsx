@@ -1,6 +1,6 @@
-import { Divider } from "@mui/material"
-import Filter from "./Filter"
-import InfrastructureList from "./InfrastructureList"
+import { Divider } from "@mui/material";
+import Filter from "./Filter";
+import InfrastructureList from "./InfrastructureList";
 
 export default function InfrastructureListing({}) {
   return (
@@ -9,5 +9,5 @@ export default function InfrastructureListing({}) {
       <Divider />
       <InfrastructureList />
     </div>
-  )
+  );
 }

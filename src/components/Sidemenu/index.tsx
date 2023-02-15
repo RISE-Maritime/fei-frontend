@@ -1,38 +1,48 @@
-import React from "react";
+import React, { memo, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import MultipleAccordion from "../../common/components/MultipleAccordion";
 import Checkbox from "../../common/components/Checkbox";
 import Drawer from "../../common/components/Drawer";
-import { Flex } from "../../common/containers";
 import Calculation from "./Calculation";
-import Infrastructure from "./Infrastructure";
+import Installations from "../../features/infrastructure/components/Installations";
 import Scenario from "./Scenario";
+import useActiveFunctions from "./useActiveFunctions";
 
 type Props = {
   parentRef: React.RefObject<any>;
 };
 
 const Sidemenu: React.FC<Props> = ({ parentRef }) => {
+  const { toggleIndexActive, isIndexActive } = useActiveFunctions();
   const { t } = useTranslation();
 
-  const items = [
-    [t("sidemenu.infrastructure"), <Infrastructure />] as [
-      string,
-      React.ReactNode
-    ],
-    [t("sidemenu.scenario"), <Scenario />] as [string, React.ReactNode],
-    [t("sidemenu.calculation"), <Calculation />] as [string, React.ReactNode],
-  ].map(([label, content], i) => ({
-    header: (
-      <Checkbox
-        defaultChecked={i === 0}
-        label={label}
-        id={`${label}-sidemenu-${i}`}
-      />
-    ),
-    content,
-  }));
+  const items = useMemo(
+    () =>
+      [
+        [t("sidemenu.infrastructure"), <Installations />] as [
+          string,
+          React.ReactNode
+        ],
+        [t("sidemenu.scenario"), <Scenario />] as [string, React.ReactNode],
+        [t("sidemenu.calculation"), <Calculation />] as [
+          string,
+          React.ReactNode
+        ],
+      ].map(([label, content], i) => ({
+        header: (
+          <Checkbox
+            defaultChecked={i === 0}
+            checked={isIndexActive(i)}
+            onCheckedChange={() => toggleIndexActive(i)}
+            label={label}
+            id={`${label}-sidemenu-${i}`}
+          />
+        ),
+        content,
+      })),
+    [isIndexActive, t, toggleIndexActive]
+  );
 
   return (
     <StyledDrawer parentRef={parentRef} defaultOpen>
@@ -47,4 +57,4 @@ const StyledDrawer = styled(Drawer)`
   left: 0;
 `;
 
-export default Sidemenu;
+export default memo(Sidemenu);

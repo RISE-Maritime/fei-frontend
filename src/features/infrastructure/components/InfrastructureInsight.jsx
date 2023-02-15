@@ -22,7 +22,7 @@ import { useNavigate } from "react-router-dom";
 import { useRecoilValue } from "recoil";
 import { infrastructureState } from "../../recoil/atoms";
 import { getTypeName } from "../../util/translations";
-import InfrastructureIcon from "./InfrastructureIcon";
+import InfrastructureIcon from "./components/InfrastructureIcon";
 
 const CloseButtonWrapper = styled(IconButton)`
   position: absolute;

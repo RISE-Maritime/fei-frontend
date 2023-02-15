@@ -1,6 +1,23 @@
-import { atom } from "recoil"
+import { atom } from "recoil";
+
+export type InfrastructureInstallation = {
+  approved: boolean;
+  capacity: number;
+  email: string;
+  id: number;
+  latitude: number;
+  longitude: number;
+  name: string;
+  operational: boolean;
+  operational_from_year: number;
+  public: boolean;
+  subtype: "liquid" | "compressed" | "charging" | "land current";
+  telephone: string;
+  type: "hydrogen" | "electricity";
+  website: string;
+};
 
 export const infrastructureState = atom({
   key: "infrastructure-atom",
-  default: {} as any,
-})
+  default: {} as { [key: string]: InfrastructureInstallation },
+});

@@ -1,5 +1,5 @@
 import { styled } from "@mui/material";
-import InfrastructureIcon from "../../features/infrastructure/InfrastructureIcon";
+import InfrastructureIcon from "../../features/infrastructure/components/InfrastructureIcon";
 import Pin from "./Pin";
 
 const large = "45px";

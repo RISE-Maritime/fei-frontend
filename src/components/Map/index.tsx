@@ -12,12 +12,12 @@ import VOYAGER from "./voyager.json";
 
 import maplibregl from "maplibre-gl"; // ! is important here
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
-import { useMatch, useNavigate } from "react-router-dom";
 import InfrastructurePin from "./InfrastructurePin";
 import { useRecoilValue } from "recoil";
 import { infrastructureState } from "../../recoil/atoms";
 import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
 import CalculationPopup from "./CalculationPopup";
+import useInstallationSelection from "../../features/infrastructure/useInstallationSelection";
 
 type VoyagePoint = {
   key: string;
@@ -26,11 +26,9 @@ type VoyagePoint = {
 };
 
 export default function Map() {
-  const { infrastructureId = "" } =
-    useMatch("/:infrastructureId/")?.params || {};
-  const navigate = useNavigate();
+  const { selectInstallation, selectedInstallation } =
+    useInstallationSelection();
   const infrastructure = useRecoilValue(infrastructureState);
-
   const { map } = useMap();
 
   const {
@@ -44,17 +42,13 @@ export default function Map() {
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
 
   useEffect(() => {
-    const selectedInfrastructure = infrastructure[infrastructureId];
-    if (infrastructureId && selectedInfrastructure && map) {
+    if (selectedInstallation && map) {
       map.flyTo({
-        center: [
-          selectedInfrastructure.longitude,
-          selectedInfrastructure.latitude,
-        ],
+        center: [selectedInstallation.longitude, selectedInstallation.latitude],
         //zoom: 10,
       });
     }
-  }, [infrastructureId, infrastructure, map]);
+  }, [selectedInstallation, map]);
 
   const pins = useMemo(
     () =>
@@ -64,15 +58,15 @@ export default function Map() {
           longitude={installation.longitude}
           latitude={installation.latitude}
           anchor="bottom"
-          onClick={() => navigate(`/${installation.id}/`)}
+          onClick={() => selectInstallation(installation.id)}
         >
           <InfrastructurePin
             infrastructure={installation}
-            selected={`${installation.id}` === infrastructureId}
+            selected={installation.id === selectedInstallation?.id}
           />
         </Marker>
       )),
-    [infrastructure, infrastructureId, navigate]
+    [infrastructure, selectedInstallation?.id, selectInstallation]
   );
 
   const removeVoyagePoint = useCallback(

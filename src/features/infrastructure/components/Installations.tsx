@@ -1,0 +1,80 @@
+import React, { memo, useCallback, useEffect, useState } from "react";
+
+import { useTranslation } from "react-i18next";
+import { useMap } from "react-map-gl";
+import { useRecoilValue } from "recoil";
+import styled from "styled-components/macro";
+import { Flex } from "../../../common/containers";
+import {
+  InfrastructureInstallation,
+  infrastructureState,
+} from "../../../recoil/atoms";
+import useInstallationSelection from "../useInstallationSelection";
+import Installation from "./Installation";
+
+type Props = {};
+
+let initiated = false;
+
+const Installations: React.FC<Props> = (props) => {
+  const { deselectInstallation, selectInstallation, selectedInstallation } =
+    useInstallationSelection();
+  const { t } = useTranslation();
+  const { map } = useMap();
+
+  const infrastructure = Object.values(useRecoilValue(infrastructureState));
+
+  const onMapBounds = useCallback(
+    (installation: InfrastructureInstallation) =>
+      map &&
+      map.getBounds().contains([installation.longitude, installation.latitude]),
+    [map]
+  );
+
+  const [visibleInfrastructure, setVisibleInfrastructure] = useState<
+    InfrastructureInstallation[]
+  >(infrastructure.filter(onMapBounds));
+
+  useEffect(() => {
+    if (!initiated && infrastructure.length > 0 && map) {
+      setVisibleInfrastructure(infrastructure.filter(onMapBounds));
+      initiated = true;
+    }
+  }, [infrastructure, onMapBounds, setVisibleInfrastructure, map]);
+
+  map?.on("move", () =>
+    setVisibleInfrastructure(infrastructure.filter(onMapBounds))
+  );
+
+  return (
+    <Container>
+      <Flex align="center" justify="space-between">
+        <h4>{t("search.results", { count: visibleInfrastructure.length })}</h4>
+        <button>{t("search.filter")}</button>
+      </Flex>
+      <InstallationsContainer>
+        {visibleInfrastructure.map((infra) => (
+          <Installation
+            selectInstallation={selectInstallation}
+            deselectInstallation={deselectInstallation}
+            selected={selectedInstallation?.id === infra.id}
+            key={infra.id}
+            {...infra}
+          />
+        ))}
+      </InstallationsContainer>
+    </Container>
+  );
+};
+
+const Container = styled.section``;
+const InstallationsContainer = styled.ul`
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  list-style-type: none;
+`;
+
+export default memo(Installations);

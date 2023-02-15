@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import styled from "styled-components/macro";
 import * as RadixAccordion from "@radix-ui/react-accordion";
 import Icon from "./Icon";
@@ -33,6 +33,7 @@ const AccordionRoot = styled(RadixAccordion.Root)`
   }
 `;
 const AccordionItem = styled(RadixAccordion.Item)`
+  padding: 19px 16px;
   border-top: 1px solid #c8c8c8;
 `;
 const AccordionHeader = styled(RadixAccordion.Header)`
@@ -41,7 +42,6 @@ const AccordionHeader = styled(RadixAccordion.Header)`
   justify-content: space-between;
   font-size: unset;
   font-weight: unset;
-  padding: 19px 16px;
   margin: 0;
 `;
 const AccordionTrigger = styled(RadixAccordion.Trigger)`
@@ -63,4 +63,4 @@ const TriggerText = styled.span`
   font-size: 18px;
 `;
 
-export default MultipleAccordion;
+export default memo(MultipleAccordion);

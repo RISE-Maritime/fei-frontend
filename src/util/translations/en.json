@@ -5,10 +5,31 @@
   "general": {
     "projectName": "Future energy investments for swedish coasts"
   },
+  "helpDialog": {
+    "contact": "Contact",
+    "disclaimer": "Disclaimer",
+    "gettingStarted": "Getting started",
+    "title": "Welcome to SOMETHING"
+  },
   "mainPanel": {
     "actions": {
       "count": "Calculate"
     },
     "header": ""
+  },
+  "search": {
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results"
+  },
+  "sidemenu": {
+    "calculation": "",
+    "infrastructure": "",
+    "scenario": ""
+  },
+  "typesubtype": {
+    "chargingelectricity": "Charging station",
+    "compressedhydrogen": "Compressed hydrogen",
+    "landcurrentelectricity": "Land current",
+    "liquidhydrogen": "Liquid hydrogen"
   }
 }
