@@ -18,7 +18,6 @@ import { Icon } from "../../../common/components";
 import { SizeOptions } from "../../../theme";
 import { InfrastructureInstallation } from "../../../recoil/atoms";
 import { Grid } from "../../../common/containers";
-import { Link } from "react-router-dom";
 
 const ICONS = {
   hydrogen: faDroplet,

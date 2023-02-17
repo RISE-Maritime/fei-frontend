@@ -30,9 +30,9 @@ const StyledHeader = styled.nav`
   align-items: center;
   justify-content: space-between;
   background-color: ${({ theme }) => theme.colors.navbarBg};
-  color: ${({ theme }) => theme.colors.text.bright};
+  color: ${({ theme }) => theme.colors.white};
   padding: 25px 24px;
-  font-family: ${({ theme }) => theme.fontFamilies.headerText};
+  font-family: ${({ theme }) => theme.buttons.primary.text.fontFamily};
 `;
 
 const HeaderName = styled.h4``;

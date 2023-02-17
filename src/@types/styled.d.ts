@@ -1,17 +1,44 @@
 import "styled-components";
 import theme from "../theme";
+import { Property } from "csstype";
 
 declare module "styled-components" {
   //   export type DefaultTheme = typeof theme;
+  interface TextType {
+    color: Property.Color;
+    colorContrast: Property.Color;
+    backgroundColor?: Property.Background;
+    fontFamily: Property.FontFamily;
+    fontSize: Property.FontSize;
+    boldFontWeight: Property.FontWeight;
+    lineHeight: Property.LineHeight;
+    letterSpacing: Property.LetterSpacing;
+  }
+
+  interface ButtonType {
+    color: Property.Color;
+    colorHover?: Property.Color;
+    backgroundColor: Property.Color;
+    backgroundColorHover: Property.Color;
+    border: Property.Border;
+    text: TextType;
+  }
+
   export interface DefaultTheme {
     colors: {
-      navbarBg?: string;
-      text: {
-        bright: string;
-      };
+      black: Property.Color;
+      white: Property.Color;
+      navbarBg: Property.Color;
     };
-    fontFamilies: {
-      headerText: string;
+    text: {
+      primary: TextType;
+      error: TextType;
+    };
+    buttons: {
+      primary: ButtonType;
+      error: ButtonType;
+      action: ButtonType;
+      text: ButtonType;
     };
     spacing: {
       xs: string;
@@ -22,4 +49,37 @@ declare module "styled-components" {
       xl: string;
     };
   }
+  // export interface DefaultTheme {
+  //   colors: {
+  //     navbarBg?: string;
+  //     text: {
+  //       bright: string;
+  //     };
+  //     primary: string;
+  //     primaryDark: string;
+  //     error: string;
+  //     errorDark: string;
+  //     white: string;
+  //     black: string;
+  //     action: string;
+  //     actionDark: string;
+
+  //     shaded: string;
+  //     shadedBorder: string;
+  //   };
+  //   fontFamilies: {
+  //     actionButton: string;
+  //     headerText: string;
+  //     buttonText: string;
+  //     buttonTextHover: string;
+  //   };
+  //   spacing: {
+  //     xs: string;
+  //     sm: string;
+  //     default: string;
+  //     md: string;
+  //     lg: string;
+  //     xl: string;
+  //   };
+  // }
 }

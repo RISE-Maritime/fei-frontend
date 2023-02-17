@@ -11,6 +11,7 @@ import {
 } from "../../../recoil/atoms";
 import useInstallationSelection from "../useInstallationSelection";
 import Installation from "./Installation";
+import InstallationFilters from "./InstallationFilters";
 
 type Props = {};
 
@@ -50,7 +51,7 @@ const Installations: React.FC<Props> = (props) => {
     <Container>
       <Flex align="center" justify="space-between">
         <h4>{t("search.results", { count: visibleInfrastructure.length })}</h4>
-        <button>{t("search.filter")}</button>
+        <InstallationFilters />
       </Flex>
       <InstallationsContainer>
         {visibleInfrastructure.map((infra) => (

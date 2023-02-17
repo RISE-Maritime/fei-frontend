@@ -5,6 +5,7 @@ import styled from "styled-components";
 import { Dialog, Icon } from "../../common/components";
 import RiseLogo from "../../common/RiseLogo/RiseLogo";
 import Tabs from "../../common/components/Tabs";
+import Button from "../../common/buttons/Button";
 
 type Props = {};
 
@@ -32,22 +33,25 @@ const HelpDialog: React.FC<Props> = (props) => {
         ]}
       >
         <TabContentContainer>
-          GETTING STARTED Maecenas sed diam eget risus varius blandit sit amet
-          non magna. Donec ullamcorper nulla non metus auctor fringilla. Cras
-          justo odio, dapibus ac facilisis in, egestas eget quam. Vivamus
-          sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi
-          leo risus, porta ac consectetur ac, vestibulum at eros. Cras justo
-          odio, dapibus ac facilisis in, egestas eget quam. Nullam id dolor id
-          nibh ultricies vehicula ut id elit. Nullam id dolor id nibh ultricies
-          vehicula ut id elit. Maecenas faucibus mollis interdum. Etiam porta
-          sem malesuada magna mollis euismod. Cum sociis natoque penatibus et
-          magnis dis parturient montes, nascetur ridiculus mus. Lorem ipsum
-          dolor sit amet, consectetur adipiscing elit. Donec sed odio dui.
-          Praesent commodo cursus magna, vel scelerisque nisl consectetur et.
-          Sed posuere consectetur est at lobortis. Maecenas sed diam eget risus
-          varius blandit sit amet non magna. Vivamus sagittis lacus vel augue
-          laoreet rutrum faucibus dolor auctor. Nullam quis risus eget urna
-          mollis ornare vel eu leo.
+          <div>
+            GETTING STARTED Maecenas sed diam eget risus varius blandit sit amet
+            non magna. Donec ullamcorper nulla non metus auctor fringilla. Cras
+            justo odio, dapibus ac facilisis in, egestas eget quam. Vivamus
+            sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi
+            leo risus, porta ac consectetur ac, vestibulum at eros. Cras justo
+            odio, dapibus ac facilisis in, egestas eget quam. Nullam id dolor id
+            nibh ultricies vehicula ut id elit. Nullam id dolor id nibh
+            ultricies vehicula ut id elit. Maecenas faucibus mollis interdum.
+            Etiam porta sem malesuada magna mollis euismod. Cum sociis natoque
+            penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed
+            odio dui. Praesent commodo cursus magna, vel scelerisque nisl
+            consectetur et. Sed posuere consectetur est at lobortis. Maecenas
+            sed diam eget risus varius blandit sit amet non magna. Vivamus
+            sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
+            Nullam quis risus eget urna mollis ornare vel eu leo.
+          </div>
+          <Button variant="primary">{t("actions.start")}</Button>
         </TabContentContainer>
         <TabContentContainer>
           DISCLAIMER Maecenas sed diam eget risus varius blandit sit amet non

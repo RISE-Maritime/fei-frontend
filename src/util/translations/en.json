@@ -1,15 +1,23 @@
 {
   "actions": {
-    "help": "Help"
+    "help": "Help",
+    "start": "Börja"
   },
   "general": {
-    "projectName": "Future energy investments for swedish coasts"
+    "no": "",
+    "projectName": "Future energy investments for swedish coasts",
+    "yes": ""
   },
   "helpDialog": {
     "contact": "Contact",
     "disclaimer": "Disclaimer",
     "gettingStarted": "Getting started",
     "title": "Welcome to SOMETHING"
+  },
+  "infrastructure": {
+    "capacity": "",
+    "operational": "",
+    "operationalFrom": ""
   },
   "mainPanel": {
     "actions": {
@@ -18,6 +26,7 @@
     "header": ""
   },
   "search": {
+    "filter": "",
     "results_one": "{{count}} result",
     "results_other": "{{count}} results"
   },

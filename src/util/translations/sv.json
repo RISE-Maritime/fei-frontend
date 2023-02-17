@@ -1,17 +1,24 @@
 {
   "actions": {
-    "help": "Hjälp"
+    "help": "Hjälp",
+    "start": "Starta",
+    "clear": "Rensa"
   },
   "general": {
+    "no": "Nej",
     "projectName": "Vätgas- och elinfrastruktur för sveriges kuster",
-    "yes": "Ja",
-    "no": "Nej"
+    "yes": "Ja"
   },
   "helpDialog": {
     "contact": "Kontakt",
     "disclaimer": "Ansvarsfriskrivning",
     "gettingStarted": "Komma igång",
     "title": "Välkommen till NÅGONTING"
+  },
+  "infrastructure": {
+    "capacity": "Kapacitet",
+    "operational": "I drift",
+    "operationalFrom": "I drift från"
   },
   "mainPanel": {
     "actions": {
@@ -20,14 +27,9 @@
     "header": "Vätgas- och elinfrastruktur för sveriges kuster"
   },
   "search": {
-    "filter": "Filter",
+    "filter": "Filtrera",
     "results_one": "{{count}} träff",
     "results_other": "{{count}} träffar"
-  },
-  "infrastructure": {
-    "operational": "I drift",
-    "operationalFrom": "I drift från",
-    "capacity": "Kapacitet"
   },
   "sidemenu": {
     "calculation": "Räkna",
@@ -35,6 +37,12 @@
     "scenario": "Scenario"
   },
   "typesubtype": {
+    "hydrogen": "Väte",
+    "liquid": "Flytande",
+    "compressed": "Komprimerat",
+    "electricity": "Electricity",
+    "charging": "Charging station",
+    "landcurrent": "Landström",
     "chargingelectricity": "Laddstation",
     "compressedhydrogen": "Komprimerat väte",
     "landcurrentelectricity": "Landström",
