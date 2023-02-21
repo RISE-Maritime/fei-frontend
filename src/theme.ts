@@ -90,7 +90,7 @@ const theme: DefaultTheme = {
         lineHeight: "1",
       },
     },
-    error: {
+    cancel: {
       // Vad är den röda knappen i designen?...
       backgroundColor: "#019CA6",
       backgroundColorHover: "#C30B34",
