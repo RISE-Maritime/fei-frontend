@@ -82,11 +82,4 @@ const InputContainer = styled("div")`
   max-width: 100px;
 `;
 
-export default memo(
-  CalculationPopup
-  // (prev, next) =>
-  //   prev.coord.lat !== next.coord.lat &&
-  //   prev.coord.lng !== next.coord.lng &&
-  //   prev.voyageLeg.depth !== next.voyageLeg?.depth &&
-  //   prev.voyageLeg.speed !== next.voyageLeg.speed
-);
+export default memo(CalculationPopup);
