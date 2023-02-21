@@ -3,6 +3,7 @@ import styled from "styled-components/macro";
 import Button from "./Button";
 
 type Props = {
+  type?: "submit" | "reset" | "button" | undefined;
   children: string;
   icon: React.ReactNode;
 };

@@ -33,7 +33,7 @@ const FilterBox: React.FC<{}> = (props) => {
   const { isFilterActive, toggleFilters, clearFilters } = useFilter();
   return (
     <Grid gap="8px" columnsTemplate="1fr 9fr">
-      <ResetButton onClick={clearFilters} variant="text">
+      <ResetButton type="reset" onClick={clearFilters} variant="text">
         {t("actions.clear")}
       </ResetButton>
       <Category>
