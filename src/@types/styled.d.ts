@@ -22,6 +22,7 @@ declare module "styled-components" {
     backgroundColor: Property.Color;
     backgroundColorHover: Property.Color;
     border: Property.Border;
+    boxShadow: Property.BoxShadow;
     text: TextType;
   }
 

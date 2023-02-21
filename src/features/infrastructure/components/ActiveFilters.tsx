@@ -20,15 +20,15 @@ const ActiveFilters: React.FC<Props> = (props) => {
   ]);
 
   return activeFilters.length > 0 ? (
-    <StyledFlex wrap align="center" gap="4px">
+    <StyledFlex wrap align="center" gap="8px">
       {activeFilters.map((filter) => (
         <RemovableChip key={filter} onClose={() => toggleFilters([filter])}>
           {translations.get(filter)}
         </RemovableChip>
       ))}
-      <Button type="reset" variant="text" onClick={clearFilters}>
+      <StyledButton type="reset" variant="text" onClick={clearFilters}>
         {t("actions.clear")}
-      </Button>
+      </StyledButton>
     </StyledFlex>
   ) : null;
 };
@@ -36,6 +36,10 @@ const ActiveFilters: React.FC<Props> = (props) => {
 const StyledFlex = styled(Flex)`
   max-width: 400px;
   padding: ${({ theme }) => theme.spacing.sm} 0;
+`;
+
+const StyledButton = styled(Button)`
+  padding: 0;
 `;
 
 export default ActiveFilters;
