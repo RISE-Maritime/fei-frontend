@@ -1,4 +1,5 @@
-import { DefaultTheme } from "styled-components";
+import { DefaultTheme, TextType } from "styled-components";
+import { Property } from "csstype";
 
 export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 
@@ -36,6 +37,30 @@ export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 //   },
 // };
 
+const buttonText: TextType = {
+  color: "#FFFFFF",
+  colorContrast: "#000",
+  fontFamily: "Code Pro",
+  fontSize: "1rem",
+  boldFontWeight: 700,
+  letterSpacing: 0,
+  lineHeight: "1",
+};
+
+const buttons = {
+  color: "white",
+  border: "unset",
+  boxShadow: "inset 0 -2px 0 0 #107E88",
+};
+
+const text = {
+  boldFontWeight: 700,
+  fontFamily: "Lato",
+  fontSize: "1rem",
+  letterSpacing: 0 as Property.LetterSpacing,
+  lineHeight: "1.375rem",
+};
+
 const theme: DefaultTheme = {
   colors: {
     black: "#000",
@@ -44,27 +69,19 @@ const theme: DefaultTheme = {
   },
   text: {
     primary: {
+      ...text,
       color: "black",
       colorContrast: "white",
-      fontFamily: "Lato",
-      fontSize: "1rem",
-      letterSpacing: 0,
-      lineHeight: "1.375rem",
-      boldFontWeight: 700,
     },
     error: {
+      ...text,
       color: "red",
       colorContrast: "red",
-      fontFamily: "Lato",
-      fontSize: "1rem",
-      letterSpacing: 0,
-      lineHeight: "1.375rem",
-      boldFontWeight: 700,
     },
     chip: {
       color: "black",
-      boldFontWeight: 700,
       colorContrast: "white",
+      boldFontWeight: 700,
       backgroundColor: "white",
       fontFamily: "Lato",
       fontSize: "0.75rem",
@@ -75,36 +92,19 @@ const theme: DefaultTheme = {
   },
   buttons: {
     primary: {
+      ...buttons,
       backgroundColor: "#019CA6",
       backgroundColorHover: "#107E88",
-      color: "white",
-      border: "unset",
-      boxShadow: "inset 0 -2px 0 0 #107E88",
       text: {
-        color: "#FFFFFF",
-        colorContrast: "black",
-        fontFamily: "Code Pro",
-        fontSize: "1rem",
-        boldFontWeight: 700,
-        letterSpacing: 0,
-        lineHeight: "1",
+        ...buttonText,
       },
     },
     cancel: {
-      // Vad är den röda knappen i designen?...
+      ...buttons,
       backgroundColor: "#019CA6",
       backgroundColorHover: "#C30B34",
-      color: "white",
-      border: "unset",
-      boxShadow: "inset 0 -2px 0 0 #C30B34",
       text: {
-        color: "#FFFFFF",
-        colorContrast: "black",
-        fontFamily: "Code Pro",
-        fontSize: "12px",
-        boldFontWeight: 700,
-        letterSpacing: 0,
-        lineHeight: "14px",
+        ...buttonText,
       },
     },
     action: {
@@ -114,13 +114,10 @@ const theme: DefaultTheme = {
       backgroundColorHover: "#F0F0F0",
       color: "black",
       text: {
+        ...buttonText,
         color: "black",
-        boldFontWeight: 700,
         colorContrast: "white",
         fontFamily: "Helvetica",
-        fontSize: "12px",
-        letterSpacing: 0,
-        lineHeight: "14px",
       },
     },
     text: {
@@ -130,13 +127,10 @@ const theme: DefaultTheme = {
       backgroundColorHover: "transparent",
       color: "black",
       text: {
+        ...text,
         color: "black",
-        boldFontWeight: 700,
         colorContrast: "white",
-        fontFamily: "Lato",
-        fontSize: "12px",
-        letterSpacing: 0,
-        lineHeight: "13px",
+        fontSize: "0.8rem",
       },
     },
   },

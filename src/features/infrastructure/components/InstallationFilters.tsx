@@ -100,8 +100,8 @@ const FilterBox: React.FC<{}> = (props) => {
 
 const ResetButton = styled(Button)`
   position: absolute;
-  top: ${({ theme }) => theme.spacing.xs};
-  right: ${({ theme }) => theme.spacing.xs};
+  top: 2px;
+  right: 2px;
 `;
 
 const Category = styled.div`
