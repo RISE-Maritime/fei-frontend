@@ -151,10 +151,10 @@ const Installation: React.FC<Props> = (props) => {
                 {section.values.map(({ icon, iconSize, label, value }, i) => (
                   <React.Fragment key={`${label}-${value}-${i}`}>
                     <Icon icon={icon} size={iconSize as SizeOptions} />
-                    <div>
+                    <ValueContainer>
                       {label && <Label>{label}: </Label>}
                       {value}
-                    </div>
+                    </ValueContainer>
                   </React.Fragment>
                 ))}
               </Grid>
@@ -170,6 +170,11 @@ const CloseIcon = styled(Icon)`
   position: absolute;
   top: 4px;
   right: 4px;
+`;
+
+const ValueContainer = styled.div`
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 const ExternalLink = styled.a`
