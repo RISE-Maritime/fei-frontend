@@ -9,7 +9,6 @@ type Props = {
 };
 
 const Button = styled.button<Props>`
-  all: unset;
   background-color: ${({ theme, variant }) =>
     theme.buttons[variant].backgroundColor};
   border: ${({ theme, variant }) => theme.buttons[variant].border};
@@ -17,14 +16,12 @@ const Button = styled.button<Props>`
   font-family: ${({ theme, variant }) =>
     theme.buttons[variant].text.fontFamily};
   font-size: ${({ theme, variant }) => theme.buttons[variant].text.fontSize};
-  letter-spacing: ${({ theme, variant }) =>
-    theme.buttons[variant].text.letterSpacing};
   line-height: ${({ theme, variant }) =>
     theme.buttons[variant].text.lineHeight};
   padding: ${({ theme }) => `${theme.spacing.xs} ${theme.spacing.sm}`};
   cursor: pointer;
 
-  &:hover,
+  :hover,
   :focus,
   :active {
     background-color: ${({ theme, variant }) =>
