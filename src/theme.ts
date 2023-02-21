@@ -38,9 +38,9 @@ export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 
 const theme: DefaultTheme = {
   colors: {
-    black: "black",
-    white: "white",
-    navbarBg: "#222222",
+    black: "#000",
+    white: "#fff",
+    navbarBg: "#222",
   },
   text: {
     primary: {
@@ -66,10 +66,10 @@ const theme: DefaultTheme = {
       boldFontWeight: 700,
       colorContrast: "white",
       backgroundColor: "white",
-      fontFamily: "Lato regular",
-      fontSize: "12px",
+      fontFamily: "Lato",
+      fontSize: "0.75rem",
       letterSpacing: 0,
-      lineHeight: "11px",
+      lineHeight: "1",
       border: "1px solid #C8C8C8",
     },
   },
@@ -139,7 +139,7 @@ const theme: DefaultTheme = {
   spacing: {
     xs: "0.5rem", // 8px
     sm: "0.75rem", // 12px
-    default: "1rem", // 16ox
+    default: "1rem", // 16px
     md: "1.5rem", // 24px
     lg: "2rem", // 32px
     xl: "3rem", // 48px
