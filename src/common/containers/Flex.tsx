@@ -32,7 +32,6 @@ const StyledFlex = styled.div<Omit<BaseProps, "wrap"> & { $wrap?: boolean }>`
   justify-content: ${({ justify }) => justify ?? ""};
   gap: ${({ gap }) => gap ?? ""};
   flex-wrap: ${({ $wrap }) => ($wrap ? "wrap" : "")};
-
   cursor: ${({ onClick }) => (!!onClick ? "pointer" : "")};
 `;
 
