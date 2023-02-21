@@ -2,6 +2,7 @@ import { DefaultTheme } from "styled-components";
 
 export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 
+// TODO: remove when Material-UI is completely gone, for backchecking purposes
 // const theme: DefaultTheme = {
 //   colors: {
 //     navbarBg: "#222222",

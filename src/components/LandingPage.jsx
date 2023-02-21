@@ -1,5 +1,5 @@
 import React, { Suspense, useRef } from "react";
-import styled from "styled-components";
+import styled from "styled-components/macro";
 import { useQuery } from "@tanstack/react-query";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useSetRecoilState } from "recoil";

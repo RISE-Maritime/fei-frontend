@@ -6,14 +6,24 @@ import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 
 type Props = {
   defaultOpen?: string[];
-  items: Array<{ header: React.ReactNode; content: React.ReactNode }>;
+  items: AccordionItem[];
+};
+
+export type AccordionItem = {
+  header: React.ReactNode;
+  content: React.ReactNode;
+  disabled?: boolean;
 };
 
 const MultipleAccordion: React.FC<Props> = ({ defaultOpen, items }) => {
   return (
     <AccordionRoot type="multiple" defaultValue={defaultOpen}>
       {items.map((item, i) => (
-        <AccordionItem key={i} value={i.toString()}>
+        <RadixAccordionItem
+          disabled={item.disabled}
+          key={i}
+          value={i.toString()}
+        >
           <AccordionHeader>
             <TriggerText>{item.header}</TriggerText>
             <AccordionTrigger aria-label="Toggle open">
@@ -21,7 +31,7 @@ const MultipleAccordion: React.FC<Props> = ({ defaultOpen, items }) => {
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionContent>{item.content}</AccordionContent>
-        </AccordionItem>
+        </RadixAccordionItem>
       ))}
     </AccordionRoot>
   );
@@ -32,7 +42,7 @@ const AccordionRoot = styled(RadixAccordion.Root)`
     border-bottom: 1px solid #c8c8c8;
   }
 `;
-const AccordionItem = styled(RadixAccordion.Item)`
+const RadixAccordionItem = styled(RadixAccordion.Item)`
   padding: 19px 16px;
   border-top: 1px solid #c8c8c8;
 `;

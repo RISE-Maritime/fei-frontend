@@ -9,7 +9,7 @@ import { SizeOptions } from "../../theme";
 
 type Props = {
   icon: FontAwesomeIconProps["icon"];
-  size?: SizeOptions; //FontAwesomeIconProps["size"];
+  size?: SizeOptions;
   label?: string;
   onClick?: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   className?: string;
@@ -42,30 +42,7 @@ const Icon = React.forwardRef<any, Props>(
   }
 );
 
-// fa-xs {
-//   font-size: 0.75em;
-//   line-height: 0.0833333337em;
-//   vertical-align: 0.125em;
-// }
-
-// .fa-sm {
-//   font-size: 0.875em;
-//   line-height: 0.0714285718em;
-//   vertical-align: 0.0535714295em;
-// }
-
-// .fa-lg {
-//   font-size: 1.25em;
-//   line-height: 0.05em;
-//   vertical-align: -0.075em;
-// }
-
-// .fa-xl {
-//   font-size: 1.5em;
-//   line-height: 0.0416666682em;
-//   vertical-align: -0.125em;
-// }
-
+// TODO: här hemma i temat?
 const FONT_SIZES = {
   xs: "0.60em",
   sm: "0.75em",

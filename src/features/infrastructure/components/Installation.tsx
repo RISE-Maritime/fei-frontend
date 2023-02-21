@@ -223,6 +223,8 @@ const Section = styled.div<{ separators?: boolean }>`
   padding-left: 8px;
   width: 100%;
 `;
+
+// TODO: Reusable Text/Header/Label components?
 const Header = styled.span`
   color: #000000;
   font-family: Lato;

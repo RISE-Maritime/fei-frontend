@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from "react";
-import styled, { keyframes } from "styled-components";
+import styled, { keyframes } from "styled-components/macro";
 import * as RadixDialog from "@radix-ui/react-dialog";
 import Icon from "./Icon";
 import { faBars, faChevronLeft } from "@fortawesome/free-solid-svg-icons";

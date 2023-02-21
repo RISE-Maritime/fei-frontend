@@ -1,6 +1,6 @@
 import React, { memo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import styled from "styled-components";
+import styled from "styled-components/macro";
 import * as Select from "@radix-ui/react-select";
 import Icon from "./Icon";
 import { faLanguage, faCheck } from "@fortawesome/free-solid-svg-icons";
@@ -63,9 +63,7 @@ const SelectTrigger = styled(Select.Trigger)`
   display: inline-flex;
   align-items: flex-start;
   justify-content: center;
-  /* padding: 0 15px; */
   font-size: 1em;
-  /* height: 35px; */
   gap: 5px;
   background-color: transparent;
   color: inherit;

@@ -36,17 +36,11 @@ const Popover: React.FC<Props> = ({
 };
 
 const PopoverRoot = styled(RadixPopover.Root)``;
-const PopoverTrigger = styled(RadixPopover.Trigger)`
-  /* background-color: unset;
-  border: unset;
-  margin: unset;
-  padding: unset; */
-`;
+const PopoverTrigger = styled(RadixPopover.Trigger)``;
 const PopoverAnchor = styled(RadixPopover.Anchor)`
   opacity: 0;
   display: fixed;
   right: 0;
-  /* display: none; */
 `;
 const PopoverPortal = styled(RadixPopover.Portal)``;
 const PopoverContent = styled(RadixPopover.Content)`

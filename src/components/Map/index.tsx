@@ -19,6 +19,7 @@ import { CalculationContext } from "../../features/calculation/contexts/Calculat
 import CalculationPopup from "./CalculationPopup";
 import useInstallationSelection from "../../features/infrastructure/useInstallationSelection";
 import useFilter from "../../features/infrastructure/useFilter";
+import useActiveFunctions from "../Sidemenu/useActiveFunctions";
 
 type VoyagePoint = {
   key: string;
@@ -32,6 +33,7 @@ export default function Map() {
   const infrastructure = useRecoilValue(infrastructureState);
   const { isFilterActive, isAnyFilterActive } = useFilter();
   const { map } = useMap();
+  const { isIndexActive } = useActiveFunctions();
 
   const {
     onAddVoyageLeg,
@@ -54,34 +56,37 @@ export default function Map() {
 
   const pins = useMemo(
     () =>
-      Object.values(infrastructure)
-        .filter(
-          (infra) =>
-            !isAnyFilterActive() ||
-            isFilterActive(
-              `${infra.subtype.replace(" ", "")}${infra.type}` as any
+      isIndexActive(0) // TODO: Don't have to use indexes, should be able to use names as well
+        ? Object.values(infrastructure)
+            .filter(
+              (infra) =>
+                !isAnyFilterActive() ||
+                isFilterActive(
+                  `${infra.subtype.replace(" ", "")}${infra.type}` as any
+                )
             )
-        )
-        .map((infra) => (
-          <Marker
-            key={infra.id}
-            longitude={infra.longitude}
-            latitude={infra.latitude}
-            anchor="bottom"
-            onClick={() => selectInstallation(infra.id)}
-          >
-            <InfrastructurePin
-              infrastructure={infra}
-              selected={infra.id === selectedInstallation?.id}
-            />
-          </Marker>
-        )),
+            .map((infra) => (
+              <Marker
+                key={infra.id}
+                longitude={infra.longitude}
+                latitude={infra.latitude}
+                anchor="bottom"
+                onClick={() => selectInstallation(infra.id)}
+              >
+                <InfrastructurePin
+                  infrastructure={infra}
+                  selected={infra.id === selectedInstallation?.id}
+                />
+              </Marker>
+            ))
+        : [],
     [
       infrastructure,
       isAnyFilterActive,
       isFilterActive,
       selectedInstallation?.id,
       selectInstallation,
+      isIndexActive,
     ]
   );
 
