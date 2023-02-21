@@ -13,6 +13,7 @@ type Props = {};
 
 const InstallationFilters: React.FC<Props> = (props) => {
   const { t } = useTranslation();
+
   return (
     <Popover
       align="end"
@@ -37,48 +38,58 @@ const FilterBox: React.FC<{}> = (props) => {
       </ResetButton>
       <Category>
         <Checkbox
-          checked={isFilterActive("liquid") && isFilterActive("compressed")}
-          onCheckedChange={() => toggleFilters(["liquid", "compressed"])}
+          checked={
+            isFilterActive("liquidhydrogen") &&
+            isFilterActive("compressedhydrogen")
+          }
+          onCheckedChange={() =>
+            toggleFilters(["liquidhydrogen", "compressedhydrogen"])
+          }
           id="filter_hydrogen"
           label={t("typesubtype.hydrogen")}
         />
       </Category>
       <Indented>
         <Checkbox
-          checked={isFilterActive("liquid")}
-          onCheckedChange={() => toggleFilters(["liquid"])}
+          checked={isFilterActive("liquidhydrogen")}
+          onCheckedChange={() => toggleFilters(["liquidhydrogen"])}
           id="filter_liquid"
           label={t("typesubtype.liquid")}
         />
       </Indented>
       <Indented>
         <Checkbox
-          checked={isFilterActive("compressed")}
-          onCheckedChange={() => toggleFilters(["compressed"])}
+          checked={isFilterActive("compressedhydrogen")}
+          onCheckedChange={() => toggleFilters(["compressedhydrogen"])}
           id="filter_compressed"
           label={t("typesubtype.compressed")}
         />
       </Indented>
       <Category>
         <Checkbox
-          checked={isFilterActive("charging") && isFilterActive("land")}
-          onCheckedChange={() => toggleFilters(["charging", "land"])}
+          checked={
+            isFilterActive("chargingelectricity") &&
+            isFilterActive("landcurrentelectricity")
+          }
+          onCheckedChange={() =>
+            toggleFilters(["chargingelectricity", "landcurrentelectricity"])
+          }
           id="filter_electricity"
           label={t("typesubtype.electricity")}
         />
       </Category>
       <Indented>
         <Checkbox
-          checked={isFilterActive("charging")}
-          onCheckedChange={() => toggleFilters(["charging"])}
+          checked={isFilterActive("chargingelectricity")}
+          onCheckedChange={() => toggleFilters(["chargingelectricity"])}
           id="filter_charging"
           label={t("typesubtype.charging")}
         />
       </Indented>
       <Indented>
         <Checkbox
-          checked={isFilterActive("land")}
-          onCheckedChange={() => toggleFilters(["land"])}
+          checked={isFilterActive("landcurrentelectricity")}
+          onCheckedChange={() => toggleFilters(["landcurrentelectricity"])}
           id="filter_landcurrent"
           label={t("typesubtype.landcurrent")}
         />

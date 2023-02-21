@@ -83,7 +83,7 @@ const DialogContent = styled(RadixDialog.Content)`
   bottom: 0;
   overflow-y: auto;
   z-index: 1001;
-  min-width: 350px;
+  width: 350px;
   box-shadow: 0 1px 3px 0 rgba(34, 34, 34, 0.25);
 
   &[data-state="open"] {

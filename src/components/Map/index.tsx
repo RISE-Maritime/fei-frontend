@@ -18,6 +18,7 @@ import { infrastructureState } from "../../recoil/atoms";
 import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
 import CalculationPopup from "./CalculationPopup";
 import useInstallationSelection from "../../features/infrastructure/useInstallationSelection";
+import useFilter from "../../features/infrastructure/useFilter";
 
 type VoyagePoint = {
   key: string;
@@ -29,6 +30,7 @@ export default function Map() {
   const { selectInstallation, selectedInstallation } =
     useInstallationSelection();
   const infrastructure = useRecoilValue(infrastructureState);
+  const { isFilterActive, isAnyFilterActive } = useFilter();
   const { map } = useMap();
 
   const {
@@ -52,21 +54,35 @@ export default function Map() {
 
   const pins = useMemo(
     () =>
-      Object.values(infrastructure).map((installation: any) => (
-        <Marker
-          key={installation.id}
-          longitude={installation.longitude}
-          latitude={installation.latitude}
-          anchor="bottom"
-          onClick={() => selectInstallation(installation.id)}
-        >
-          <InfrastructurePin
-            infrastructure={installation}
-            selected={installation.id === selectedInstallation?.id}
-          />
-        </Marker>
-      )),
-    [infrastructure, selectedInstallation?.id, selectInstallation]
+      Object.values(infrastructure)
+        .filter(
+          (infra) =>
+            !isAnyFilterActive() ||
+            isFilterActive(
+              `${infra.subtype.replace(" ", "")}${infra.type}` as any
+            )
+        )
+        .map((infra) => (
+          <Marker
+            key={infra.id}
+            longitude={infra.longitude}
+            latitude={infra.latitude}
+            anchor="bottom"
+            onClick={() => selectInstallation(infra.id)}
+          >
+            <InfrastructurePin
+              infrastructure={infra}
+              selected={infra.id === selectedInstallation?.id}
+            />
+          </Marker>
+        )),
+    [
+      infrastructure,
+      isAnyFilterActive,
+      isFilterActive,
+      selectedInstallation?.id,
+      selectInstallation,
+    ]
   );
 
   const removeVoyagePoint = useCallback(

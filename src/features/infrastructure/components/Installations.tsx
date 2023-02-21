@@ -9,7 +9,9 @@ import {
   InfrastructureInstallation,
   infrastructureState,
 } from "../../../recoil/atoms";
+import useFilter from "../useFilter";
 import useInstallationSelection from "../useInstallationSelection";
+import ActiveFilters from "./ActiveFilters";
 import Installation from "./Installation";
 import InstallationFilters from "./InstallationFilters";
 
@@ -22,6 +24,7 @@ const Installations: React.FC<Props> = (props) => {
     useInstallationSelection();
   const { t } = useTranslation();
   const { map } = useMap();
+  const { isAnyFilterActive, isFilterActive } = useFilter();
 
   const infrastructure = Object.values(useRecoilValue(infrastructureState));
 
@@ -53,16 +56,25 @@ const Installations: React.FC<Props> = (props) => {
         <h4>{t("search.results", { count: visibleInfrastructure.length })}</h4>
         <InstallationFilters />
       </Flex>
+      <ActiveFilters />
       <InstallationsContainer>
-        {visibleInfrastructure.map((infra) => (
-          <Installation
-            selectInstallation={selectInstallation}
-            deselectInstallation={deselectInstallation}
-            selected={selectedInstallation?.id === infra.id}
-            key={infra.id}
-            {...infra}
-          />
-        ))}
+        {visibleInfrastructure
+          .filter(
+            (infra) =>
+              !isAnyFilterActive() ||
+              isFilterActive(
+                `${infra.subtype.replace(" ", "")}${infra.type}` as any
+              )
+          )
+          .map((infra) => (
+            <Installation
+              selectInstallation={selectInstallation}
+              deselectInstallation={deselectInstallation}
+              selected={selectedInstallation?.id === infra.id}
+              key={infra.id}
+              {...infra}
+            />
+          ))}
       </InstallationsContainer>
     </Container>
   );
@@ -73,7 +85,7 @@ const InstallationsContainer = styled.ul`
   all: unset;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: ${({ theme }) => theme.spacing.sm};
   list-style: none;
   list-style-type: none;
 `;

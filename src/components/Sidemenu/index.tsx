@@ -46,7 +46,7 @@ const Sidemenu: React.FC<Props> = ({ parentRef }) => {
 
   return (
     <StyledDrawer parentRef={parentRef} defaultOpen>
-      <MultipleAccordion defaultOpen={["0"]} items={items} />
+      <StyledMultipleAccordion defaultOpen={["0"]} items={items} />
     </StyledDrawer>
   );
 };
@@ -55,6 +55,10 @@ const StyledDrawer = styled(Drawer)`
   position: absolute;
   top: 0;
   left: 0;
+`;
+
+const StyledMultipleAccordion = styled(MultipleAccordion)`
+  max-width: 45px;
 `;
 
 export default memo(Sidemenu);

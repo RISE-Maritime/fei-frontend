@@ -1,0 +1,41 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
+import styled from "styled-components";
+import { Button } from "../../../common/buttons";
+import RemovableChip from "../../../common/components/RemovableChip";
+import { Flex } from "../../../common/containers";
+import useFilter from "../useFilter";
+
+type Props = {};
+
+const ActiveFilters: React.FC<Props> = (props) => {
+  const { t } = useTranslation();
+  const { toggleFilters, clearFilters, activeFilters } = useFilter();
+
+  const translations = new Map([
+    ["chargingelectricity", t("typesubtype.chargingelectricity")],
+    ["compressedhydrogen", t("typesubtype.compressedhydrogen")],
+    ["landcurrentelectricity", t("typesubtype.landcurrentelectricity")],
+    ["liquidhydrogen", t("typesubtype.liquidhydrogen")],
+  ]);
+
+  return activeFilters.length > 0 ? (
+    <StyledFlex wrap align="center" gap="4px">
+      {activeFilters.map((filter) => (
+        <RemovableChip key={filter} onClose={() => toggleFilters([filter])}>
+          {translations.get(filter)}
+        </RemovableChip>
+      ))}
+      <Button variant="text" onClick={clearFilters}>
+        {t("actions.clear")}
+      </Button>
+    </StyledFlex>
+  ) : null;
+};
+
+const StyledFlex = styled(Flex)`
+  max-width: 400px;
+  padding: ${({ theme }) => theme.spacing.sm} 0;
+`;
+
+export default ActiveFilters;

@@ -60,6 +60,17 @@ const theme: DefaultTheme = {
       lineHeight: " 20px",
       boldFontWeight: 700,
     },
+    chip: {
+      color: "black",
+      boldFontWeight: 700,
+      colorContrast: "white",
+      backgroundColor: "white",
+      fontFamily: "Lato regular",
+      fontSize: "12px",
+      letterSpacing: 0,
+      lineHeight: "11px",
+      border: "1px solid #C8C8C8",
+    },
   },
   buttons: {
     primary: {

@@ -7,6 +7,7 @@ type BaseProps = {
   justify?: Property.JustifyContent;
   gap?: Property.Gap;
   column?: boolean;
+  wrap?: boolean;
   onClick?: () => void;
 };
 
@@ -15,21 +16,22 @@ type Props = BaseProps & {
 };
 
 const Flex = React.forwardRef<HTMLDivElement, Props>(
-  ({ children, ...props }, forwardedRef) => {
+  ({ children, wrap, ...props }, forwardedRef) => {
     return (
-      <StyledFlex ref={forwardedRef} {...props}>
+      <StyledFlex $wrap={wrap} ref={forwardedRef} {...props}>
         {children}
       </StyledFlex>
     );
   }
 );
 
-const StyledFlex = styled.div<BaseProps>`
+const StyledFlex = styled.div<Omit<BaseProps, "wrap"> & { $wrap?: boolean }>`
   display: flex;
   flex-direction: ${({ column }) => (column ? "column" : "row")};
   align-items: ${({ align }) => align ?? ""};
   justify-content: ${({ justify }) => justify ?? ""};
   gap: ${({ gap }) => gap ?? ""};
+  flex-wrap: ${({ $wrap }) => ($wrap ? "wrap" : "")};
 
   cursor: ${({ onClick }) => (!!onClick ? "pointer" : "")};
 `;

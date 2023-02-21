@@ -1,14 +1,18 @@
 import { useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 
-type FilterKey = "liquid" | "compressed" | "charging" | "land";
+type FilterKey =
+  | "liquidhydrogen"
+  | "compressedhydrogen"
+  | "chargingelectricity"
+  | "landcurrentelectricity";
 
 const FILTER_QUERY_NAME = "filter";
 
 const useFilter = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const activeFilters = searchParams.getAll(FILTER_QUERY_NAME);
+  const activeFilters = searchParams.getAll(FILTER_QUERY_NAME) as FilterKey[];
 
   const isFilterActive = useCallback(
     (key: FilterKey) => activeFilters.some((filter) => filter === key),
@@ -52,6 +56,7 @@ const useFilter = () => {
     toggleFilters,
     isAnyFilterActive,
     clearFilters,
+    activeFilters,
   };
 };
 

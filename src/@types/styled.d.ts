@@ -13,6 +13,7 @@ declare module "styled-components" {
     boldFontWeight: Property.FontWeight;
     lineHeight: Property.LineHeight;
     letterSpacing: Property.LetterSpacing;
+    border?: Property.Border;
   }
 
   interface ButtonType {
@@ -33,6 +34,7 @@ declare module "styled-components" {
     text: {
       primary: TextType;
       error: TextType;
+      chip: TextType;
     };
     buttons: {
       primary: ButtonType;

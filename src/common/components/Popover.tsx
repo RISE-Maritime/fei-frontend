@@ -19,10 +19,16 @@ const Popover: React.FC<Props> = ({
 }) => {
   return (
     <PopoverRoot modal={modal}>
-      <PopoverTrigger>{trigger}</PopoverTrigger>
+      <div>
+        <PopoverTrigger asChild>{trigger}</PopoverTrigger>
+        <PopoverAnchor>
+          <div style={{ width: 0 }} />
+        </PopoverAnchor>
+      </div>
       <PopoverPortal>
-        <PopoverContent sideOffset={8} align={align} side={side}>
+        <PopoverContent sideOffset={4} align={align} side={side}>
           {children}
+          <PopoverArrow />
         </PopoverContent>
       </PopoverPortal>
     </PopoverRoot>
@@ -31,12 +37,17 @@ const Popover: React.FC<Props> = ({
 
 const PopoverRoot = styled(RadixPopover.Root)``;
 const PopoverTrigger = styled(RadixPopover.Trigger)`
-  background-color: unset;
+  /* background-color: unset;
   border: unset;
   margin: unset;
-  padding: unset;
+  padding: unset; */
 `;
-// const PopoverAnchor = styled(RadixPopover.Anchor)``;
+const PopoverAnchor = styled(RadixPopover.Anchor)`
+  opacity: 0;
+  display: fixed;
+  right: 0;
+  /* display: none; */
+`;
 const PopoverPortal = styled(RadixPopover.Portal)``;
 const PopoverContent = styled(RadixPopover.Content)`
   border-radius: 4px;
@@ -50,6 +61,10 @@ const PopoverContent = styled(RadixPopover.Content)`
   z-index: 1005;
 `;
 // const PopoverClose = styled(RadixPopover.Close)``;
-// const PopoverArrow = styled(RadixPopover.Arrow)``;
+const PopoverArrow = styled(RadixPopover.Arrow)`
+  fill: white;
+  box-shadow: hsl(206 22% 7% / 35%) 0px 10px 38px -10px,
+    hsl(206 22% 7% / 20%) 0px 10px 20px -15px;
+`;
 
 export default Popover;

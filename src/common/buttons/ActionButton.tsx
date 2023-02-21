@@ -7,14 +7,17 @@ type Props = {
   icon: React.ReactNode;
 };
 
-const ActionButton: React.FC<Props> = ({ icon, children, ...props }) => {
+const ActionButton: React.FC<Props> = React.forwardRef<
+  HTMLButtonElement,
+  Props
+>(({ icon, children, ...props }, forwardedRef) => {
   return (
-    <StyledButton {...props} variant="action">
+    <StyledButton ref={forwardedRef} {...props} variant="action">
       {icon}
       {children}
     </StyledButton>
   );
-};
+});
 
 const StyledButton = styled(Button)`
   display: flex;

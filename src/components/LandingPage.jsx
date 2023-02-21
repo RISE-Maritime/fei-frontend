@@ -15,9 +15,8 @@ const LazyMenu = React.lazy(() => import("./Sidemenu"));
 const LandingPage = () => {
   const containerRef = useRef(null);
   const setInfrastructure = useSetRecoilState(infrastructureState);
-  const { isLoading, isError, data, error } = useQuery(
-    ["all_infrastructure"],
-    () => fetch("/api/approved_infrastructure").then((res) => res.json())
+  const { isError, data, error } = useQuery(["all_infrastructure"], () =>
+    fetch("/api/approved_infrastructure").then((res) => res.json())
   );
 
   const { t } = useTranslation();
@@ -55,26 +54,6 @@ const LandingPage = () => {
         </Content>
       </CalculationHandler>
     </MapProvider>
-    // <Container>
-    //   <MapProvider>
-    //     <CalculationHandler>
-    // <OverlayContainer container spacing={2}>
-    //   <OverlayItem item xs={4} md={3}>
-    //     <TabPanel />
-    //   </OverlayItem>
-    //   {infrastructureId && (
-    //     <OverlayItem item xs={12} sm={5} md={4} lg={3} xl={2}>
-    //       <InfrastructureInsight infrastructureId={infrastructureId} />
-    //     </OverlayItem>
-    //   )}
-    //   <OverlayItem item xs={4} md={3}>
-    //     <CalculationResult />
-    //   </OverlayItem>
-    // </OverlayContainer>
-    //       <Map infrastructure={data} />
-    //     </CalculationHandler>
-    //   </MapProvider>
-    // </Container>
   );
 };
 
