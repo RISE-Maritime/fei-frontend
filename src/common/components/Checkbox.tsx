@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import theme from "../../theme";
 import * as RadixCheckbox from "@radix-ui/react-checkbox";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import Icon from "./Icon";
@@ -20,43 +21,36 @@ type Props = {
 const Checkbox: React.FC<Props> = React.forwardRef<HTMLButtonElement, Props>(
   ({ label, ...props }, forwardedRef) => {
     return (
-      <StyledFlex align="center" gap="8px">
+      <Flex align="center" gap="8px">
         <CheckboxRoot aria-label={label} {...props} ref={forwardedRef}>
           <CheckboxIndicator>
             <Icon icon={faCheck} />
           </CheckboxIndicator>
         </CheckboxRoot>
         <CheckboxLabel htmlFor={props.id}>{label}</CheckboxLabel>
-      </StyledFlex>
+      </Flex>
     );
   }
 );
 
 const CheckboxRoot = styled(RadixCheckbox.Root)`
-  background-color: transparent;
-  border: 1px solid #019ca6; // TODO: take from theme
-  color: white;
-  width: 18px;
-  height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  &[data-state="checked"] {
-    background-color: #019ca6;
-  }
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: ${({ theme }) => theme.colors.white};
+  border: 1px solid #019ca6; // TODO: take from theme
+  color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
-`;
+
+  &[data-state="checked"] {
+    background-color: #019ca6; // TODO: take from theme
+  }
+  `;
 const CheckboxIndicator = styled(RadixCheckbox.Indicator)`
-  align-items: "center";
-  display: "flex";
-  height: "100%";
-  justify-content: "center";
-  width: "100%";
 `;
 const CheckboxLabel = styled.label`
-  cursor: pointer;
-`;
-const StyledFlex = styled(Flex)`
   cursor: pointer;
 `;
 

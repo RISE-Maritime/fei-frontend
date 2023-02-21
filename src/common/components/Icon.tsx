@@ -57,11 +57,13 @@ const UnstyledButton = styled.button`
   color: inherit;
   font-size: inherit;
   font-family: inherit;
-  &:focus {
+  padding: 0;
+  cursor: pointer;
+
+  :focus {
     border: none;
     box-shadow: none;
   }
-  cursor: pointer;
 `;
 
 const StyledFlex = styled(Flex)``;
