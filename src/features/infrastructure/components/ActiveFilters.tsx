@@ -26,7 +26,7 @@ const ActiveFilters: React.FC<Props> = (props) => {
           {translations.get(filter)}
         </RemovableChip>
       ))}
-      <StyledButton variant="text" onClick={clearFilters}>
+      <StyledButton type="reset" variant="text" onClick={clearFilters}>
         {t("actions.clear")}
       </StyledButton>
     </StyledFlex>

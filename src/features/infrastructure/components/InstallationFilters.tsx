@@ -33,7 +33,7 @@ const FilterBox: React.FC<{}> = (props) => {
   const { isFilterActive, toggleFilters, clearFilters } = useFilter();
   return (
     <Grid gap="8px" columnsTemplate="1fr 9fr">
-      <ResetButton onClick={clearFilters} variant="text">
+      <ResetButton type="reset" onClick={clearFilters} variant="text">
         {t("actions.clear")}
       </ResetButton>
       <Category>
@@ -100,8 +100,8 @@ const FilterBox: React.FC<{}> = (props) => {
 
 const ResetButton = styled(Button)`
   position: absolute;
-  top: ${({ theme }) => theme.spacing.xs};
-  right: ${({ theme }) => theme.spacing.xs};
+  top: 2px;
+  right: 2px;
 `;
 
 const Category = styled.div`

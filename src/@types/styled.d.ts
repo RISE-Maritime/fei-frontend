@@ -39,7 +39,7 @@ declare module "styled-components" {
     };
     buttons: {
       primary: ButtonType;
-      error: ButtonType;
+      cancel: ButtonType;
       action: ButtonType;
       text: ButtonType;
     };

@@ -4,6 +4,7 @@ import theme from "../../theme";
 
 type Props = {
   variant: keyof typeof theme["buttons"];
+  type?: "submit" | "reset" | "button" | undefined;
   bold?: boolean;
   children: React.ReactNode;
 };
