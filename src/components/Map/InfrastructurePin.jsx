@@ -1,9 +1,10 @@
 import { styled } from "@mui/material";
 import InfrastructureIcon from "../../features/infrastructure/components/InfrastructureIcon";
 import Pin from "./Pin";
+import theme from "../../theme";
 
-const large = "45px";
-const small = "40px";
+const small = theme.spacing.lg;
+const large = theme.spacing.xl;
 
 const Container = styled("div")`
   width: ${({ selected }) => (selected ? large : small)};
@@ -19,9 +20,9 @@ const StyledPin = styled(Pin)`
   bottom: 0;
   margin: auto auto 0 auto;
   fill: ${({ operational, theme }) =>
-    operational ? theme.palette.success.light : theme.palette.primary.dark};
+    operational ? "#828282" : "#019CA6"};
   filter: drop-shadow(
-    0px 0px ${({ selected }) => (selected ? "6px" : 0)} rgba(0, 0, 0, 0.9)
+    0 0 ${({ selected }) => (selected ? "0.25rem" : 0)} rgba(0, 0, 0, 0.4)
   );
 `;
 
@@ -33,8 +34,8 @@ const StyledIcon = styled(InfrastructureIcon)`
   top: 0;
   margin: auto;
   padding-bottom: 5px;
-  height: 40px;
-  color: ${({ theme }) => theme.palette.secondary.light};
+  height: ${({ selected }) => (selected ? theme.spacing.lg : theme.spacing.default)};
+  color: #fff;
 `;
 
 export default function InfrastructurePin({ infrastructure, selected }) {
