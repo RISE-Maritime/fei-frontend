@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import styled from "styled-components/macro";
 import {
   faDroplet,
@@ -32,6 +32,13 @@ type Props = InfrastructureInstallation & {
 
 const Installation: React.FC<Props> = (props) => {
   const { t } = useTranslation();
+  const ref = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    if (props.selected) {
+      ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [props.selected]);
 
   const translations: { [key: string]: string } = {
     liquidhydrogen: t("typesubtype.liquidhydrogen"),
@@ -119,6 +126,7 @@ const Installation: React.FC<Props> = (props) => {
 
   return (
     <Container
+      ref={ref}
       open={props.selected}
       onClick={
         props.selected ? undefined : () => props.selectInstallation(props.id)

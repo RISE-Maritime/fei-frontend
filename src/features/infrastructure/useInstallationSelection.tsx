@@ -37,10 +37,16 @@ const useInstallationSelection = () => {
     [infrastructure, selectedInstallationId]
   );
 
+  const isInstallationSelected = useCallback(
+    (installationId: number) => installationId === selectedInstallation?.id,
+    [selectedInstallation]
+  );
+
   return {
     selectInstallation,
     deselectInstallation,
     selectedInstallation,
+    isInstallationSelected,
   };
 };
 
