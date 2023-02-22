@@ -43,16 +43,14 @@ const Drawer: React.FC<Props> = ({
 
 const DialogRoot = styled(RadixDialog.Root)``;
 const DialogTrigger = styled(RadixDialog.Trigger)`
-  background-color: white;
-  border: none;
-  box-shadow: none;
-  width: 48px;
-  height: 48px;
   position: absolute;
-  z-index: 999;
+  z-index: 999;  
   display: flex;
-  align-items: center;
   justify-content: center;
+  min-width: ${({ theme }) => theme.spacing.xl};
+  padding: ${({ theme }) => theme.spacing.default};
+  border: none;
+  background-color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
 `;
 const DialogPortal = styled(RadixDialog.Portal)``;
@@ -76,7 +74,6 @@ const fadeOut = keyframes({
 });
 
 const DialogContent = styled(RadixDialog.Content)`
-  background-color: white;
   position: absolute;
   top: 0;
   left: 0;
@@ -84,26 +81,28 @@ const DialogContent = styled(RadixDialog.Content)`
   overflow-y: auto;
   z-index: 1001;
   width: 350px;
-  box-shadow: 0 1px 3px 0 rgba(34, 34, 34, 0.25);
+  background-color: ${({ theme }) => theme.colors.white};
+  box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
 
   &[data-state="open"] {
     animation: ${fadeIn} 250ms 0ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   &[data-state="closed"] {
     animation: ${fadeOut} 250ms 0ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 `;
+
 // const DialogTitle = styled(RadixDialog.Title)``;
 // const DialogDescription = styled(RadixDialog.Description)``;
+
 const DialogClose = styled(RadixDialog.Close)`
-  border: none;
-  width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  padding: ${({ theme }) => theme.spacing.default};
+  margin-left: auto;
   background-color: transparent;
+  border: none;
   cursor: pointer;
-  padding: 8px 16px;
 `;
 
 export default Drawer;
