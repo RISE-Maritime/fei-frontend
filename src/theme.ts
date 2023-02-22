@@ -117,7 +117,7 @@ const theme: DefaultTheme = {
         color: "black",
         boldFontWeight: 700,
         colorContrast: "white",
-        fontFamily: "Helvetica",
+        fontFamily: "Lato",
         fontSize: "12px",
         letterSpacing: 0,
         lineHeight: "14px",
