@@ -21,8 +21,12 @@ type Props = {};
 let initiated = false;
 
 const Installations: React.FC<Props> = (props) => {
-  const { deselectInstallation, selectInstallation, selectedInstallation } =
-    useInstallationSelection();
+  const {
+    deselectInstallation,
+    selectInstallation,
+    isInstallationSelected,
+    selectedInstallation,
+  } = useInstallationSelection();
   const { t } = useTranslation();
   const { map } = useMap();
   const { isAnyFilterActive, isFilterActive } = useFilter();
@@ -48,9 +52,16 @@ const Installations: React.FC<Props> = (props) => {
     }
   }, [infrastructure, onMapBounds, setVisibleInfrastructure, map]);
 
-  map?.on("move", () =>
-    setVisibleInfrastructure(infrastructure.filter(onMapBounds))
-  );
+  map?.on("move", () => {
+    let visible = infrastructure.filter(onMapBounds);
+    if (
+      selectedInstallation &&
+      !visible.some((vis) => isInstallationSelected(vis.id))
+    ) {
+      visible = [selectedInstallation, ...visible];
+    }
+    setVisibleInfrastructure(visible);
+  });
 
   if (!isIndexActive(0)) return null; // TODO: More fancy ?? or show everything anyways
 
@@ -66,6 +77,7 @@ const Installations: React.FC<Props> = (props) => {
           .filter(
             (infra) =>
               !isAnyFilterActive() ||
+              isInstallationSelected(infra.id) ||
               isFilterActive(
                 `${infra.subtype.replace(" ", "")}${infra.type}` as any
               )
@@ -74,7 +86,7 @@ const Installations: React.FC<Props> = (props) => {
             <Installation
               selectInstallation={selectInstallation}
               deselectInstallation={deselectInstallation}
-              selected={selectedInstallation?.id === infra.id}
+              selected={isInstallationSelected(infra.id)}
               key={infra.id}
               {...infra}
             />
