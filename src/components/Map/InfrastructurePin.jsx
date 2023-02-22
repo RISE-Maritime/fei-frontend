@@ -20,7 +20,7 @@ const StyledPin = styled(Pin)`
   bottom: 0;
   margin: auto auto 0 auto;
   fill: ${({ operational, theme }) =>
-    operational ? "#828282" : "#019CA6"};
+    operational ? "#019CA6" : "#828282"};
   filter: drop-shadow(
     0 0 ${({ selected }) => (selected ? "0.25rem" : 0)} rgba(0, 0, 0, 0.4)
   );
