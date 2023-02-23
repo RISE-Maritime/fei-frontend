@@ -11,8 +11,12 @@ type Props = {};
 
 const HelpDialog: React.FC<Props> = (props) => {
   const { t } = useTranslation();
+
+  const closedHelpDialogBefore = localStorage.getItem("help") != null;
+
   return (
     <Dialog
+      defaultOpen={!closedHelpDialogBefore}
       title={t("helpDialog.title")}
       trigger={
         <StyledIcon
@@ -22,6 +26,7 @@ const HelpDialog: React.FC<Props> = (props) => {
         />
       }
       logo={<RiseLogo color="black" size="xl" />}
+      onOpenChange={() => localStorage.setItem("help", "y")}
     >
       <Tabs
         initialTab={0}

@@ -11,6 +11,7 @@ type Props = {
   children: React.ReactNode;
   logo?: React.ReactNode;
   defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 const Dialog: React.FC<Props> = ({
@@ -19,9 +20,10 @@ const Dialog: React.FC<Props> = ({
   title,
   logo,
   defaultOpen,
+  onOpenChange,
 }) => {
   return (
-    <DialogRoot defaultOpen={defaultOpen} modal>
+    <DialogRoot defaultOpen={defaultOpen} modal onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogPortal>
         <DialogOverlay>
