@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components/macro";
@@ -6,6 +6,7 @@ import { Dialog, Icon } from "../../common/components";
 import RiseLogo from "../../common/RiseLogo/RiseLogo";
 import Tabs from "../../common/components/Tabs";
 import Button from "../../common/buttons/Button";
+import { DialogClose } from "@radix-ui/react-dialog";
 
 type Props = {};
 
@@ -17,7 +18,6 @@ const HelpDialog: React.FC<Props> = (props) => {
   return (
     <Dialog
       defaultOpen={!closedHelpDialogBefore}
-      title={t("helpDialog.title")}
       trigger={
         <StyledIcon
           label={t("actions.help")}
@@ -30,7 +30,6 @@ const HelpDialog: React.FC<Props> = (props) => {
     >
       <Tabs
         initialTab={0}
-        tabListOnBottom
         headers={[
           t("helpDialog.gettingStarted"),
           t("helpDialog.disclaimer"),
@@ -56,7 +55,9 @@ const HelpDialog: React.FC<Props> = (props) => {
             sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
             Nullam quis risus eget urna mollis ornare vel eu leo.
           </div>
-          <Button variant="primary">{t("actions.start")}</Button>
+          <DialogClose asChild>
+            <StyledButton variant="primary">{t("actions.start")}</StyledButton>
+          </DialogClose>
         </TabContentContainer>
         <TabContentContainer>
           DISCLAIMER Maecenas sed diam eget risus varius blandit sit amet non
@@ -94,16 +95,16 @@ const HelpDialog: React.FC<Props> = (props) => {
           rutrum faucibus dolor auctor. Nullam quis risus eget urna mollis
           ornare vel eu leo.
         </TabContentContainer>
-        <StartButton>Start</StartButton>
       </Tabs>
     </Dialog>
   );
 };
 
+const StyledButton = styled(Button)`
+  margin-top: ${({ theme }) => theme.spacing.md};
+`;
 const StyledIcon = styled(Icon)`
   font-family: Lato;
 `;
 const TabContentContainer = styled.div``;
-const StartButton = styled.button``;
-
 export default HelpDialog;

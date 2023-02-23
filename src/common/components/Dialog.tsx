@@ -7,10 +7,11 @@ import { faClose } from "@fortawesome/free-solid-svg-icons";
 
 type Props = {
   trigger?: React.ReactNode;
-  title: string;
+  title?: string;
   children: React.ReactNode;
   logo?: React.ReactNode;
   defaultOpen?: boolean;
+  open?: boolean;
   onOpenChange?: (open: boolean) => void;
 };
 
@@ -21,15 +22,21 @@ const Dialog: React.FC<Props> = ({
   logo,
   defaultOpen,
   onOpenChange,
+  open,
 }) => {
   return (
-    <DialogRoot defaultOpen={defaultOpen} modal onOpenChange={onOpenChange}>
+    <DialogRoot
+      open={open}
+      defaultOpen={defaultOpen}
+      modal
+      onOpenChange={onOpenChange}
+    >
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogPortal>
         <DialogOverlay>
           <DialogContent>
             {logo && <LogoContainer>{logo}</LogoContainer>}
-            <DialogTitle>{title}</DialogTitle>
+            {title && <DialogTitle>{title}</DialogTitle>}
             {children}
             <DialogClose>
               <Icon icon={faClose} />
@@ -86,6 +93,7 @@ const DialogClose = styled(RadixDialog.Close)`
 
 const LogoContainer = styled.div`
   display: block;
+  padding-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
 export default Dialog;

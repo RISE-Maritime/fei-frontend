@@ -31,11 +31,14 @@ declare module "styled-components" {
       black: Property.Color;
       white: Property.Color;
       navbarBg: Property.Color;
+      dividers: Property.Color;
+      primary: Property.Color;
     };
     text: {
       primary: TextType;
       error: TextType;
       chip: TextType;
+      tabHeaders: TextType;
     };
     buttons: {
       primary: ButtonType;

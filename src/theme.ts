@@ -61,11 +61,19 @@ const text = {
   lineHeight: "1.375rem",
 };
 
+const palette = {
+  cyan: "#019CA6",
+  black: "#000",
+  white: "#fff",
+};
+
 const theme: DefaultTheme = {
   colors: {
-    black: "#000",
-    white: "#fff",
+    primary: palette.cyan,
+    black: palette.black,
+    white: palette.white,
     navbarBg: "#222",
+    dividers: "#c8c8c8",
   },
   text: {
     primary: {
@@ -89,11 +97,17 @@ const theme: DefaultTheme = {
       lineHeight: "1",
       border: "1px solid #C8C8C8",
     },
+    tabHeaders: {
+      ...text,
+      color: "#828282",
+      colorContrast: palette.black,
+      fontSize: "14px",
+    },
   },
   buttons: {
     primary: {
       ...buttons,
-      backgroundColor: "#019CA6",
+      backgroundColor: palette.cyan,
       backgroundColorHover: "#107E88",
       text: {
         ...buttonText,
