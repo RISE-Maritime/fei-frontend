@@ -10,7 +10,7 @@ import { infrastructureState } from "../../recoil/atoms";
 
 const useInstallationSelection = () => {
   const navigate = useNavigate();
-  const [search, _] = useSearchParams();
+  const [search] = useSearchParams();
   const infrastructure = useRecoilValue(infrastructureState);
   const selectedInstallationId = useMatch("/:infrastructureId/")?.params
     .infrastructureId;

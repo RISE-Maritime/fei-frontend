@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components/macro";
