@@ -37,34 +37,45 @@ export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 //   },
 // };
 
+
+const palette = {
+  cyan: "#019CA6",
+  black: "#222",
+  white: "#fff",
+};
+
+const typography = {
+  fontPrimary: "Lato",
+  fontHeading: "Code pro",
+  bold: "600",
+  fontSizeXs: "0.75rem", // 12px
+  fontSizeSm: "0.875rem", // 14px
+  fontSizeDefault: "1rem", // 16px
+  fontSizeM: "1.125rem", //18px
+  fontSizeL: "1.5rem", //24px
+  lineHeightDefault: "1.357rem",
+}
+
 const buttonText: TextType = {
-  color: "#FFFFFF",
-  colorContrast: "#000",
-  fontFamily: "Code Pro",
-  fontSize: "1rem",
-  boldFontWeight: 700,
-  letterSpacing: 0,
+  color: palette.white,
+  colorContrast: palette.black,
+  fontFamily: typography.fontHeading,
+  fontSize: typography.fontSizeDefault,
+  boldFontWeight: typography.bold,
   lineHeight: "1",
 };
 
 const buttons = {
-  color: "white",
+  color: palette.white,
   border: "unset",
   boxShadow: "inset 0 -2px 0 0 #107E88",
 };
 
 const text = {
-  boldFontWeight: 700,
-  fontFamily: "Lato",
-  fontSize: "1rem",
-  letterSpacing: 0 as Property.LetterSpacing,
-  lineHeight: "1.375rem",
-};
-
-const palette = {
-  cyan: "#019CA6",
-  black: "#000",
-  white: "#fff",
+  boldFontWeight: typography.bold,
+  fontFamily: typography.fontPrimary, //Could be removed in the future, as we set default font family on html in index.css
+  fontSize:typography.fontSizeDefault,
+  lineHeight: typography.lineHeightDefault,
 };
 
 const theme: DefaultTheme = {
@@ -72,7 +83,7 @@ const theme: DefaultTheme = {
     primary: palette.cyan,
     black: palette.black,
     white: palette.white,
-    navbarBg: "#222",
+    navbarBg: palette.black,
     dividers: "#c8c8c8",
   },
   text: {
@@ -87,13 +98,12 @@ const theme: DefaultTheme = {
       colorContrast: "red",
     },
     chip: {
-      color: "black",
-      colorContrast: "white",
-      boldFontWeight: 700,
-      backgroundColor: "white",
-      fontFamily: "Lato",
-      fontSize: "0.75rem",
-      letterSpacing: 0,
+      color: palette.black,
+      colorContrast: palette.white,
+      boldFontWeight: typography.bold,
+      backgroundColor: palette.white,
+      fontFamily: typography.fontPrimary,
+      fontSize: typography.fontSizeXs,
       lineHeight: "1",
       border: "1px solid #C8C8C8",
     },
@@ -115,7 +125,7 @@ const theme: DefaultTheme = {
     },
     cancel: {
       ...buttons,
-      backgroundColor: "#019CA6",
+      backgroundColor: palette.cyan,
       backgroundColorHover: "#C30B34",
       text: {
         ...buttonText,
@@ -124,14 +134,14 @@ const theme: DefaultTheme = {
     action: {
       border: "1px solid #DADADA",
       boxShadow: "none",
-      backgroundColor: "white",
+      backgroundColor: palette.white,
       backgroundColorHover: "#F0F0F0",
-      color: "black",
+      color: palette.black,
       text: {
         ...buttonText,
-        color: "black",
-        colorContrast: "white",
-        fontFamily: "Lato",
+        color: palette.black,
+        colorContrast:palette.white,
+        fontFamily: typography.fontPrimary,
         fontSize: "12px",
       },
     },
@@ -140,11 +150,11 @@ const theme: DefaultTheme = {
       boxShadow: "none",
       backgroundColor: "transparent",
       backgroundColorHover: "transparent",
-      color: "black",
+      color: palette.black,
       text: {
         ...text,
-        color: "black",
-        colorContrast: "white",
+        color: palette.black,
+        colorContrast: palette.white,
         fontSize: "0.8rem",
       },
     },
