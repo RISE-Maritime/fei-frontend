@@ -13,13 +13,13 @@ const Header: React.FC<Props> = (props) => {
 
   return (
     <StyledHeader>
-      <Flex align="center" gap="24px">
+      <Flex align="center" gap="1.25rem">
         <RiseLogo />
         <HeaderName>{t("general.projectName")}</HeaderName>
       </Flex>
-      <Flex align="center" gap="18px">
-        <LanguageSelector />
+      <Flex align="center" gap="1.25rem">
         <HelpDialog />
+        <LanguageSelector />
       </Flex>
     </StyledHeader>
   );
@@ -31,10 +31,11 @@ const StyledHeader = styled.nav`
   justify-content: space-between;
   background-color: ${({ theme }) => theme.colors.navbarBg};
   color: ${({ theme }) => theme.colors.white};
-  padding: 25px 24px;
-  font-family: ${({ theme }) => theme.buttons.primary.text.fontFamily};
+  padding: 1.25rem;
 `;
 
-const HeaderName = styled.h4``;
+const HeaderName = styled.h4`
+  font-family: "Code pro";
+`;
 
 export default Header;
