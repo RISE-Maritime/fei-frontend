@@ -12,7 +12,6 @@ declare module "styled-components" {
     fontSize: Property.FontSize;
     boldFontWeight: Property.FontWeight;
     lineHeight: Property.LineHeight;
-    letterSpacing: Property.LetterSpacing;
     border?: Property.Border;
   }
 
