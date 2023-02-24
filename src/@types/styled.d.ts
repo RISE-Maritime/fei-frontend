@@ -46,6 +46,7 @@ declare module "styled-components" {
       text: ButtonType;
     };
     spacing: {
+      xxs: string,
       xs: string;
       sm: string;
       default: string;

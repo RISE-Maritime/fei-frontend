@@ -160,6 +160,7 @@ const theme: DefaultTheme = {
     },
   },
   spacing: {
+    xxs: "0.25rem", // 4px
     xs: "0.5rem", // 8px
     sm: "0.75rem", // 12px
     default: "1rem", // 16px
