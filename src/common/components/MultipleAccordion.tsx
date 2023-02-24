@@ -60,19 +60,15 @@ const AccordionHeader = styled(RadixAccordion.Header)`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: unset;
-  font-weight: unset;
+  font-weight: initial;
   margin: 0;
 `;
 const AccordionTrigger = styled(RadixAccordion.Trigger)`
-  font-family: Lato;
-  letter-spacing: 0;
-  line-height: 18px;
   background-color: transparent;
   border: none;
   cursor: pointer;
-
   transition: transform 200ms cubic-bezier(0.87, 0, 0.13, 1);
+
   &[data-state="open"] {
     transform: rotate(180deg);
   }
