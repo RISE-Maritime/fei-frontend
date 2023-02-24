@@ -65,6 +65,9 @@ const palette = {
   cyan: "#019CA6",
   black: "#000",
   white: "#fff",
+  grey: "#828282",
+  darkGrey: "#F6F6F6",
+  borderGrey: "#DADADA",
 };
 
 const theme: DefaultTheme = {
@@ -74,6 +77,7 @@ const theme: DefaultTheme = {
     white: palette.white,
     navbarBg: "#222",
     dividers: "#c8c8c8",
+    darkGrey: palette.darkGrey,
   },
   text: {
     primary: {
@@ -103,6 +107,40 @@ const theme: DefaultTheme = {
       colorContrast: palette.black,
       fontSize: "14px",
     },
+    label: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+    },
+    input: {
+      ...text,
+      color: palette.grey,
+      colorContrast: palette.white,
+      border: `1px solid ${palette.borderGrey}`,
+    },
+  },
+  headers: {
+    h1: {
+      ...text,
+      color: palette.white,
+      colorContrast: palette.black,
+      fontSize: "18px",
+      lineHeight: "20px",
+    },
+    h2: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+      fontSize: "18px",
+      lineHeight: "20px",
+    },
+    h3: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+      fontSize: "1.0rem",
+      boldFontWeight: 700,
+    },
   },
   buttons: {
     primary: {
@@ -122,7 +160,7 @@ const theme: DefaultTheme = {
       },
     },
     action: {
-      border: "1px solid #DADADA",
+      border: `1px solid ${palette.borderGrey}`,
       boxShadow: "none",
       backgroundColor: "white",
       backgroundColorHover: "#F0F0F0",

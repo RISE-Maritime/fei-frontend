@@ -9,7 +9,7 @@ import {
 interface Props {}
 
 const CalculationResult: React.FC<Props> = () => {
-  const { lastMessage, enabled } = useContext(CalculationContext);
+  const { lastMessage } = useContext(CalculationContext);
 
   if (lastMessage != null && lastMessage.errors != null) {
     return (
@@ -23,8 +23,7 @@ const CalculationResult: React.FC<Props> = () => {
     );
   }
 
-  if (!lastMessage || !lastMessage[0] || !lastMessage[1] || !enabled)
-    return null;
+  if (!lastMessage || !lastMessage[0] || !lastMessage[1]) return null;
 
   const outputGasHydrogen = getGasHydrogenResult(lastMessage);
   const outputBattery = getBatteryResult(lastMessage);

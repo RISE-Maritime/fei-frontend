@@ -47,5 +47,27 @@
     "compressedhydrogen": "Komprimerat väte",
     "landcurrentelectricity": "Landström",
     "liquidhydrogen": "Flytande väte"
+  },
+  "calculationInput": {
+    "information": "Information",
+    "route": "Rutt",
+    "vessel": {
+      "header": "Fartygsinformation",
+      "type": "Fartygstyp",
+      "size": "Fartygsstorlek",
+      "length": "Fartygslängd",
+      "beam": "Fartygsbredd",
+      "speed": "Designad hastighet",
+      "draft": "Designat djupg.",
+      "doubleSided": "Dubbelsidigt fartyg"
+    },
+    "propulsion": {
+      "header": "Framdrivningsmotor",
+      "type": "Motortyp",
+      "count": "Antal motorer",
+      "power": "Motorkraft",
+      "age": "Ålder på motor",
+      "fuelType": "Bränsletyp"
+    }
   }
 }

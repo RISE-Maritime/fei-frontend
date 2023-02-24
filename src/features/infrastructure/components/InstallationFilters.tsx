@@ -6,7 +6,7 @@ import { Icon } from "../../../common/components";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components/macro";
 import { Grid } from "../../../common/containers";
-import Checkbox from "../../../common/components/Checkbox";
+import Checkbox from "../../../common/input/Checkbox";
 import useFilter from "../useFilter";
 
 type Props = {};

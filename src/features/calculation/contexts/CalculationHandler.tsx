@@ -14,8 +14,6 @@ export const CalculationContext = React.createContext<
   lastMessage: null,
   voyageData: {},
   onSetVoyageData: () => {},
-  enabled: false,
-  setEnabled: () => {},
   onReplaceVoyageLegs: () => {},
   onSetEdititingVoyage: () => {},
   editingVoyage: false,
@@ -30,8 +28,7 @@ const CalculationHandler: React.FC<Props> = ({ children }) => {
   const calcResult = useCetoWebsocket(
     calc.vesselInformation,
     calc.voyageLegs,
-    calc.voyageData,
-    calc.enabled
+    calc.voyageData
   );
 
   return (

@@ -33,12 +33,20 @@ declare module "styled-components" {
       navbarBg: Property.Color;
       dividers: Property.Color;
       primary: Property.Color;
+      darkGrey: Property.Color;
     };
     text: {
       primary: TextType;
       error: TextType;
       chip: TextType;
       tabHeaders: TextType;
+      label: TextType;
+      input: TextType;
+    };
+    headers: {
+      h1: TextType;
+      h2: TextType;
+      h3: TextType;
     };
     buttons: {
       primary: ButtonType;

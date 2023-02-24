@@ -10,8 +10,7 @@ import {
 const useCetoWebsocket = (
   vesselInformation: Partial<CalculationVessel>,
   voyage: Array<Partial<VoyageLeg>>,
-  voyageData: Partial<VoyageData>,
-  enabled: boolean
+  voyageData: Partial<VoyageData>
 ) => {
   const { sendMessage, lastMessage } = useWebSocket(
     `${getWsBaseUrl()}/api/ceto_ws`
@@ -43,7 +42,7 @@ const useCetoWebsocket = (
       },
     };
     sendMessage(JSON.stringify(json));
-  }, [vesselInformation, voyage, voyageData, sendMessage, enabled]);
+  }, [vesselInformation, voyage, voyageData, sendMessage]);
 
   return {
     lastMessage: lastMessage?.data ? JSON.parse(lastMessage.data) : null,

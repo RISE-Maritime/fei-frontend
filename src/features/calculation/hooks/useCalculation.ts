@@ -21,7 +21,6 @@ const useCalculation = () => {
     double_ended: false,
     number_of_propulsion_engines: 1,
   });
-  const [enabled, setEnabled] = useState(true);
   const [editingVoyage, setEdititingVoyage] = useState(false);
 
   const onAddVoyageLeg = useCallback((length?: number) => {
@@ -93,8 +92,6 @@ const useCalculation = () => {
     voyageData,
     voyageLegs,
     vesselInformation,
-    enabled,
-    setEnabled,
     onSetEdititingVoyage,
     editingVoyage,
   };
