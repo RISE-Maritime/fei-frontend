@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components/macro";
 import * as Select from "@radix-ui/react-select";
 import Icon from "./Icon";
-import { faLanguage, faCheck } from "@fortawesome/free-solid-svg-icons";
+import { faChevronDown, faCheck } from "@fortawesome/free-solid-svg-icons";
 
 type Props = {
   languages?: Map<string, string>;
@@ -35,11 +35,11 @@ const LanguageSelector: React.FC<Props> = ({
       <SelectTrigger aria-label="Language">
         <SelectValue />
         <SelectIcon>
-          <Icon size="lg" icon={faLanguage} />
+          <Icon size="sm" icon={faChevronDown} />
         </SelectIcon>
       </SelectTrigger>
       <SelectPortal>
-        <SelectContent>
+        <SelectContent position="popper" align="end">
           <SelectViewPort>
             {Array.from(languages.entries()).map(([key, display]) => (
               <SelectItem key={key} value={key}>
@@ -64,33 +64,39 @@ const SelectTrigger = styled(Select.Trigger)`
   justify-content: center;
   padding: 0;
   font-size: 1em;
-  gap: 8px;
+  gap: ${({ theme }) => theme.spacing.xs};
   background-color: transparent;
   color: inherit;
   cursor: pointer;
 `;
 const SelectValue = styled(Select.Value)``;
 const SelectIcon = styled(Select.Icon)``;
-const SelectPortal = styled(Select.Portal)``;
+const SelectPortal = styled(Select.Portal)`
+  z-index: 999;
+`;
 const SelectContent = styled(Select.Content)`
   overflow: hidden;
-  background-color: ${({ theme }) => theme.colors.navbarBg};
+  background-color: ${({ theme }) => theme.colors.black};
 `;
-const SelectViewPort = styled(Select.Viewport)`
-  padding: 8px;
-`;
+const SelectViewPort = styled(Select.Viewport)``;
 const SelectItem = styled(Select.Item)`
   position: relative;
-  padding: 4px;
-  font-size: 14px;
-  line-height: 1;
   display: flex;
   align-items: center;
-  padding: 1.25rem;
+  padding: ${({ theme }) => theme.spacing.default};
+  font-size: 14px;
+  color:${({ theme }) => theme.colors.white};
   user-select: none;
-  color: white;
+  cursor: pointer;
+
+  :hover,
+  :focus {
+   color: #f0f0f0;
+  }
 `;
 const SelectItemText = styled(Select.ItemText)``;
-const SelectItemIndicator = styled(Select.ItemIndicator)``;
+const SelectItemIndicator = styled(Select.ItemIndicator)`
+  margin-left: ${({ theme }) => theme.spacing.xs};
+`;
 
 export default memo(LanguageSelector);
