@@ -33,10 +33,10 @@ const LanguageSelector: React.FC<Props> = ({
       defaultValue={i18n.language}
     >
       <SelectTrigger aria-label="Language">
+        <SelectValue />
         <SelectIcon>
           <Icon size="lg" icon={faLanguage} />
         </SelectIcon>
-        <SelectValue />
       </SelectTrigger>
       <SelectPortal>
         <SelectContent>
@@ -59,12 +59,12 @@ const LanguageSelector: React.FC<Props> = ({
 const SelectRoot = styled(Select.Root)``;
 const SelectTrigger = styled(Select.Trigger)`
   border: none;
-  font-family: Lato;
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
+  padding: 0;
   font-size: 1em;
-  gap: 5px;
+  gap: 8px;
   background-color: transparent;
   color: inherit;
   cursor: pointer;
@@ -77,17 +77,16 @@ const SelectContent = styled(Select.Content)`
   background-color: ${({ theme }) => theme.colors.navbarBg};
 `;
 const SelectViewPort = styled(Select.Viewport)`
-  padding: 5px;
+  padding: 8px;
 `;
 const SelectItem = styled(Select.Item)`
+  position: relative;
   padding: 4px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
   display: flex;
   align-items: center;
-  height: 25px;
-  padding: 0 35px 0 25px;
-  position: relative;
+  padding: 1.25rem;
   user-select: none;
   color: white;
 `;
