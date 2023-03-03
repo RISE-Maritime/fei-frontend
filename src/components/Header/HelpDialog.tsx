@@ -19,7 +19,7 @@ const HelpDialog: React.FC<Props> = (props) => {
     <Dialog
       defaultOpen={!closedHelpDialogBefore}
       trigger={
-        <StyledIcon
+        <Icon
           label={t("actions.help")}
           size="lg"
           icon={faQuestionCircle}
@@ -103,8 +103,6 @@ const HelpDialog: React.FC<Props> = (props) => {
 const StyledButton = styled(Button)`
   margin-top: ${({ theme }) => theme.spacing.md};
 `;
-const StyledIcon = styled(Icon)`
-  font-family: Lato;
-`;
+
 const TabContentContainer = styled.div``;
 export default HelpDialog;

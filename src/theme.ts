@@ -37,30 +37,6 @@ export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 //   },
 // };
 
-const buttonText: TextType = {
-  color: "#FFFFFF",
-  colorContrast: "#000",
-  fontFamily: "Code Pro",
-  fontSize: "1rem",
-  boldFontWeight: 700,
-  letterSpacing: 0,
-  lineHeight: "1",
-};
-
-const buttons = {
-  color: "white",
-  border: "unset",
-  boxShadow: "inset 0 -2px 0 0 #107E88",
-};
-
-const text = {
-  boldFontWeight: 700,
-  fontFamily: "Lato",
-  fontSize: "1rem",
-  letterSpacing: 0 as Property.LetterSpacing,
-  lineHeight: "1.375rem",
-};
-
 const palette = {
   cyan: "#019CA6",
   black: "#000",
@@ -70,12 +46,46 @@ const palette = {
   borderGrey: "#DADADA",
 };
 
+const typography = {
+  fontPrimary: "Lato",
+  fontHeading: "Code pro",
+  bold: "600",
+  fontSizeXs: "0.75rem", // 12px
+  fontSizeSm: "0.875rem", // 14px
+  fontSizeDefault: "1rem", // 16px
+  fontSizeM: "1.125rem", //18px
+  fontSizeL: "1.5rem", //24px
+  lineHeightDefault: "1.357rem",
+};
+
+const buttonText: TextType = {
+  color: palette.white,
+  colorContrast: palette.black,
+  fontFamily: typography.fontHeading,
+  fontSize: typography.fontSizeDefault,
+  boldFontWeight: typography.bold,
+  lineHeight: "1",
+};
+
+const buttons = {
+  color: palette.white,
+  border: "unset",
+  boxShadow: "inset 0 -2px 0 0 #107E88",
+};
+
+const text = {
+  boldFontWeight: typography.bold,
+  fontFamily: typography.fontPrimary, //Could be removed in the future, as we set default font family on html in index.css
+  fontSize: typography.fontSizeDefault,
+  lineHeight: typography.lineHeightDefault,
+};
+
 const theme: DefaultTheme = {
   colors: {
     primary: palette.cyan,
     black: palette.black,
     white: palette.white,
-    navbarBg: "#222",
+    navbarBg: palette.black,
     dividers: "#c8c8c8",
     darkGrey: palette.darkGrey,
   },
@@ -91,13 +101,12 @@ const theme: DefaultTheme = {
       colorContrast: "red",
     },
     chip: {
-      color: "black",
-      colorContrast: "white",
-      boldFontWeight: 700,
-      backgroundColor: "white",
-      fontFamily: "Lato",
-      fontSize: "0.75rem",
-      letterSpacing: 0,
+      color: palette.black,
+      colorContrast: palette.white,
+      boldFontWeight: typography.bold,
+      backgroundColor: palette.white,
+      fontFamily: typography.fontPrimary,
+      fontSize: typography.fontSizeXs,
       lineHeight: "1",
       border: "1px solid #C8C8C8",
     },
@@ -124,6 +133,7 @@ const theme: DefaultTheme = {
       ...text,
       color: palette.white,
       colorContrast: palette.black,
+      fontFamily: typography.fontHeading,
       fontSize: "18px",
       lineHeight: "20px",
     },
@@ -131,6 +141,7 @@ const theme: DefaultTheme = {
       ...text,
       color: palette.black,
       colorContrast: palette.white,
+      fontFamily: typography.fontHeading,
       fontSize: "18px",
       lineHeight: "20px",
     },
@@ -138,6 +149,7 @@ const theme: DefaultTheme = {
       ...text,
       color: palette.black,
       colorContrast: palette.white,
+      fontFamily: typography.fontHeading,
       fontSize: "1.0rem",
       boldFontWeight: 700,
     },
@@ -153,7 +165,7 @@ const theme: DefaultTheme = {
     },
     cancel: {
       ...buttons,
-      backgroundColor: "#019CA6",
+      backgroundColor: palette.cyan,
       backgroundColorHover: "#C30B34",
       text: {
         ...buttonText,
@@ -162,14 +174,14 @@ const theme: DefaultTheme = {
     action: {
       border: `1px solid ${palette.borderGrey}`,
       boxShadow: "none",
-      backgroundColor: "white",
+      backgroundColor: palette.white,
       backgroundColorHover: "#F0F0F0",
-      color: "black",
+      color: palette.black,
       text: {
         ...buttonText,
-        color: "black",
-        colorContrast: "white",
-        fontFamily: "Lato",
+        color: palette.black,
+        colorContrast: palette.white,
+        fontFamily: typography.fontPrimary,
         fontSize: "12px",
       },
     },
@@ -178,16 +190,17 @@ const theme: DefaultTheme = {
       boxShadow: "none",
       backgroundColor: "transparent",
       backgroundColorHover: "transparent",
-      color: "black",
+      color: palette.black,
       text: {
         ...text,
-        color: "black",
-        colorContrast: "white",
+        color: palette.black,
+        colorContrast: palette.white,
         fontSize: "0.8rem",
       },
     },
   },
   spacing: {
+    xxs: "0.25rem", // 4px
     xs: "0.5rem", // 8px
     sm: "0.75rem", // 12px
     default: "1rem", // 16px

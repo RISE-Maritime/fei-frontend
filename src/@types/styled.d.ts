@@ -12,8 +12,8 @@ declare module "styled-components" {
     fontSize: Property.FontSize;
     boldFontWeight: Property.FontWeight;
     lineHeight: Property.LineHeight;
-    letterSpacing: Property.LetterSpacing;
     border?: Property.Border;
+    letterSpacing?: Property.LetterSpacing;
   }
 
   interface ButtonType {
@@ -55,6 +55,7 @@ declare module "styled-components" {
       text: ButtonType;
     };
     spacing: {
+      xxs: string;
       xs: string;
       sm: string;
       default: string;

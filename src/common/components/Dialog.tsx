@@ -71,7 +71,6 @@ const DialogContent = styled(RadixDialog.Content)`
   overflow-y: auto;
 `;
 const DialogTitle = styled(RadixDialog.Title)`
-  font-family: Lato;
   font-size: 24px;
   font-weight: bold;
   letter-spacing: 0;

@@ -66,6 +66,7 @@ const SelectContent = styled(RadixSelect.Content)`
   padding: ${({ theme }) => theme.spacing.sm};
   background-color: ${({ theme }) => theme.colors.white};
   z-index: 1001;
+  box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
 `;
 const SelectViewPort = styled(RadixSelect.Viewport)`
   padding: 5px;
