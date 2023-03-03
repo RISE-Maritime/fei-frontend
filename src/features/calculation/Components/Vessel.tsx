@@ -19,7 +19,7 @@ import { CalculationVessel } from "../types/calculationTypes";
 import { Flex, Grid } from "../../../common/containers";
 import Label from "../../../common/input/Label";
 import { useTranslation } from "react-i18next";
-import { Checkbox, Input } from "../../../common/input";
+import { Checkbox, Input, Select } from "../../../common/input";
 import styled from "styled-components/macro";
 import { Header } from "../../../common/text";
 
@@ -37,7 +37,16 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         <Header type="h2">{t("calculationInput.vessel.header")}</Header>
       </FullWidth>
       <HalfWidthLabel label={t("calculationInput.vessel.type")}>
-        <Input type="text"></Input>
+        <Select
+          items={VESSEL_TYPE.flatMap((category) =>
+            category.types.flatMap((type) => ({
+              name: type.short,
+              key: type.key,
+            }))
+          )}
+          selectedItem={data.type ?? null}
+          onChange={(value) => updateData("type", value)}
+        />
       </HalfWidthLabel>
       <HalfWidthLabel label={t("calculationInput.vessel.size")}>
         <Input type="select"></Input>
@@ -70,7 +79,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         <Checkbox
           id="vessel-double-sided"
           label={t("calculationInput.vessel.doubleSided")}
-          checked={data.double_ended}
+          checked={data.double_ended ?? false}
           onCheckedChange={(checked) => updateData("double_ended", checked)}
         />
       </FullWidth>
@@ -84,7 +93,13 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         <Input type="select"></Input>
       </HalfWidthLabel>
       <HalfWidthLabel label={t("calculationInput.propulsion.power")}>
-        <Input type="select"></Input>
+        <Input
+          value={data.propulsion_engine_power ?? ""}
+          onChange={(e) =>
+            updateData("propulsion_engine_power", e.target.value)
+          }
+          type="number"
+        ></Input>
       </HalfWidthLabel>
       <HalfWidthLabel label={t("calculationInput.propulsion.age")}>
         <Input type="select"></Input>

@@ -1,6 +1,10 @@
 import styled from "styled-components/macro";
 
-const Input = styled.input`
+type Props = {
+  unit?: string;
+};
+
+const Input = styled.input<Props>`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
   border: ${({ theme }) => theme.text.input.border};
@@ -12,6 +16,9 @@ const Input = styled.input`
   width: 100%;
   box-sizing: border-box;
 
+  &::after {
+    content: "span";
+  }
   &:focus {
     outline: 1px solid ${({ theme }) => theme.colors.primary};
   }
