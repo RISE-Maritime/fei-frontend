@@ -19,7 +19,7 @@ const Select: React.FC<Props> = ({ items, selectedItem, onChange }) => {
   return (
     <SelectRoot value={selectedItem ?? undefined} onValueChange={onChange}>
       <SelectTrigger>
-        {selectedItem ? <SelectValue /> : ""}
+        <SelectValue />
         <SelectIcon>
           <Icon icon={faChevronDown} />
         </SelectIcon>
@@ -58,6 +58,7 @@ const SelectTrigger = styled(RadixSelect.Trigger)`
   color: ${({ theme }) => theme.text.input.color};
   width: 100%;
   box-sizing: border-box;
+  min-height: 40px;
 `;
 const SelectValue = styled(RadixSelect.Value)``;
 const SelectIcon = styled(RadixSelect.Icon)``;
