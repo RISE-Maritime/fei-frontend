@@ -11,7 +11,7 @@ export type SelectItemProp = {
 
 type Props = {
   items: SelectItemProp[];
-  selectedItem: string | null;
+  selectedItem: string | null | undefined;
   onChange: (value: string) => void;
 };
 
@@ -86,7 +86,7 @@ const SelectItem = styled(RadixSelect.Item)`
   }
   &:hover {
     background-color: ${({ theme }) => theme.colors.darkGrey};
-    filter: brightness(70%);
+    filter: brightness(90%);
     cursor: pointer;
   }
 `;

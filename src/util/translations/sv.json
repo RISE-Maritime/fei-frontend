@@ -1,8 +1,71 @@
 {
   "actions": {
+    "clear": "Rensa",
     "help": "Hjälp",
-    "start": "Starta",
-    "clear": "Rensa"
+    "start": "Starta"
+  },
+  "calculationInput": {
+    "engineAge": {
+      "1984-2000": "1984-2000",
+      "after_2000": "Efter 2000",
+      "before_1984": "Innan 1984"
+    },
+    "engineFuelTypes": {
+      "HFO": "Heavy Fuel Oil",
+      "LNG": "Liquid Natural Gas",
+      "MDO": "Marine Diesel Oil",
+      "MeOH": "Metanol"
+    },
+    "engineType": {
+      "gas_turbine": "Gasturbin",
+      "HSD": "Höghastighetsdiesel",
+      "LBSI": "LNG engines by Rolls-Royce/Bergen",
+      "LNG-Otto-MS": "Four-stroke, medium speed",
+      "MSD": "Mellanhastighetsdiesel",
+      "SSD": "Låghastighetsdiesel",
+      "steam_turbine": "Ångturbin"
+    },
+    "information": "Information",
+    "propulsion": {
+      "age": "Ålder på motor",
+      "count": "Antal motorer",
+      "fuelType": "Bränsletyp",
+      "header": "Framdrivningsmotor",
+      "power": "Motorkraft",
+      "type": "Motortyp"
+    },
+    "route": "Rutt",
+    "vessel": {
+      "beam": "Fartygsbredd",
+      "doubleSided": "Dubbelsidigt fartyg",
+      "draft": "Designat djupg.",
+      "header": "Fartygsinformation",
+      "length": "Fartygslängd",
+      "size": "Fartygsstorlek",
+      "speed": "Designad hastighet",
+      "type": "Fartygstyp"
+    },
+    "vesselType": {
+      "bulkcarrier": "Bulkfartyg",
+      "chemicaltanker": "Kemikalietanker",
+      "container": "Container",
+      "cruise": "Kryssningsfartyg",
+      "ferry-pax": "Passagerarfärja",
+      "ferry-ropax": "Ro-pax",
+      "generalcargo": "Allmänt gods",
+      "liquifiedgastanker": "Flytande gas",
+      "miscellaneous-fishing": "Diverse, fiske",
+      "miscellaneous-other": "Diverse, annat",
+      "offshore": "Offshore",
+      "oiltanker": "Oljetanker",
+      "otherliquidstanker": "Andra vätskor",
+      "refrigeratedcargo": "Kyllast",
+      "roro": "RoRo",
+      "service-other": "Service, annat",
+      "service-tug": "Bogserbåt",
+      "vehicle": "Fordon",
+      "yacht": "Yacht"
+    }
   },
   "general": {
     "no": "Nej",
@@ -12,19 +75,12 @@
   "helpDialog": {
     "contact": "Kontakt",
     "disclaimer": "Ansvarsfriskrivning",
-    "gettingStarted": "Komma igång",
-    "title": "Välkommen till NÅGONTING"
+    "gettingStarted": "Komma igång"
   },
   "infrastructure": {
     "capacity": "Kapacitet",
     "operational": "I drift",
     "operationalFrom": "I drift från"
-  },
-  "mainPanel": {
-    "actions": {
-      "count": "Räkna"
-    },
-    "header": "Vätgas- och elinfrastruktur för sveriges kuster"
   },
   "search": {
     "filter": "Filtrera",
@@ -37,37 +93,15 @@
     "scenario": "Scenario"
   },
   "typesubtype": {
-    "hydrogen": "Väte",
-    "liquid": "Flytande",
-    "compressed": "Komprimerat",
-    "electricity": "Electricity",
     "charging": "Laddstation",
-    "landcurrent": "Landström",
     "chargingelectricity": "Laddstation",
+    "compressed": "Komprimerat",
     "compressedhydrogen": "Komprimerat väte",
+    "electricity": "Electricity",
+    "hydrogen": "Väte",
+    "landcurrent": "Landström",
     "landcurrentelectricity": "Landström",
+    "liquid": "Flytande",
     "liquidhydrogen": "Flytande väte"
-  },
-  "calculationInput": {
-    "information": "Information",
-    "route": "Rutt",
-    "vessel": {
-      "header": "Fartygsinformation",
-      "type": "Fartygstyp",
-      "size": "Fartygsstorlek",
-      "length": "Fartygslängd",
-      "beam": "Fartygsbredd",
-      "speed": "Designad hastighet",
-      "draft": "Designat djupg.",
-      "doubleSided": "Dubbelsidigt fartyg"
-    },
-    "propulsion": {
-      "header": "Framdrivningsmotor",
-      "type": "Motortyp",
-      "count": "Antal motorer",
-      "power": "Motorkraft",
-      "age": "Ålder på motor",
-      "fuelType": "Bränsletyp"
-    }
   }
 }

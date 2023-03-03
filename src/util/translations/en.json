@@ -1,7 +1,71 @@
 {
   "actions": {
+    "clear": "",
     "help": "Help",
     "start": "Börja"
+  },
+  "calculationInput": {
+    "engineAge": {
+      "1984-2000": "1984-2000",
+      "after_2000": "Post 2000",
+      "before_1984": "Pre 1984"
+    },
+    "engineFuelTypes": {
+      "HFO": "",
+      "LNG": "",
+      "MDO": "",
+      "MeOH": ""
+    },
+    "engineType": {
+      "gas_turbine": "Gas turbin",
+      "HSD": "High-speed Diesel",
+      "LBSI": "LNG engins by Rolls-Royce/Bergen",
+      "LNG-Otto-MS": "Four-stroke, medium speed",
+      "MSD": "Medium-Speed Diesel",
+      "SSD": "Slow-Speed Diesel",
+      "steam_turbine": "Steam turbine"
+    },
+    "information": "",
+    "propulsion": {
+      "age": "",
+      "count": "",
+      "fuelType": "",
+      "header": "",
+      "power": "",
+      "type": ""
+    },
+    "route": "",
+    "vessel": {
+      "beam": "",
+      "doubleSided": "",
+      "draft": "",
+      "header": "",
+      "length": "",
+      "size": "",
+      "speed": "",
+      "type": ""
+    },
+    "vesselType": {
+      "bulkcarrier": "",
+      "chemicaltanker": "",
+      "container": "",
+      "cruise": "",
+      "ferry-pax": "",
+      "ferry-ropax": "",
+      "generalcargo": "",
+      "liquifiedgastanker": "",
+      "miscellaneous-fishing": "",
+      "miscellaneous-other": "",
+      "offshore": "",
+      "oiltanker": "",
+      "otherliquidstanker": "",
+      "refrigeratedcargo": "",
+      "roro": "",
+      "service-other": "",
+      "service-tug": "",
+      "vehicle": "",
+      "yacht": ""
+    }
   },
   "general": {
     "no": "",
@@ -11,19 +75,12 @@
   "helpDialog": {
     "contact": "Contact",
     "disclaimer": "Disclaimer",
-    "gettingStarted": "Getting started",
-    "title": "Welcome to SOMETHING"
+    "gettingStarted": "Getting started"
   },
   "infrastructure": {
     "capacity": "",
     "operational": "",
     "operationalFrom": ""
-  },
-  "mainPanel": {
-    "actions": {
-      "count": "Calculate"
-    },
-    "header": ""
   },
   "search": {
     "filter": "",
@@ -36,9 +93,15 @@
     "scenario": ""
   },
   "typesubtype": {
+    "charging": "",
     "chargingelectricity": "Charging station",
+    "compressed": "",
     "compressedhydrogen": "Compressed hydrogen",
+    "electricity": "",
+    "hydrogen": "",
+    "landcurrent": "",
     "landcurrentelectricity": "Land current",
+    "liquid": "",
     "liquidhydrogen": "Liquid hydrogen"
   }
 }
