@@ -1,0 +1,79 @@
+import React from "react";
+import * as RadixRadioGroup from "@radix-ui/react-radio-group";
+import styled from "styled-components/macro";
+
+export type RadioGroupItemProp = {
+  label: string;
+  key: string;
+};
+
+type Props = {
+  items: RadioGroupItemProp[];
+  defaultValue?: string;
+  value?: string;
+  onValueChange?: (newValue: string) => void;
+};
+
+const RadioGroup: React.FC<Props> = ({ items, ...props }) => {
+  return (
+    <RadioGroupRoot {...props}>
+      {items.map((item) => {
+        return (
+          <ItemContainer>
+            <RadioGroupItem id={item.key} value={item.key}>
+              <RadioGroupIndicator>
+                <SelectedDot />
+              </RadioGroupIndicator>
+            </RadioGroupItem>
+            <RadioGroupLabel htmlFor={item.key}>{item.label}</RadioGroupLabel>
+          </ItemContainer>
+        );
+      })}
+    </RadioGroupRoot>
+  );
+};
+
+const ItemContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+`;
+
+const SelectedDot = styled.span`
+  border-radius: 100%;
+  background-color: ${({ theme }) => theme.colors.primary};
+  height: 12px;
+  width: 12px;
+`;
+
+const RadioGroupRoot = styled(RadixRadioGroup.Root)`
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.md};
+`;
+const RadioGroupItem = styled(RadixRadioGroup.Item)`
+  all: unset;
+  width: 16px;
+  height: 16px;
+  border-radius: 100%;
+  color: ${({ theme }) => theme.colors.primary};
+  border: 1px solid ${({ theme }) => theme.colors.primary};
+`;
+const RadioGroupIndicator = styled(RadixRadioGroup.Indicator)`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+const RadioGroupLabel = styled.label`
+  text-transform: capitalize;
+  font-family: ${({ theme }) => theme.text.label.fontFamily};
+  font-size: ${({ theme }) => theme.text.label.fontSize};
+  border: ${({ theme }) => theme.text.label.border};
+  color: ${({ theme }) => theme.text.label.color};
+  background-color: ${({ theme }) => theme.text.label.backgroundColor};
+  letter-spacing: ${({ theme }) => theme.text.label.letterSpacing};
+  line-height: ${({ theme }) => theme.text.label.lineHeight};
+`;
+
+export default RadioGroup;

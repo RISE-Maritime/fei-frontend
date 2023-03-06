@@ -10,7 +10,7 @@ import { CalculationVessel } from "../types/calculationTypes";
 import { Grid } from "../../../common/containers";
 import Label from "../../../common/input/Label";
 import { useTranslation } from "react-i18next";
-import { Checkbox, Input, Select } from "../../../common/input";
+import { Checkbox, Input, RadioGroup, Select } from "../../../common/input";
 import styled from "styled-components/macro";
 import { Header } from "../../../common/text";
 
@@ -152,7 +152,16 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         />
       </HalfWidthLabel>
       <HalfWidthLabel label={t("calculationInput.propulsion.count")}>
-        <Input type="select"></Input>
+        <RadioGroup
+          value={data.number_of_propulsion_engines?.toString()}
+          onValueChange={(newValue) =>
+            updateData("number_of_propulsion_engines", newValue)
+          }
+          items={[
+            { key: "1", label: "1" },
+            { key: "2", label: "2" },
+          ]}
+        />
       </HalfWidthLabel>
       <HalfWidthLabel label={t("calculationInput.propulsion.power")}>
         <Input
