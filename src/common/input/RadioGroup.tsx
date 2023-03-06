@@ -19,7 +19,7 @@ const RadioGroup: React.FC<Props> = ({ items, ...props }) => {
     <RadioGroupRoot {...props}>
       {items.map((item) => {
         return (
-          <ItemContainer>
+          <ItemContainer key={item.key}>
             <RadioGroupItem id={item.key} value={item.key}>
               <RadioGroupIndicator>
                 <SelectedDot />
