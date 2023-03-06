@@ -97,12 +97,14 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
           disabled={!data.type}
           type="select"
+          value={data.size}
+          onChange={(e) => updateData("size", parseFloat(e.target.value))}
         ></Input>
       </HalfWidthLabel>
       <HalfWidthLabel label={t("calculationInput.vessel.length")}>
         <Input
           value={data.length ?? ""}
-          onChange={(e) => updateData("length", e.target.value)}
+          onChange={(e) => updateData("length", parseFloat(e.target.value))}
           type="number"
           unit="m"
         ></Input>
@@ -110,7 +112,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       <HalfWidthLabel label={t("calculationInput.vessel.beam")}>
         <Input
           value={data.beam ?? ""}
-          onChange={(e) => updateData("beam", e.target.value)}
+          onChange={(e) => updateData("beam", parseFloat(e.target.value))}
           type="number"
           unit="m"
         ></Input>
@@ -118,13 +120,22 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       <HalfWidthLabel label={t("calculationInput.vessel.speed")}>
         <Input
           value={data.design_speed ?? ""}
-          onChange={(e) => updateData("design_speed", e.target.value)}
+          onChange={(e) =>
+            updateData("design_speed", parseFloat(e.target.value))
+          }
           type="number"
           unit="kn"
         ></Input>
       </HalfWidthLabel>
       <HalfWidthLabel label={t("calculationInput.vessel.draft")}>
-        <Input type="number" unit="m"></Input>
+        <Input
+          type="number"
+          unit="m"
+          value={data.design_draft}
+          onChange={(e) =>
+            updateData("design_draft", parseFloat(e.target.value))
+          }
+        ></Input>
       </HalfWidthLabel>
       <FullWidth>
         <Checkbox
@@ -155,7 +166,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         <RadioGroup
           value={data.number_of_propulsion_engines?.toString()}
           onValueChange={(newValue) =>
-            updateData("number_of_propulsion_engines", newValue)
+            updateData("number_of_propulsion_engines", parseInt(newValue))
           }
           items={[
             { key: "1", label: "1" },
@@ -167,7 +178,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         <Input
           value={data.propulsion_engine_power ?? ""}
           onChange={(e) =>
-            updateData("propulsion_engine_power", e.target.value)
+            updateData("propulsion_engine_power", parseFloat(e.target.value))
           }
           type="number"
           unit="kW"
