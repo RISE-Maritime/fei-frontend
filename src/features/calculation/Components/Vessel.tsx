@@ -96,7 +96,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         <Input
           unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
           disabled={!data.type}
-          type="select"
+          type="number"
           value={data.size}
           onChange={(e) => updateData("size", parseFloat(e.target.value))}
         ></Input>
