@@ -14,6 +14,7 @@ declare module "styled-components" {
     lineHeight: Property.LineHeight;
     border?: Property.Border;
     letterSpacing?: Property.LetterSpacing;
+    padding?: Property.Padding;
   }
 
   interface ButtonType {
@@ -34,6 +35,7 @@ declare module "styled-components" {
       dividers: Property.Color;
       primary: Property.Color;
       darkGrey: Property.Color;
+      borderGrey: Property.Color;
     };
     text: {
       primary: TextType;

@@ -88,6 +88,7 @@ const theme: DefaultTheme = {
     navbarBg: palette.black,
     dividers: "#c8c8c8",
     darkGrey: palette.darkGrey,
+    borderGrey: palette.borderGrey,
   },
   text: {
     primary: {
@@ -149,9 +150,10 @@ const theme: DefaultTheme = {
       ...text,
       color: palette.black,
       colorContrast: palette.white,
-      fontFamily: typography.fontHeading,
-      fontSize: "1.0rem",
+      fontFamily: typography.fontPrimary,
+      fontSize: typography.fontSizeDefault,
       boldFontWeight: 700,
+      padding: "4px",
     },
   },
   buttons: {
@@ -161,6 +163,7 @@ const theme: DefaultTheme = {
       backgroundColorHover: "#107E88",
       text: {
         ...buttonText,
+        fontSize: typography.fontSizeSm,
       },
     },
     cancel: {

@@ -9,6 +9,7 @@ type BaseProps = {
   column?: boolean;
   wrap?: boolean;
   onClick?: () => void;
+  reverse?: boolean;
 };
 
 type Props = BaseProps & {
@@ -27,7 +28,14 @@ const Flex = React.forwardRef<HTMLDivElement, Props>(
 
 const StyledFlex = styled.div<Omit<BaseProps, "wrap"> & { $wrap?: boolean }>`
   display: flex;
-  flex-direction: ${({ column }) => (column ? "column" : "row")};
+  flex-direction: ${({ column, reverse }) =>
+    column
+      ? reverse
+        ? "column-revernse"
+        : "column"
+      : reverse
+      ? "row-reverse"
+      : "row"};
   align-items: ${({ align }) => align ?? ""};
   justify-content: ${({ justify }) => justify ?? ""};
   gap: ${({ gap }) => gap ?? ""};

@@ -2,14 +2,15 @@ import React from "react";
 import styled from "styled-components/macro";
 import theme from "../../theme";
 
-type Props = {
+export type ButtonProps = {
   variant: keyof typeof theme["buttons"];
   type?: "submit" | "reset" | "button" | undefined;
   bold?: boolean;
   children: React.ReactNode;
+  onClick?: () => void;
 };
 
-const Button = styled.button<Props>`
+const Button = styled.button<ButtonProps>`
   background-color: ${({ theme, variant }) =>
     theme.buttons[variant].backgroundColor};
   border: ${({ theme, variant }) => theme.buttons[variant].border};

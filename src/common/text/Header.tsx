@@ -24,7 +24,9 @@ const StyledHeader = styled.h1<{ type: keyof typeof theme.headers }>`
   letter-spacing: ${({ theme, type }) => theme.headers[type].letterSpacing};
   line-height: ${({ theme, type }) => theme.headers[type].lineHeight};
   color: ${({ theme, type }) => theme.headers[type].color};
-  padding: ${({ theme }) => theme.spacing.default} 0;
+  padding: ${({ theme, type }) =>
+      theme.headers[type].padding ?? theme.spacing.default}
+    0;
   margin: 0;
 `;
 

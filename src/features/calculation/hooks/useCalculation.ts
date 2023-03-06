@@ -6,10 +6,7 @@ import {
 } from "../types/calculationTypes";
 
 const useCalculation = () => {
-  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({
-    time_anchored: 0,
-    time_at_berth: 0,
-  });
+  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({});
   const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);
   const [vesselInformation, setVesselInformation] = useState<
     Partial<CalculationVessel>

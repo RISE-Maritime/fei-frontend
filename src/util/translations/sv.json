@@ -5,6 +5,16 @@
     "start": "Starta"
   },
   "calculationInput": {
+    "inputHours": "Fyll i timmar",
+    "unitHours": "h",
+    "noRoutes": "Inga avstånd angivna",
+    "addOnMap": "Lägg till i karta",
+    "addInList": "Lägg till i lista",
+    "voyage": {
+      "length": "Längd",
+      "draft": "Djupg.",
+      "speed": "Hast."
+    },
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Efter 2000",
@@ -35,6 +45,7 @@
       "type": "Motortyp"
     },
     "route": "Rutt",
+    "routeData": "Ruttdata",
     "vessel": {
       "beam": "Fartygsbredd",
       "doubleSided": "Dubbelsidigt fartyg",

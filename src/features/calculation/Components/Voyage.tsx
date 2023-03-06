@@ -1,17 +1,14 @@
-import React, { useMemo } from "react";
-import {
-  Fab,
-  FormControlLabel,
-  FormLabel,
-  IconButton,
-  Input,
-  Stack,
-  styled,
-  Typography,
-} from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-import ClearIcon from "@mui/icons-material/Clear";
+import React from "react";
+import styled from "styled-components/macro";
 import { VoyageData, VoyageLeg } from "../types/calculationTypes";
+import Label from "../../../common/input/Label";
+import { Input } from "../../../common/input";
+import { Grid } from "../../../common/containers";
+import { useTranslation } from "react-i18next";
+import { Header } from "../../../common/text";
+import VoyageNoData from "./VoyageNoData";
+import { Icon } from "../../../common/components";
+import { faClose } from "@fortawesome/free-solid-svg-icons";
 
 interface Props {
   setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;
@@ -34,97 +31,122 @@ const Voyage: React.FC<Props> = ({
   editingVoyage,
   setEditingVoyage,
 }) => {
-  const fabMenu = useMemo(
-    () => (
-      <Stack
-        sx={{ mt: 4 }}
-        direction="row"
-        alignItems="center"
-        justifyContent="center"
-      >
-        <Fab
-          sx={{ mr: 2 }}
-          disabled={editingVoyage && voyageInformation.length > 0}
-          color="primary"
-          variant="extended"
-          onClick={() => {
+  const { t } = useTranslation();
+
+  return (
+    <Grid columnsTemplate="1fr 1fr" gap="10px">
+      <Halfwidth>
+        <Label label="Förankrad">
+          <Input
+            placeholder={t("calculationInput.inputHours")}
+            onChange={(e) =>
+              setVoyageSummary(
+                "time_at_berth",
+                Math.min(Number.parseFloat(e.target.value), 24 * 365)
+              )
+            }
+            type="number"
+            value={voyageSummary.time_at_berth ?? ""}
+            unit={t("calculationInput.unitHours")}
+          />
+        </Label>
+      </Halfwidth>
+      <Halfwidth>
+        <Label label="Vid kaj">
+          <Input
+            placeholder={t("calculationInput.inputHours")}
+            onChange={(e) =>
+              setVoyageSummary(
+                "time_anchored",
+                Math.min(Number.parseFloat(e.target.value), 24 * 365)
+              )
+            }
+            type="number"
+            value={voyageSummary.time_anchored ?? ""}
+            unit={t("calculationInput.unitHours")}
+          />
+        </Label>
+      </Halfwidth>
+
+      <FullWidth>
+        <Header type="h2">{t("calculationInput.routeData")}</Header>
+      </FullWidth>
+
+      {voyageInformation.length <= 0 && (
+        <VoyageNoData
+          onListClick={() => {
             setEditingVoyage(false);
             addVoyageLeg();
           }}
-        >
-          <AddIcon sx={{ mr: 1 }} />
-          Lägg till i lista
-        </Fab>
-        <Fab
-          disabled={voyageInformation.length > 0 && !editingVoyage}
-          color="secondary"
-          variant="extended"
-          onClick={() => {
+          onMapClick={() => {
             setEditingVoyage(true);
           }}
-        >
-          <AddIcon sx={{ mr: 1 }} />
-          {editingVoyage ? "Använder karta" : "Använd karta"}
-        </Fab>
-      </Stack>
-    ),
-    [addVoyageLeg, editingVoyage, setEditingVoyage, voyageInformation.length]
-  );
-
-  if (voyageInformation.length <= 0) {
-    return (
-      <Container>
-        <Stack alignItems="center" spacing={3}>
-          <Typography>Inga distanser hittade</Typography>
-          {fabMenu}
-        </Stack>
-      </Container>
-    );
-  }
-
-  return (
-    <Container>
-      <SummaryContainer>
-        <FormControlLabel
-          label="Förankrad"
-          labelPlacement="top"
-          sx={{ paddingLeft: "4px" }}
-          control={
-            <Input
-              onChange={(e) =>
-                setVoyageSummary(
-                  "time_at_berth",
-                  Math.min(Number.parseFloat(e.target.value), 24 * 365)
-                )
-              }
-              type="number"
-              size="small"
-              value={voyageSummary.time_at_berth ?? ""}
-              placeholder="Hr"
-            />
-          }
         />
-        <FormControlLabel
-          label="Vid kaj"
-          labelPlacement="top"
-          control={
-            <Input
-              onChange={(e) =>
-                setVoyageSummary(
-                  "time_anchored",
-                  Math.min(Number.parseFloat(e.target.value), 24 * 365)
-                )
-              }
-              sx={{ paddingLeft: "4px" }}
-              type="number"
-              size="small"
-              value={voyageSummary.time_anchored ?? ""}
-              placeholder="Hr"
-            />
-          }
-        />
-      </SummaryContainer>
-      <Table>
+      )}
+      {voyageInformation.length > 0 &&
+        voyageInformation.map((voyage, i) => (
+          <FullWidth>
+            <Grid columnsTemplate="1fr 1fr 1fr 30px" key={i}>
+              <Cell>
+                <Header type="h3">{t("calculationInput.voyage.length")}</Header>
+              </Cell>
+              <Cell>
+                <Header type="h3">{t("calculationInput.voyage.draft")}</Header>
+              </Cell>
+              <Cell>
+                <Header type="h3">{t("calculationInput.voyage.speed")}</Header>
+              </Cell>
+              <span></span>
+
+              <VoyageInput
+                disabled={editingVoyage}
+                type="number"
+                onChange={(e) =>
+                  setVoyageInformation(i, {
+                    ...voyage,
+                    length: Number.parseFloat(e.target.value ?? "0") ?? 0,
+                  })
+                }
+                value={voyage.length ?? ""}
+                unit="m"
+              />
+
+              <VoyageInput
+                type="number"
+                onChange={(e) =>
+                  setVoyageInformation(i, {
+                    ...voyage,
+                    depth: Math.min(
+                      Number.parseFloat(e.target.value ?? "0") ?? 0,
+                      25
+                    ),
+                  })
+                }
+                value={voyage.depth ?? ""}
+                unit="m"
+              />
+
+              <VoyageInput
+                type="number"
+                onChange={(e) =>
+                  setVoyageInformation(i, {
+                    ...voyage,
+                    speed: Math.min(
+                      Number.parseFloat(e.target.value ?? "0") ?? 0,
+                      50
+                    ),
+                  })
+                }
+                value={voyage.speed ?? ""}
+                unit="kn"
+              />
+
+              <Icon icon={faClose} onClick={() => removeVoyageLeg(i)} />
+            </Grid>
+          </FullWidth>
+        ))}
+
+      {/* <Table>
         <Header>Längd</Header>
         <Header>Djupg.</Header>
         <Header>Hast.</Header>
@@ -134,7 +156,6 @@ const Voyage: React.FC<Props> = ({
             <Input
               disabled={editingVoyage}
               type="number"
-              size="small"
               onChange={(e) =>
                 setVoyageInformation(i, {
                   ...voyage,
@@ -146,7 +167,6 @@ const Voyage: React.FC<Props> = ({
             />
             <Input
               type="number"
-              size="small"
               onChange={(e) =>
                 setVoyageInformation(i, {
                   ...voyage,
@@ -161,7 +181,6 @@ const Voyage: React.FC<Props> = ({
             />
             <Input
               type="number"
-              size="small"
               onChange={(e) =>
                 setVoyageInformation(i, {
                   ...voyage,
@@ -184,41 +203,32 @@ const Voyage: React.FC<Props> = ({
           </React.Fragment>
         ))}
       </Table>
-      {fabMenu}
-    </Container>
+      {fabMenu} */}
+    </Grid>
   );
 };
 
-const Container = styled("div")`
-  padding-top: 20px;
-  min-height: 400px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  margin-right: 20px;
+const Cell = styled.div`
+  padding: 2px;
+  box-sizing: border-box;
+  border: 1px solid ${({ theme }) => theme.colors.borderGrey};
 `;
 
-const Table = styled("div")`
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 30px;
-  row-gap: 2px;
-  column-gap: 40px;
-  padding-bottom: 10px;
-  align-items: top;
+const VoyageInput = styled(Input)`
+  outline: none !important;
+
+  &:focus {
+    border-bottom: 1px solid ${({ theme }) => theme.colors.primary} !important;
+    margin-bottom: -1px;
+  }
 `;
 
-const Header = styled(FormLabel)`
-  font-size: 14px;
-  font-weight: 600;
+const Halfwidth = styled.div`
+  grid-column-start: span 1;
 `;
 
-const SummaryContainer = styled("div")`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  align-items: center;
-  padding-bottom: 20px;
+const FullWidth = styled.div`
+  grid-column-start: span 2;
 `;
 
 export default Voyage;

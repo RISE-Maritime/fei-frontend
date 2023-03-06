@@ -80,7 +80,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       <FullWidth>
         <Header type="h2">{t("calculationInput.vessel.header")}</Header>
       </FullWidth>
-      <HalfWidthLabel label={t("calculationInput.vessel.type")}>
+      <Label label={t("calculationInput.vessel.type")}>
         <Select
           items={VESSEL_TYPE.flatMap((category) =>
             category.types.flatMap((type) => ({
@@ -91,8 +91,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           selectedItem={data.type ?? null}
           onChange={(value) => updateData("type", value)}
         />
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.vessel.size")}>
+      </Label>
+      <Label label={t("calculationInput.vessel.size")}>
         <Input
           unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
           disabled={!data.type}
@@ -100,24 +100,24 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           value={data.size}
           onChange={(e) => updateData("size", parseFloat(e.target.value))}
         ></Input>
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.vessel.length")}>
+      </Label>
+      <Label label={t("calculationInput.vessel.length")}>
         <Input
           value={data.length ?? ""}
           onChange={(e) => updateData("length", parseFloat(e.target.value))}
           type="number"
           unit="m"
         ></Input>
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.vessel.beam")}>
+      </Label>
+      <Label label={t("calculationInput.vessel.beam")}>
         <Input
           value={data.beam ?? ""}
           onChange={(e) => updateData("beam", parseFloat(e.target.value))}
           type="number"
           unit="m"
         ></Input>
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.vessel.speed")}>
+      </Label>
+      <Label label={t("calculationInput.vessel.speed")}>
         <Input
           value={data.design_speed ?? ""}
           onChange={(e) =>
@@ -126,8 +126,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           type="number"
           unit="kn"
         ></Input>
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.vessel.draft")}>
+      </Label>
+      <Label label={t("calculationInput.vessel.draft")}>
         <Input
           type="number"
           unit="m"
@@ -136,7 +136,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             updateData("design_draft", parseFloat(e.target.value))
           }
         ></Input>
-      </HalfWidthLabel>
+      </Label>
       <FullWidth>
         <Checkbox
           id="vessel-double-sided"
@@ -150,7 +150,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       <FullWidth>
         <Header type="h2">{t("calculationInput.propulsion.header")}</Header>
       </FullWidth>
-      <HalfWidthLabel label={t("calculationInput.propulsion.type")}>
+      <Label label={t("calculationInput.propulsion.type")}>
         <Select
           items={ENGINE_TYPES.map((type) => ({
             key: type,
@@ -161,8 +161,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             updateData("propulsion_engine_type", newSelected)
           }
         />
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.propulsion.count")}>
+      </Label>
+      <Label label={t("calculationInput.propulsion.count")}>
         <RadioGroup
           value={data.number_of_propulsion_engines?.toString()}
           onValueChange={(newValue) =>
@@ -173,8 +173,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             { key: "2", label: "2" },
           ]}
         />
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.propulsion.power")}>
+      </Label>
+      <Label label={t("calculationInput.propulsion.power")}>
         <Input
           value={data.propulsion_engine_power ?? ""}
           onChange={(e) =>
@@ -183,8 +183,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           type="number"
           unit="kW"
         ></Input>
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.propulsion.age")}>
+      </Label>
+      <Label label={t("calculationInput.propulsion.age")}>
         <Select
           items={ENGINE_AGE.map((age) => ({
             key: age,
@@ -193,8 +193,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           selectedItem={data.propulsion_engine_age}
           onChange={(newAge) => updateData("propulsion_engine_age", newAge)}
         />
-      </HalfWidthLabel>
-      <HalfWidthLabel label={t("calculationInput.propulsion.fuelType")}>
+      </Label>
+      <Label label={t("calculationInput.propulsion.fuelType")}>
         <Select
           items={ENGINE_FUEL_TYPES.map((type) => ({
             key: type,
@@ -205,14 +205,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             updateData("propulsion_engine_fuel_type", newType)
           }
         />
-      </HalfWidthLabel>
+      </Label>
     </Container>
   );
 };
-
-const HalfWidthLabel = styled(Label)`
-  grid-column-start: span 1;
-`;
 
 const FullWidth = styled.div`
   grid-column-start: span 2;

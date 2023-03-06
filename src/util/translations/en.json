@@ -25,7 +25,7 @@
       "SSD": "Slow-Speed Diesel",
       "steam_turbine": "Steam turbine"
     },
-    "information": "",
+    "information": "Information",
     "propulsion": {
       "age": "",
       "count": "",
@@ -34,12 +34,12 @@
       "power": "",
       "type": ""
     },
-    "route": "",
+    "route": "Route",
     "vessel": {
       "beam": "",
       "doubleSided": "",
       "draft": "",
-      "header": "",
+      "header": "Vessel information",
       "length": "",
       "size": "",
       "speed": "",
