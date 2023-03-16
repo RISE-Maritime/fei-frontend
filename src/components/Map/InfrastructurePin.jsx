@@ -1,4 +1,4 @@
-import { styled } from "@mui/material";
+import styled from "styled-components/macro";
 import InfrastructureIcon from "../../features/infrastructure/components/InfrastructureIcon";
 import Pin from "./Pin";
 import theme from "../../theme";
@@ -6,7 +6,8 @@ import theme from "../../theme";
 const small = theme.spacing.lg;
 const large = theme.spacing.xl;
 
-const Container = styled("div")`
+const Container = styled.div`
+  position: relative;
   width: ${({ selected }) => (selected ? large : small)};
   height: ${({ selected }) => (selected ? large : small)};
 `;
@@ -19,24 +20,13 @@ const StyledPin = styled(Pin)`
   right: 0;
   bottom: 0;
   margin: auto auto 0 auto;
-  fill: ${({ operational, theme }) =>
-    operational ? "#019CA6" : "#828282"};
+  fill: ${({ operational, theme }) => (operational ? "#019CA6" : "#828282")};
   filter: drop-shadow(
     0 0 ${({ selected }) => (selected ? "0.25rem" : 0)} rgba(0, 0, 0, 0.4)
   );
 `;
 
-const StyledIcon = styled(InfrastructureIcon)`
-  position: absolute;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  top: 0;
-  margin: auto;
-  padding-bottom: 5px;
-  height: ${({ selected }) => (selected ? theme.spacing.lg : theme.spacing.default)};
-  color: #fff;
-`;
+const StyledIcon = styled(InfrastructureIcon)``;
 
 export default function InfrastructurePin({ infrastructure, selected }) {
   return (
