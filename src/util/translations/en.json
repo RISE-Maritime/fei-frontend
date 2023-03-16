@@ -2,9 +2,12 @@
   "actions": {
     "clear": "",
     "help": "Help",
+    "newRow": "",
     "start": "Börja"
   },
   "calculationInput": {
+    "addInList": "",
+    "addOnMap": "",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Post 2000",
@@ -26,6 +29,8 @@
       "steam_turbine": "Steam turbine"
     },
     "information": "Information",
+    "inputHours": "",
+    "noRoutes": "",
     "propulsion": {
       "age": "",
       "count": "",
@@ -35,6 +40,8 @@
       "type": ""
     },
     "route": "Route",
+    "routeData": "",
+    "unitHours": "",
     "vessel": {
       "beam": "",
       "doubleSided": "",
@@ -65,6 +72,11 @@
       "service-tug": "",
       "vehicle": "",
       "yacht": ""
+    },
+    "voyage": {
+      "draft": "",
+      "length": "",
+      "speed": ""
     }
   },
   "general": {

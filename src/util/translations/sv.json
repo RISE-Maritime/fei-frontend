@@ -2,20 +2,12 @@
   "actions": {
     "clear": "Rensa",
     "help": "Hjälp",
-    "start": "Starta",
-    "newRow": "Ny rad"
+    "newRow": "Ny rad",
+    "start": "Starta"
   },
   "calculationInput": {
-    "inputHours": "Fyll i timmar",
-    "unitHours": "h",
-    "noRoutes": "Inga avstånd angivna",
-    "addOnMap": "Lägg till i karta",
     "addInList": "Lägg till i lista",
-    "voyage": {
-      "length": "Längd",
-      "draft": "Djupg.",
-      "speed": "Hast."
-    },
+    "addOnMap": "Lägg till i karta",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Efter 2000",
@@ -37,6 +29,8 @@
       "steam_turbine": "Ångturbin"
     },
     "information": "Information",
+    "inputHours": "Fyll i timmar",
+    "noRoutes": "Inga avstånd angivna",
     "propulsion": {
       "age": "Ålder på motor",
       "count": "Antal motorer",
@@ -47,6 +41,7 @@
     },
     "route": "Rutt",
     "routeData": "Ruttdata",
+    "unitHours": "h",
     "vessel": {
       "beam": "Fartygsbredd",
       "doubleSided": "Dubbelsidigt fartyg",
@@ -77,6 +72,11 @@
       "service-tug": "Bogserbåt",
       "vehicle": "Fordon",
       "yacht": "Yacht"
+    },
+    "voyage": {
+      "draft": "Djupg.",
+      "length": "Längd",
+      "speed": "Hast."
     }
   },
   "general": {
