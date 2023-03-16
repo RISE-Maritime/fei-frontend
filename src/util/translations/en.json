@@ -1,8 +1,44 @@
 {
+  "actions": {
+    "help": "Help",
+    "start": "Börja"
+  },
+  "general": {
+    "no": "",
+    "projectName": "Future energy investments for swedish coasts",
+    "yes": ""
+  },
+  "helpDialog": {
+    "contact": "Contact",
+    "disclaimer": "Disclaimer",
+    "gettingStarted": "Getting started",
+    "title": "Welcome to SOMETHING"
+  },
+  "infrastructure": {
+    "capacity": "",
+    "operational": "",
+    "operationalFrom": ""
+  },
   "mainPanel": {
     "actions": {
       "count": "Calculate"
     },
     "header": ""
+  },
+  "search": {
+    "filter": "",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results"
+  },
+  "sidemenu": {
+    "calculation": "",
+    "infrastructure": "",
+    "scenario": ""
+  },
+  "typesubtype": {
+    "chargingelectricity": "Charging station",
+    "compressedhydrogen": "Compressed hydrogen",
+    "landcurrentelectricity": "Land current",
+    "liquidhydrogen": "Liquid hydrogen"
   }
 }

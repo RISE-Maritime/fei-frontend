@@ -1,0 +1,173 @@
+import { DefaultTheme, TextType } from "styled-components";
+import { Property } from "csstype";
+
+export type SizeOptions = "xs" | "sm" | "lg" | "xl";
+
+// TODO: remove when Material-UI is completely gone, for backchecking purposes
+// const theme: DefaultTheme = {
+//   colors: {
+//     navbarBg: "#222222",
+//     text: {
+//       bright: "#FFF",
+//     },
+//     primary: "#019CA6",
+//     primaryDark: "#107E88",
+//     error: "#E83D63",
+//     errorDark: "#C30B34",
+//     white: "#fff",
+//     black: "#000",
+//     shaded: "#F0F0F0",
+//     shadedBorder: "#DADADA",
+//     action: "#FFF",
+//     actionDark: "#F0F0F0",
+//   },
+//   fontFamilies: {
+//     headerText: "Code pro",
+//     actionButton: "Helvetica",
+//     buttonText: "Code pro",
+//     buttonTextHover: "Code pro bold",
+//   },
+//   spacing: {
+//     xs: "0.5rem", // 8px
+//     sm: "0.75rem", // 12px
+//     default: "1rem", // 16ox
+//     md: "1.5rem", // 24px
+//     lg: "2rem", // 32px
+//     xl: "3rem", // 48px
+//   },
+// };
+
+
+const palette = {
+  cyan: "#019CA6",
+  black: "#222",
+  white: "#fff",
+};
+
+const typography = {
+  fontPrimary: "Lato",
+  fontHeading: "Code pro",
+  bold: "600",
+  fontSizeXs: "0.75rem", // 12px
+  fontSizeSm: "0.875rem", // 14px
+  fontSizeDefault: "1rem", // 16px
+  fontSizeM: "1.125rem", //18px
+  fontSizeL: "1.5rem", //24px
+  lineHeightDefault: "1.357rem",
+}
+
+const buttonText: TextType = {
+  color: palette.white,
+  colorContrast: palette.black,
+  fontFamily: typography.fontHeading,
+  fontSize: typography.fontSizeDefault,
+  boldFontWeight: typography.bold,
+  lineHeight: "1",
+};
+
+const buttons = {
+  color: palette.white,
+  border: "unset",
+  boxShadow: "inset 0 -2px 0 0 #107E88",
+};
+
+const text = {
+  boldFontWeight: typography.bold,
+  fontFamily: typography.fontPrimary, //Could be removed in the future, as we set default font family on html in index.css
+  fontSize:typography.fontSizeDefault,
+  lineHeight: typography.lineHeightDefault,
+};
+
+const theme: DefaultTheme = {
+  colors: {
+    primary: palette.cyan,
+    black: palette.black,
+    white: palette.white,
+    navbarBg: palette.black,
+    dividers: "#c8c8c8",
+  },
+  text: {
+    primary: {
+      ...text,
+      color: "black",
+      colorContrast: "white",
+    },
+    error: {
+      ...text,
+      color: "red",
+      colorContrast: "red",
+    },
+    chip: {
+      color: palette.black,
+      colorContrast: palette.white,
+      boldFontWeight: typography.bold,
+      backgroundColor: palette.white,
+      fontFamily: typography.fontPrimary,
+      fontSize: typography.fontSizeXs,
+      lineHeight: "1",
+      border: "1px solid #C8C8C8",
+    },
+    tabHeaders: {
+      ...text,
+      color: "#828282",
+      colorContrast: palette.black,
+      fontSize: "14px",
+    },
+  },
+  buttons: {
+    primary: {
+      ...buttons,
+      backgroundColor: palette.cyan,
+      backgroundColorHover: "#107E88",
+      text: {
+        ...buttonText,
+      },
+    },
+    cancel: {
+      ...buttons,
+      backgroundColor: palette.cyan,
+      backgroundColorHover: "#C30B34",
+      text: {
+        ...buttonText,
+      },
+    },
+    action: {
+      border: "1px solid #DADADA",
+      boxShadow: "none",
+      backgroundColor: palette.white,
+      backgroundColorHover: "#F0F0F0",
+      color: palette.black,
+      text: {
+        ...buttonText,
+        color: palette.black,
+        colorContrast:palette.white,
+        fontFamily: typography.fontPrimary,
+        fontSize: "12px",
+      },
+    },
+    text: {
+      border: "unset",
+      boxShadow: "none",
+      backgroundColor: "transparent",
+      backgroundColorHover: "transparent",
+      color: palette.black,
+      text: {
+        ...text,
+        color: palette.black,
+        colorContrast: palette.white,
+        fontSize: "0.8rem",
+      },
+    },
+  },
+  spacing: {
+    xxs: "0.25rem", // 4px
+    xs: "0.5rem", // 8px
+    sm: "0.75rem", // 12px
+    default: "1rem", // 16px
+    md: "1.5rem", // 24px
+    lg: "2rem", // 32px
+    xl: "3rem", // 48px
+  },
+};
+
+export default theme;

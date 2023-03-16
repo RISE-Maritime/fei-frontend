@@ -1,0 +1,114 @@
+import React from "react";
+import { faFilter } from "@fortawesome/free-solid-svg-icons";
+import Popover from "../../../common/components/Popover";
+import { ActionButton, Button } from "../../../common/buttons";
+import { Icon } from "../../../common/components";
+import { useTranslation } from "react-i18next";
+import styled from "styled-components/macro";
+import { Grid } from "../../../common/containers";
+import Checkbox from "../../../common/components/Checkbox";
+import useFilter from "../useFilter";
+
+type Props = {};
+
+const InstallationFilters: React.FC<Props> = (props) => {
+  const { t } = useTranslation();
+
+  return (
+    <Popover
+      align="end"
+      trigger={
+        <ActionButton icon={<Icon icon={faFilter} />}>
+          {t("search.filter")}
+        </ActionButton>
+      }
+    >
+      <FilterBox />
+    </Popover>
+  );
+};
+
+const FilterBox: React.FC<{}> = (props) => {
+  const { t } = useTranslation();
+  const { isFilterActive, toggleFilters, clearFilters } = useFilter();
+  return (
+    <Grid gap="8px" columnsTemplate="1fr 9fr">
+      <ResetButton type="reset" onClick={clearFilters} variant="text">
+        {t("actions.clear")}
+      </ResetButton>
+      <Category>
+        <Checkbox
+          checked={
+            isFilterActive("liquidhydrogen") &&
+            isFilterActive("compressedhydrogen")
+          }
+          onCheckedChange={() =>
+            toggleFilters(["liquidhydrogen", "compressedhydrogen"])
+          }
+          id="filter_hydrogen"
+          label={t("typesubtype.hydrogen")}
+        />
+      </Category>
+      <Indented>
+        <Checkbox
+          checked={isFilterActive("liquidhydrogen")}
+          onCheckedChange={() => toggleFilters(["liquidhydrogen"])}
+          id="filter_liquid"
+          label={t("typesubtype.liquid")}
+        />
+      </Indented>
+      <Indented>
+        <Checkbox
+          checked={isFilterActive("compressedhydrogen")}
+          onCheckedChange={() => toggleFilters(["compressedhydrogen"])}
+          id="filter_compressed"
+          label={t("typesubtype.compressed")}
+        />
+      </Indented>
+      <Category>
+        <Checkbox
+          checked={
+            isFilterActive("chargingelectricity") &&
+            isFilterActive("landcurrentelectricity")
+          }
+          onCheckedChange={() =>
+            toggleFilters(["chargingelectricity", "landcurrentelectricity"])
+          }
+          id="filter_electricity"
+          label={t("typesubtype.electricity")}
+        />
+      </Category>
+      <Indented>
+        <Checkbox
+          checked={isFilterActive("chargingelectricity")}
+          onCheckedChange={() => toggleFilters(["chargingelectricity"])}
+          id="filter_charging"
+          label={t("typesubtype.charging")}
+        />
+      </Indented>
+      <Indented>
+        <Checkbox
+          checked={isFilterActive("landcurrentelectricity")}
+          onCheckedChange={() => toggleFilters(["landcurrentelectricity"])}
+          id="filter_landcurrent"
+          label={t("typesubtype.landcurrent")}
+        />
+      </Indented>
+    </Grid>
+  );
+};
+
+const ResetButton = styled(Button)`
+  position: absolute;
+  top: 2px;
+  right: 2px;
+`;
+
+const Category = styled.div`
+  grid-column-start: span 2;
+`;
+const Indented = styled.div`
+  grid-column-start: 2;
+`;
+
+export default InstallationFilters;

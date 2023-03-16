@@ -1,19 +1,14 @@
-import * as React from "react";
-import { Admin, Resource } from "react-admin";
+import React from "react";
 import { RecoilRoot } from "recoil";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import jsonServerProvider from "ra-data-json-server";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import UserIcon from "@mui/icons-material/Group";
-
-import {
-  InfrastructureList,
-  InfrastructureEdit,
-  InfrastructureCreate,
-} from "./components/Infrastructure";
-import LandingPage from "./components/LandingPage";
-import { ThemeProvider } from "@mui/material";
+import { ThemeProvider } from "styled-components/macro";
 import theme from "./theme";
+import Layout from "./components/Layout";
+import Header from "./components/Header";
+
+const LazyReactAdmin = React.lazy(() => import("./features/admin/ReactAdmin"));
+const LazyLandingPage = React.lazy(() => import("./components/LandingPage"));
 
 function NoMatch() {
   let location = useLocation();
@@ -27,23 +22,6 @@ function NoMatch() {
   );
 }
 
-const dataProvider = jsonServerProvider(
-  window.location.protocol + "//" + window.location.host + "/api"
-);
-const ReactAdmin = () => {
-  return (
-    <Admin basename="/admin" dataProvider={dataProvider}>
-      <Resource
-        name="infrastructure"
-        list={InfrastructureList}
-        icon={UserIcon}
-        edit={InfrastructureEdit}
-        create={InfrastructureCreate}
-      />
-    </Admin>
-  );
-};
-
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -52,8 +30,16 @@ const App = () => (
       <ThemeProvider theme={theme}>
         <BrowserRouter>
           <Routes>
-            <Route path="/admin/*" element={<ReactAdmin />} />
-            <Route path="/*" element={<LandingPage />} />
+            <Route path="/admin/*" element={<LazyReactAdmin />} />
+            <Route
+              path="/*"
+              element={
+                <Layout>
+                  <Header />
+                  <LazyLandingPage />
+                </Layout>
+              }
+            />
             <Route path="*" element={<NoMatch />} />
           </Routes>
         </BrowserRouter>

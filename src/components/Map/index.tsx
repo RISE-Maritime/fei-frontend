@@ -1,4 +1,4 @@
-import Box from "@mui/material/Box";
+import React, { useEffect } from "react";
 import { useCallback, useContext, useMemo, useState } from "react";
 import MapGL, {
   GeolocateControl,
@@ -11,35 +11,15 @@ import MapGL, {
 import VOYAGER from "./voyager.json";
 
 import maplibregl from "maplibre-gl"; // ! is important here
-import { styled } from "@mui/material";
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
-import { useMatch, useNavigate } from "react-router-dom";
 import InfrastructurePin from "./InfrastructurePin";
-import { useEffect } from "react";
 import { useRecoilValue } from "recoil";
 import { infrastructureState } from "../../recoil/atoms";
 import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
 import CalculationPopup from "./CalculationPopup";
-
-const Container = styled(Box)`
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-`;
-
-// (maplibregl as any).workerClass = maplibreglWorker;
-
-/*
-// DeckGLOverlay is necessary to use DeckGL with react-map-gl v7
-// see: https://deck.gl/docs/api-reference/mapbox/mapbox-overlay
-function DeckGLOverlay(props) {
-  const overlay = useControl(() => new MapboxOverlay({interleaved:false,...props}));
-  overlay.setProps(props);
-  return null;
-}
-*/
+import useInstallationSelection from "../../features/infrastructure/useInstallationSelection";
+import useFilter from "../../features/infrastructure/useFilter";
+import useActiveFunctions from "../Sidemenu/useActiveFunctions";
 
 type VoyagePoint = {
   key: string;
@@ -48,12 +28,12 @@ type VoyagePoint = {
 };
 
 export default function Map() {
-  const { infrastructureId = "" } =
-    useMatch("/:infrastructureId/")?.params || {};
-  const navigate = useNavigate();
+  const { selectInstallation, selectedInstallation } =
+    useInstallationSelection();
   const infrastructure = useRecoilValue(infrastructureState);
-
+  const { isFilterActive, isAnyFilterActive } = useFilter();
   const { map } = useMap();
+  const { isIndexActive } = useActiveFunctions();
 
   const {
     onAddVoyageLeg,
@@ -66,35 +46,48 @@ export default function Map() {
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
 
   useEffect(() => {
-    const selectedInfrastructure = infrastructure[infrastructureId];
-    if (infrastructureId && selectedInfrastructure && map) {
+    if (selectedInstallation && map) {
       map.flyTo({
-        center: [
-          selectedInfrastructure.longitude,
-          selectedInfrastructure.latitude,
-        ],
+        center: [selectedInstallation.longitude, selectedInstallation.latitude],
         //zoom: 10,
       });
     }
-  }, [infrastructureId, infrastructure, map]);
+  }, [selectedInstallation, map]);
 
   const pins = useMemo(
     () =>
-      Object.values(infrastructure).map((installation: any) => (
-        <Marker
-          key={installation.id}
-          longitude={installation.longitude}
-          latitude={installation.latitude}
-          anchor="bottom"
-          onClick={() => navigate(`/${installation.id}/`)}
-        >
-          <InfrastructurePin
-            infrastructure={installation}
-            selected={`${installation.id}` === infrastructureId}
-          />
-        </Marker>
-      )),
-    [infrastructure, infrastructureId, navigate]
+      isIndexActive(0) // TODO: Don't have to use indexes, should be able to use names as well
+        ? Object.values(infrastructure)
+            .filter(
+              (infra) =>
+                !isAnyFilterActive() ||
+                isFilterActive(
+                  `${infra.subtype.replace(" ", "")}${infra.type}` as any
+                )
+            )
+            .map((infra) => (
+              <Marker
+                key={infra.id}
+                longitude={infra.longitude}
+                latitude={infra.latitude}
+                anchor="bottom"
+                onClick={() => selectInstallation(infra.id)}
+              >
+                <InfrastructurePin
+                  infrastructure={infra}
+                  selected={infra.id === selectedInstallation?.id}
+                />
+              </Marker>
+            ))
+        : [],
+    [
+      infrastructure,
+      isAnyFilterActive,
+      isFilterActive,
+      selectedInstallation?.id,
+      selectInstallation,
+      isIndexActive,
+    ]
   );
 
   const removeVoyagePoint = useCallback(
@@ -211,26 +204,24 @@ export default function Map() {
   }, [voyagePoints, onSetVoyageInformation, voyageLegs]);
 
   return (
-    <Container>
-      <MapGL
-        id="map"
-        mapLib={maplibregl}
-        mapStyle={VOYAGER as any}
-        initialViewState={{
-          latitude: 57.68477776430862,
-          longitude: 11.846957404275882,
-          zoom: 10,
-          pitch: 0,
-        }}
-        onClick={addVoyagePoint}
-      >
-        <GeolocateControl position="top-right" />
-        {pins}
-        {voyageMarkers}
-        {voyageLines}
-        {voyagePoints.length > 1 && popups}
-      </MapGL>
-    </Container>
+    <MapGL
+      id="map"
+      mapLib={maplibregl}
+      mapStyle={VOYAGER as any}
+      initialViewState={{
+        latitude: 57.68477776430862,
+        longitude: 11.846957404275882,
+        zoom: 10,
+        pitch: 0,
+      }}
+      onClick={addVoyagePoint}
+    >
+      <GeolocateControl position="top-right" />
+      {pins}
+      {voyageMarkers}
+      {voyageLines}
+      {voyagePoints.length > 1 && popups}
+    </MapGL>
   );
 }
 

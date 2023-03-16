@@ -18,7 +18,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    debug: true,
+    debug: false,
     fallbackLng: "sv",
     interpolation: {
       escapeValue: false,

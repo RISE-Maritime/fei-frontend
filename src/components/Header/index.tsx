@@ -1,0 +1,41 @@
+import React from "react";
+import { useTranslation } from "react-i18next";
+import styled from "styled-components";
+import { LanguageSelector } from "../../common/components";
+import RiseLogo from "../../common/RiseLogo/RiseLogo";
+import { Flex } from "../../common/containers";
+import HelpDialog from "./HelpDialog";
+
+type Props = {};
+
+const Header: React.FC<Props> = (props) => {
+  const { t } = useTranslation();
+
+  return (
+    <StyledHeader>
+      <Flex align="center" gap="1.25rem">
+        <RiseLogo />
+        <HeaderName>{t("general.projectName")}</HeaderName>
+      </Flex>
+      <Flex align="center" gap="1.25rem">
+        <HelpDialog />
+        <LanguageSelector />
+      </Flex>
+    </StyledHeader>
+  );
+};
+
+const StyledHeader = styled.nav`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: ${({ theme }) => theme.colors.navbarBg};
+  color: ${({ theme }) => theme.colors.white};
+  padding: 1.25rem;
+`;
+
+const HeaderName = styled.h4`
+  font-family: "Code pro";
+`;
+
+export default Header;
