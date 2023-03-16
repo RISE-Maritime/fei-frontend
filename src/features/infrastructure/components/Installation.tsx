@@ -1,13 +1,15 @@
 import React, { useEffect, useRef } from "react";
 import styled from "styled-components/macro";
 import {
+  faAtom,
   faDroplet,
-  faBattery,
   faBatteryEmpty,
   faPhone,
   faUpRightFromSquare,
   faClose,
   IconDefinition,
+  faPlug,
+  faChargingStation,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faCalendarCheck,
@@ -21,8 +23,10 @@ import { InfrastructureInstallation } from "../../../recoil/atoms";
 import { Flex } from "../../../common/containers";
 
 const ICONS = {
-  hydrogen: faDroplet,
-  electricity: faBattery,
+  "liquid": faDroplet,
+  "compressed": faAtom,
+  "land current": faPlug,
+  "charging": faChargingStation,
 };
 
 type Value = {
@@ -131,7 +135,7 @@ const Installation: React.FC<Props> = (props) => {
     >
       <Section>
         <Flex>
-          <InstallationIcon icon={ICONS[props.type]} />
+          <InstallationIcon icon={ICONS[props.subtype]} $operational={props.operational} />
           <InstallationHeader>
             <Header>{props.name}</Header>
             <HeaderText>
@@ -209,8 +213,8 @@ const CloseIcon = styled(Icon)`
   right: 4px;
 `;
 
-const InstallationIcon = styled(Icon)`
-  color: ${({ theme }) => theme.colors.primary};
+const InstallationIcon = styled(Icon)<{$operational:boolean}>`
+  color: ${({$operational, theme}) => $operational ? theme.colors.primary : theme.colors.grey}
 `;
 
 const InstallationHeader = styled.div`

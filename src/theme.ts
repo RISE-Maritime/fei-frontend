@@ -42,8 +42,10 @@ const palette = {
   black: "#000",
   white: "#fff",
   grey: "#828282",
-  darkGrey: "#F6F6F6",
-  borderGrey: "#DADADA",
+  greyLightest: "#F6F6F6",
+  greyLight: "#c8c8c8",
+  greyDark: "#555",
+  borderGrey: "#c8c8c8",
 };
 
 const typography = {
@@ -86,15 +88,18 @@ const theme: DefaultTheme = {
     black: palette.black,
     white: palette.white,
     navbarBg: palette.black,
-    dividers: "#c8c8c8",
-    darkGrey: palette.darkGrey,
-    borderGrey: palette.borderGrey,
+    grey: palette.grey,
+    greyDark: palette.greyDark,
+    greyLight: palette.greyLight,
+    greyLightest: palette.greyLightest,
+    dividers:palette.greyLight,
+    borderGrey: palette.greyLight,
   },
   text: {
     primary: {
       ...text,
-      color: "black",
-      colorContrast: "white",
+      color: palette.black,
+      colorContrast: palette.white,
     },
     error: {
       ...text,
@@ -109,7 +114,7 @@ const theme: DefaultTheme = {
       fontFamily: typography.fontPrimary,
       fontSize: typography.fontSizeXs,
       lineHeight: "1",
-      border: "1px solid #C8C8C8",
+      border:`1px solid ${palette.borderGrey}`,
     },
     tabHeaders: {
       ...text,

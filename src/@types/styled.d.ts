@@ -31,10 +31,13 @@ declare module "styled-components" {
     colors: {
       black: Property.Color;
       white: Property.Color;
+      primary: Property.Color;
+      grey: Property.Color;
+      greyDark: Property.Color;
+      greyLight: Property.Color;
+      greyLightest: Property.Color;
       navbarBg: Property.Color;
       dividers: Property.Color;
-      primary: Property.Color;
-      darkGrey: Property.Color;
       borderGrey: Property.Color;
     };
     text: {

@@ -83,11 +83,11 @@ const SelectItem = styled(RadixSelect.Item)`
   color: ${({ theme }) => theme.text.input.color};
   user-select: none; // RadixUI fix for selecting elements behind the popover on click
   &[data-state="checked"] {
-    background-color: ${({ theme }) => theme.colors.darkGrey};
+    background-color: ${({ theme }) => theme.colors.greyLightest};
     filter: brightness(70%);
   }
   &:hover {
-    background-color: ${({ theme }) => theme.colors.darkGrey};
+    background-color: ${({ theme }) => theme.colors.greyLightest};
     filter: brightness(90%);
     cursor: pointer;
   }
