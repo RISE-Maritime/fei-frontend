@@ -1,11 +1,11 @@
 {
   "actions": {
-    "clear": "Rensa",
-    "help": "Hjälp",
     "add": "Lägg till",
+    "clear": "Rensa",
+    "done": "Klar",
+    "help": "Hjälp",
     "newRow": "Ny rad",
-    "start": "Starta",
-    "done": "Klar"
+    "start": "Starta"
   },
   "calculationInput": {
     "addInList": "Lägg till i lista",

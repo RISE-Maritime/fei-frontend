@@ -1,6 +1,8 @@
 {
   "actions": {
+    "add": "",
     "clear": "",
+    "done": "",
     "help": "Help",
     "newRow": "",
     "start": "Börja"
