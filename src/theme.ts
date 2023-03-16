@@ -48,7 +48,7 @@ const palette = {
 
 const typography = {
   fontPrimary: "Lato",
-  fontHeading: "Code pro",
+  fontHeading: "CodePro-Bold",
   bold: "600",
   fontSizeXs: "0.75rem", // 12px
   fontSizeSm: "0.875rem", // 14px
@@ -135,8 +135,8 @@ const theme: DefaultTheme = {
       color: palette.white,
       colorContrast: palette.black,
       fontFamily: typography.fontHeading,
-      fontSize: "18px",
-      lineHeight: "20px",
+      fontSize: typography.fontSizeM,
+      lineHeight: "1",
     },
     h2: {
       ...text,

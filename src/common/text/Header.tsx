@@ -18,7 +18,7 @@ const Header: React.FC<Props> = (props) => {
 const StyledHeader = styled.h1<{ type: keyof typeof theme.headers }>`
   font-family: ${({ theme, type }) => theme.headers[type].fontFamily};
   font-size: ${({ theme, type }) => theme.headers[type].fontSize};
-  font-weight: ${({ theme, type }) => theme.headers[type].boldFontWeight};
+  font-weight: ${({ theme, type }) => type === "h3" ? theme.headers[type].boldFontWeight : "400" };
   border: ${({ theme, type }) => theme.headers[type].border};
   background-color: ${({ theme, type }) => theme.headers[type].backgroundColor};
   letter-spacing: ${({ theme, type }) => theme.headers[type].letterSpacing};

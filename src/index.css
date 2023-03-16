@@ -1,3 +1,16 @@
+@font-face {
+  font-family: 'CodePro-Bold';
+  src: url('../public/CodePro-Bold.eot');
+  src: url('../public/CodePro-Bold.eot?#iefix') format('embedded-opentype'),
+      url('../public/CodePro-Bold.woff2') format('woff2'),
+      url('../public/CodePro-Bold.woff') format('woff'),
+      url('../public/CodePro-Bold.ttf') format('truetype'),
+      url('../public/CodePro-Bold.svg#CodePro-Bold') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 html {
   font-family: "Lato", "Helvetica Neue", "Helvetica", sans-serif;
 }
