@@ -20,6 +20,8 @@ import CalculationPopup from "./CalculationPopup";
 import useInstallationSelection from "../../features/infrastructure/useInstallationSelection";
 import useFilter from "../../features/infrastructure/useFilter";
 import useActiveFunctions from "../Sidemenu/useActiveFunctions";
+import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit";
+import styled from "styled-components/macro";
 
 type VoyagePoint = {
   key: string;
@@ -53,6 +55,10 @@ export default function Map() {
       });
     }
   }, [selectedInstallation, map]);
+
+  useEffect(() => {
+    if (voyageLegs.length <= 0) setVoyagePoints([]);
+  }, [voyageLegs]);
 
   const pins = useMemo(
     () =>
@@ -144,8 +150,17 @@ export default function Map() {
 
   const voyageMarkers = useMemo(
     () =>
-      voyagePoints.map((point) => (
-        <Marker
+      voyagePoints?.map((point, i) => (
+        <VoyageMarker
+          draggable
+          onDrag={(e) => {
+            setVoyagePoints((old) => {
+              old[i].lat = e.lngLat.lat;
+              old[i].lng = e.lngLat.lng;
+              return [...old];
+            });
+          }}
+          editingVoyage={editingVoyage}
           key={point.key}
           longitude={point.lng}
           latitude={point.lat}
@@ -154,9 +169,9 @@ export default function Map() {
             e.originalEvent.stopPropagation();
             return removeVoyagePoint(point);
           }}
-        ></Marker>
+        ></VoyageMarker>
       )),
-    [voyagePoints, removeVoyagePoint]
+    [voyagePoints, removeVoyagePoint, editingVoyage]
   );
 
   const voyageLines = useMemo(() => {
@@ -204,26 +219,34 @@ export default function Map() {
   }, [voyagePoints, onSetVoyageInformation, voyageLegs]);
 
   return (
-    <MapGL
-      id="map"
-      mapLib={maplibregl}
-      mapStyle={VOYAGER as any}
-      initialViewState={{
-        latitude: 57.68477776430862,
-        longitude: 11.846957404275882,
-        zoom: 10,
-        pitch: 0,
-      }}
-      onClick={addVoyagePoint}
-    >
-      <GeolocateControl position="top-right" />
-      {pins}
-      {voyageMarkers}
-      {voyageLines}
-      {voyagePoints.length > 1 && popups}
-    </MapGL>
+    <>
+      <MapGL
+        cursor={editingVoyage ? "crosshair" : undefined}
+        id="map"
+        mapLib={maplibregl}
+        mapStyle={VOYAGER as any}
+        initialViewState={{
+          latitude: 57.68477776430862,
+          longitude: 11.846957404275882,
+          zoom: 10,
+          pitch: 0,
+        }}
+        onClick={addVoyagePoint}
+      >
+        <GeolocateControl position="top-right" />
+        {pins}
+        {voyageMarkers}
+        {voyageLines}
+        {voyagePoints.length > 1 && popups}
+      </MapGL>
+      {editingVoyage && isIndexActive(2) && <VoyageMapEdit />}
+    </>
   );
 }
+
+const VoyageMarker = styled(Marker)<{ editingVoyage?: boolean }>`
+  ${({ editingVoyage }) => editingVoyage && `cursor: e-resize !important;`}
+`;
 
 type Point = {
   lng: number;

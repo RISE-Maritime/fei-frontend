@@ -19,6 +19,7 @@ const useCalculation = () => {
     number_of_propulsion_engines: 1,
   });
   const [editingVoyage, setEdititingVoyage] = useState(false);
+  const [voyageByMap, setVoyageByMap] = useState(false);
 
   const onAddVoyageLeg = useCallback((length?: number) => {
     setVoyageLegs((prev) => [...prev, { length }]);
@@ -75,11 +76,16 @@ const useCalculation = () => {
   );
 
   const onSetEdititingVoyage = useCallback(
-    (editing: boolean) => setEdititingVoyage(editing),
+    (editing: boolean) => {
+      setVoyageByMap(true);
+      setEdititingVoyage(editing);
+    },
     [setEdititingVoyage]
   );
 
   const clearVoyageLegs = useCallback(() => {
+    setVoyageByMap(false);
+    setEdititingVoyage(false);
     setVoyageLegs([]);
   }, []);
 
@@ -96,6 +102,7 @@ const useCalculation = () => {
     onSetEdititingVoyage,
     editingVoyage,
     clearVoyageLegs,
+    voyageByMap,
   };
 };
 

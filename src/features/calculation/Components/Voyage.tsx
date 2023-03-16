@@ -25,6 +25,7 @@ interface Props {
   editingVoyage: boolean;
   setEditingVoyage: (editing: boolean) => void;
   clearVoyageLegs: () => void;
+  voyageByMap: boolean;
 }
 
 const Voyage: React.FC<Props> = ({
@@ -37,6 +38,7 @@ const Voyage: React.FC<Props> = ({
   editingVoyage,
   setEditingVoyage,
   clearVoyageLegs,
+  voyageByMap,
 }) => {
   const { t } = useTranslation();
 
@@ -92,7 +94,7 @@ const Voyage: React.FC<Props> = ({
       )}
       {voyageInformation.length > 0 && (
         <FullWidth>
-          <Grid columnsTemplate="1fr 1fr 1fr 30px">
+          <VoyageGrid columnsTemplate="1fr 1fr 1fr 30px" gap="1px">
             <Cell>
               <Header type="h3">{t("calculationInput.voyage.length")}</Header>
             </Cell>
@@ -106,7 +108,7 @@ const Voyage: React.FC<Props> = ({
             {voyageInformation.map((voyage, i) => (
               <>
                 <VoyageInput
-                  disabled={editingVoyage}
+                  disabled={voyageByMap}
                   type="number"
                   onChange={(e) =>
                     setVoyageInformation(i, {
@@ -148,10 +150,13 @@ const Voyage: React.FC<Props> = ({
                   unit="kn"
                 />
 
-                <Icon icon={faClose} onClick={() => removeVoyageLeg(i)} />
+                {!voyageByMap && (
+                  <Icon icon={faClose} onClick={() => removeVoyageLeg(i)} />
+                )}
+                {voyageByMap && <span> </span>}
               </>
             ))}
-          </Grid>
+          </VoyageGrid>
         </FullWidth>
       )}
       {voyageInformation.length > 0 && !editingVoyage && (
@@ -164,19 +169,32 @@ const Voyage: React.FC<Props> = ({
             >
               {t("actions.clear")}
             </IconButton>
-            <IconButton
-              icon={faLocationDot}
-              variant="primary"
-              onClick={addVoyageLeg}
-            >
-              {t("actions.newRow")}
-            </IconButton>
+            {!voyageByMap && (
+              <IconButton
+                icon={faLocationDot}
+                variant="primary"
+                onClick={addVoyageLeg}
+              >
+                {t("actions.newRow")}
+              </IconButton>
+            )}
+            {voyageByMap && !editingVoyage && (
+              <IconButton
+                icon={faLocationDot}
+                variant="primary"
+                onClick={addVoyageLeg}
+              >
+                {t("actions.add")}
+              </IconButton>
+            )}
           </Flex>
         </FullWidth>
       )}
     </Grid>
   );
 };
+
+const VoyageGrid = styled(Grid)``;
 
 const Cell = styled.div`
   padding: 2px;
