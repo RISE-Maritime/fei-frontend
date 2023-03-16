@@ -3,12 +3,17 @@ import styled from "styled-components/macro";
 import { VoyageData, VoyageLeg } from "../types/calculationTypes";
 import Label from "../../../common/input/Label";
 import { Input } from "../../../common/input";
-import { Grid } from "../../../common/containers";
+import { Flex, Grid } from "../../../common/containers";
 import { useTranslation } from "react-i18next";
 import { Header } from "../../../common/text";
 import VoyageNoData from "./VoyageNoData";
 import { Icon } from "../../../common/components";
-import { faClose } from "@fortawesome/free-solid-svg-icons";
+import {
+  faBars,
+  faClose,
+  faLocationDot,
+} from "@fortawesome/free-solid-svg-icons";
+import { IconButton } from "../../../common/buttons";
 
 interface Props {
   setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;
@@ -19,6 +24,7 @@ interface Props {
   setVoyageSummary: (field: keyof VoyageData, value: number) => void;
   editingVoyage: boolean;
   setEditingVoyage: (editing: boolean) => void;
+  clearVoyageLegs: () => void;
 }
 
 const Voyage: React.FC<Props> = ({
@@ -30,6 +36,7 @@ const Voyage: React.FC<Props> = ({
   setVoyageSummary,
   editingVoyage,
   setEditingVoyage,
+  clearVoyageLegs,
 }) => {
   const { t } = useTranslation();
 
@@ -83,127 +90,90 @@ const Voyage: React.FC<Props> = ({
           }}
         />
       )}
-      {voyageInformation.length > 0 &&
-        voyageInformation.map((voyage, i) => (
-          <FullWidth>
-            <Grid columnsTemplate="1fr 1fr 1fr 30px" key={i}>
-              <Cell>
-                <Header type="h3">{t("calculationInput.voyage.length")}</Header>
-              </Cell>
-              <Cell>
-                <Header type="h3">{t("calculationInput.voyage.draft")}</Header>
-              </Cell>
-              <Cell>
-                <Header type="h3">{t("calculationInput.voyage.speed")}</Header>
-              </Cell>
-              <span></span>
+      {voyageInformation.length > 0 && (
+        <FullWidth>
+          <Grid columnsTemplate="1fr 1fr 1fr 30px">
+            <Cell>
+              <Header type="h3">{t("calculationInput.voyage.length")}</Header>
+            </Cell>
+            <Cell>
+              <Header type="h3">{t("calculationInput.voyage.draft")}</Header>
+            </Cell>
+            <Cell>
+              <Header type="h3">{t("calculationInput.voyage.speed")}</Header>
+            </Cell>
+            <span></span>
+            {voyageInformation.map((voyage, i) => (
+              <>
+                <VoyageInput
+                  disabled={editingVoyage}
+                  type="number"
+                  onChange={(e) =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      length: Number.parseFloat(e.target.value ?? "0") ?? 0,
+                    })
+                  }
+                  value={voyage.length ?? ""}
+                  unit="m"
+                />
 
-              <VoyageInput
-                disabled={editingVoyage}
-                type="number"
-                onChange={(e) =>
-                  setVoyageInformation(i, {
-                    ...voyage,
-                    length: Number.parseFloat(e.target.value ?? "0") ?? 0,
-                  })
-                }
-                value={voyage.length ?? ""}
-                unit="m"
-              />
+                <VoyageInput
+                  type="number"
+                  onChange={(e) =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      depth: Math.min(
+                        Number.parseFloat(e.target.value ?? "0") ?? 0,
+                        25
+                      ),
+                    })
+                  }
+                  value={voyage.depth ?? ""}
+                  unit="m"
+                />
 
-              <VoyageInput
-                type="number"
-                onChange={(e) =>
-                  setVoyageInformation(i, {
-                    ...voyage,
-                    depth: Math.min(
-                      Number.parseFloat(e.target.value ?? "0") ?? 0,
-                      25
-                    ),
-                  })
-                }
-                value={voyage.depth ?? ""}
-                unit="m"
-              />
+                <VoyageInput
+                  type="number"
+                  onChange={(e) =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      speed: Math.min(
+                        Number.parseFloat(e.target.value ?? "0") ?? 0,
+                        50
+                      ),
+                    })
+                  }
+                  value={voyage.speed ?? ""}
+                  unit="kn"
+                />
 
-              <VoyageInput
-                type="number"
-                onChange={(e) =>
-                  setVoyageInformation(i, {
-                    ...voyage,
-                    speed: Math.min(
-                      Number.parseFloat(e.target.value ?? "0") ?? 0,
-                      50
-                    ),
-                  })
-                }
-                value={voyage.speed ?? ""}
-                unit="kn"
-              />
-
-              <Icon icon={faClose} onClick={() => removeVoyageLeg(i)} />
-            </Grid>
-          </FullWidth>
-        ))}
-
-      {/* <Table>
-        <Header>Längd</Header>
-        <Header>Djupg.</Header>
-        <Header>Hast.</Header>
-        <Header></Header>
-        {voyageInformation.map((voyage, i) => (
-          <React.Fragment key={i}>
-            <Input
-              disabled={editingVoyage}
-              type="number"
-              onChange={(e) =>
-                setVoyageInformation(i, {
-                  ...voyage,
-                  length: Number.parseFloat(e.target.value ?? "0") ?? 0,
-                })
-              }
-              value={voyage.length ?? ""}
-              placeholder="nm"
-            />
-            <Input
-              type="number"
-              onChange={(e) =>
-                setVoyageInformation(i, {
-                  ...voyage,
-                  depth: Math.min(
-                    Number.parseFloat(e.target.value ?? "0") ?? 0,
-                    25
-                  ),
-                })
-              }
-              value={voyage.depth ?? ""}
-              placeholder="m"
-            />
-            <Input
-              type="number"
-              onChange={(e) =>
-                setVoyageInformation(i, {
-                  ...voyage,
-                  speed: Math.min(
-                    Number.parseFloat(e.target.value ?? "0") ?? 0,
-                    50
-                  ),
-                })
-              }
-              value={voyage.speed ?? ""}
-              placeholder="kn"
-            />
+                <Icon icon={faClose} onClick={() => removeVoyageLeg(i)} />
+              </>
+            ))}
+          </Grid>
+        </FullWidth>
+      )}
+      {voyageInformation.length > 0 && !editingVoyage && (
+        <FullWidth style={{ paddingTop: "20px" }}>
+          <Flex align="center" gap="16px" justify="flex-end">
             <IconButton
-              disabled={editingVoyage}
-              size="small"
-              onClick={() => removeVoyageLeg(i)}
+              icon={faBars}
+              variant="cancel"
+              onClick={clearVoyageLegs}
             >
-              <ClearIcon />
+              {t("actions.clear")}
             </IconButton>
-          </React.Fragment>
-        ))}
-      </Table>
-      {fabMenu} */}
+            <IconButton
+              icon={faLocationDot}
+              variant="primary"
+              onClick={addVoyageLeg}
+            >
+              {t("actions.newRow")}
+            </IconButton>
+          </Flex>
+        </FullWidth>
+      )}
     </Grid>
   );
 };

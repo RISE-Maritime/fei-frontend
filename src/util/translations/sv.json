@@ -2,7 +2,8 @@
   "actions": {
     "clear": "Rensa",
     "help": "Hjälp",
-    "start": "Starta"
+    "start": "Starta",
+    "newRow": "Ny rad"
   },
   "calculationInput": {
     "inputHours": "Fyll i timmar",

@@ -79,6 +79,10 @@ const useCalculation = () => {
     [setEdititingVoyage]
   );
 
+  const clearVoyageLegs = useCallback(() => {
+    setVoyageLegs([]);
+  }, []);
+
   return {
     onAddVoyageLeg,
     onSetVoyageInformation,
@@ -91,6 +95,7 @@ const useCalculation = () => {
     vesselInformation,
     onSetEdititingVoyage,
     editingVoyage,
+    clearVoyageLegs,
   };
 };
 

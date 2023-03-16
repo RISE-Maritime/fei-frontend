@@ -168,7 +168,7 @@ const theme: DefaultTheme = {
     },
     cancel: {
       ...buttons,
-      backgroundColor: palette.cyan,
+      backgroundColor: "#C30B34",
       backgroundColorHover: "#C30B34",
       text: {
         ...buttonText,

@@ -22,7 +22,10 @@ const CalculationInput = () => {
     onSetVoyageData,
     editingVoyage,
     onSetEdititingVoyage,
+    clearVoyageLegs,
   } = useContext(CalculationContext);
+
+  if (!isIndexActive(2)) return null;
 
   return (
     <Container>
@@ -47,6 +50,7 @@ const CalculationInput = () => {
           voyageSummary={voyageData}
           editingVoyage={editingVoyage}
           setEditingVoyage={onSetEdititingVoyage}
+          clearVoyageLegs={clearVoyageLegs}
         />
       </Tabs>
     </Container>
