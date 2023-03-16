@@ -26,13 +26,13 @@ const Unit = styled.span`
   bottom: 0;
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
-  background-color: ${({ theme }) => theme.colors.darkGrey};
+  background-color: ${({ theme }) => theme.colors.greyLightest};
   letter-spacing: ${({ theme }) => theme.text.input.letterSpacing};
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.text.input.color};
   border: ${({ theme }) => theme.text.input.border};
-  border-left: 2px solid ${({ theme }) => theme.colors.darkGrey};
+  border-left: 2px solid ${({ theme }) => theme.colors.greyLightest};
   box-sizing: border-box;
 `;
 
@@ -55,7 +55,7 @@ const StyledInput = styled.input<Props>`
     color: transparent;
   }
   &:disabled {
-    background-color: ${({ theme }) => theme.colors.darkGrey};
+    background-color: ${({ theme }) => theme.colors.greyLightest};
   }
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
