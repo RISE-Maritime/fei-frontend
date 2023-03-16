@@ -94,7 +94,7 @@ const Voyage: React.FC<Props> = ({
       )}
       {voyageInformation.length > 0 && (
         <FullWidth>
-          <VoyageGrid columnsTemplate="1fr 1fr 1fr 30px" gap="1px">
+          <VoyageGrid columnsTemplate="1fr 1fr 1fr 30px">
             <Cell>
               <Header type="h3">{t("calculationInput.voyage.length")}</Header>
             </Cell>
