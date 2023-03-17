@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   CalculationVessel,
   VoyageData,
@@ -24,6 +24,12 @@ const useCalculation = () => {
   const onAddVoyageLeg = useCallback((length?: number) => {
     setVoyageLegs((prev) => [...prev, { length }]);
   }, []);
+
+  useEffect(() => {
+    if (voyageLegs.length <= 0) {
+      setVoyageByMap(false);
+    }
+  }, [voyageLegs]);
 
   const onSetVoyageInformation = useCallback(
     (index: number, updated: Partial<VoyageLeg>) => {
@@ -77,14 +83,13 @@ const useCalculation = () => {
 
   const onSetEdititingVoyage = useCallback(
     (editing: boolean) => {
-      setVoyageByMap(editing);
+      if (editing) setVoyageByMap(editing);
       setEdititingVoyage(editing);
     },
     [setEdititingVoyage]
   );
 
   const clearVoyageLegs = useCallback(() => {
-    setVoyageByMap(false);
     setEdititingVoyage(false);
     setVoyageLegs([]);
   }, []);
