@@ -47,12 +47,10 @@ const SelectTrigger = styled(RadixSelect.Trigger)`
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
   border: ${({ theme }) => theme.text.input.border};
   background-color: transparent;
-  letter-spacing: ${({ theme }) => theme.text.input.letterSpacing};
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.text.input.color};
@@ -77,7 +75,6 @@ const SelectItem = styled(RadixSelect.Item)`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
   background-color: transparent;
-  letter-spacing: ${({ theme }) => theme.text.input.letterSpacing};
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.text.input.color};

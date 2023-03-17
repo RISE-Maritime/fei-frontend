@@ -35,7 +35,6 @@ const RadixLabelRoot = styled(RadixLabel.Root)`
   border: ${({ theme }) => theme.text.label.border};
   color: ${({ theme }) => theme.text.label.color};
   background-color: ${({ theme }) => theme.text.label.backgroundColor};
-  letter-spacing: ${({ theme }) => theme.text.label.letterSpacing};
   line-height: ${({ theme }) => theme.text.label.lineHeight};
 `;
 
