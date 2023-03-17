@@ -75,6 +75,8 @@ const CalculationResult: React.FC<Props> = () => {
 
 const CalculationContainer = styled(Flex)`
   padding: ${({ theme }) => theme.spacing.sm};
+  max-height: 85vh;
+  overflow-y: auto;
 `;
 
 const SectionContainer = styled(Flex)`
