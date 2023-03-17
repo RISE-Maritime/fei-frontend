@@ -7,6 +7,7 @@ import RiseLogo from "../../common/RiseLogo/RiseLogo";
 import Tabs from "../../common/components/Tabs";
 import Button from "../../common/buttons/Button";
 import { DialogClose } from "@radix-ui/react-dialog";
+import HeaderComponent from "../../common/text/Header";
 
 type Props = {};
 
@@ -31,69 +32,42 @@ const HelpDialog: React.FC<Props> = (props) => {
       <Tabs
         initialTab={0}
         headers={[
-          t("helpDialog.gettingStarted"),
-          t("helpDialog.disclaimer"),
+          t("helpDialog.gettingStarted.tabName"),
+          t("helpDialog.disclaimer.tabName"),
           t("helpDialog.contact"),
         ]}
       >
         <TabContentContainer>
-          <div>
-            GETTING STARTED Maecenas sed diam eget risus varius blandit sit amet
-            non magna. Donec ullamcorper nulla non metus auctor fringilla. Cras
-            justo odio, dapibus ac facilisis in, egestas eget quam. Vivamus
-            sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi
-            leo risus, porta ac consectetur ac, vestibulum at eros. Cras justo
-            odio, dapibus ac facilisis in, egestas eget quam. Nullam id dolor id
-            nibh ultricies vehicula ut id elit. Nullam id dolor id nibh
-            ultricies vehicula ut id elit. Maecenas faucibus mollis interdum.
-            Etiam porta sem malesuada magna mollis euismod. Cum sociis natoque
-            penatibus et magnis dis parturient montes, nascetur ridiculus mus.
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed
-            odio dui. Praesent commodo cursus magna, vel scelerisque nisl
-            consectetur et. Sed posuere consectetur est at lobortis. Maecenas
-            sed diam eget risus varius blandit sit amet non magna. Vivamus
-            sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.
-            Nullam quis risus eget urna mollis ornare vel eu leo.
-          </div>
+          <HeaderComponent type="h2">{t("helpDialog.gettingStarted.title")}</HeaderComponent>
+          <p>{t("helpDialog.gettingStarted.intro")}</p>
+          <ul>
+            <li>{t("helpDialog.gettingStarted.introItem1")}</li>
+            <li>{t("helpDialog.gettingStarted.introItem2")}</li>
+            <li>{t("helpDialog.gettingStarted.introItem3")}</li>
+            <li>{t("helpDialog.gettingStarted.introItem4")}</li>
+          </ul>
+          <p>{t("helpDialog.gettingStarted.purpose")}</p>
+          <ol>
+            <li>{t("helpDialog.gettingStarted.purposeItem1")}</li>
+            <li>{t("helpDialog.gettingStarted.purposeItem2")}</li>
+            <li>{t("helpDialog.gettingStarted.purposeItem3")}</li>
+          </ol>
+          <p>{t("helpDialog.gettingStarted.body")}</p>
+          <p>{t("helpDialog.gettingStarted.sign")}</p>
           <DialogClose asChild>
             <StyledButton variant="primary">{t("actions.start")}</StyledButton>
           </DialogClose>
         </TabContentContainer>
         <TabContentContainer>
-          DISCLAIMER Maecenas sed diam eget risus varius blandit sit amet non
-          magna. Donec ullamcorper nulla non metus auctor fringilla. Cras justo
-          odio, dapibus ac facilisis in, egestas eget quam. Vivamus sagittis
-          lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus,
-          porta ac consectetur ac, vestibulum at eros. Cras justo odio, dapibus
-          ac facilisis in, egestas eget quam. Nullam id dolor id nibh ultricies
-          vehicula ut id elit. Nullam id dolor id nibh ultricies vehicula ut id
-          elit. Maecenas faucibus mollis interdum. Etiam porta sem malesuada
-          magna mollis euismod. Cum sociis natoque penatibus et magnis dis
-          parturient montes, nascetur ridiculus mus. Lorem ipsum dolor sit amet,
-          consectetur adipiscing elit. Donec sed odio dui. Praesent commodo
-          cursus magna, vel scelerisque nisl consectetur et. Sed posuere
-          consectetur est at lobortis. Maecenas sed diam eget risus varius
-          blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet
-          rutrum faucibus dolor auctor. Nullam quis risus eget urna mollis
-          ornare vel eu leo.
+          <p>{t("helpDialog.disclaimer.paragraph1")}</p>
+          <p>{t("helpDialog.disclaimer.paragraph2")}</p>
+          <p>{t("helpDialog.disclaimer.paragraph3")}</p>
+          <p>{t("helpDialog.disclaimer.paragraph4")}</p>
+          <p>{t("helpDialog.disclaimer.paragraph5")}</p>
+          <p>{t("helpDialog.disclaimer.paragraph6")}</p>
         </TabContentContainer>
         <TabContentContainer>
-          CONTACT Maecenas sed diam eget risus varius blandit sit amet non
-          magna. Donec ullamcorper nulla non metus auctor fringilla. Cras justo
-          odio, dapibus ac facilisis in, egestas eget quam. Vivamus sagittis
-          lacus vel augue laoreet rutrum faucibus dolor auctor. Morbi leo risus,
-          porta ac consectetur ac, vestibulum at eros. Cras justo odio, dapibus
-          ac facilisis in, egestas eget quam. Nullam id dolor id nibh ultricies
-          vehicula ut id elit. Nullam id dolor id nibh ultricies vehicula ut id
-          elit. Maecenas faucibus mollis interdum. Etiam porta sem malesuada
-          magna mollis euismod. Cum sociis natoque penatibus et magnis dis
-          parturient montes, nascetur ridiculus mus. Lorem ipsum dolor sit amet,
-          consectetur adipiscing elit. Donec sed odio dui. Praesent commodo
-          cursus magna, vel scelerisque nisl consectetur et. Sed posuere
-          consectetur est at lobortis. Maecenas sed diam eget risus varius
-          blandit sit amet non magna. Vivamus sagittis lacus vel augue laoreet
-          rutrum faucibus dolor auctor. Nullam quis risus eget urna mollis
-          ornare vel eu leo.
+          CONTACT
         </TabContentContainer>
       </Tabs>
     </Dialog>
@@ -101,8 +75,12 @@ const HelpDialog: React.FC<Props> = (props) => {
 };
 
 const StyledButton = styled(Button)`
-  margin-top: ${({ theme }) => theme.spacing.md};
+  margin-top: ${({ theme }) => theme.spacing.default};
 `;
 
-const TabContentContainer = styled.div``;
+const TabContentContainer = styled.div`
+  margin-top: ${({ theme }) => theme.spacing.md};
+  line-height: ${({ theme }) => theme.text.primary.lineHeight};
+`;
+
 export default HelpDialog;

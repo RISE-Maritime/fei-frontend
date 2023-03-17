@@ -1,9 +1,8 @@
 import React from "react";
 import styled from "styled-components";
-import theme from "../../theme";
 import * as RadixCheckbox from "@radix-ui/react-checkbox";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
-import Icon from "./Icon";
+import Icon from "../components/Icon";
 import { Flex } from "../containers";
 import { SizeProp } from "@fortawesome/fontawesome-svg-core";
 
@@ -47,9 +46,8 @@ const CheckboxRoot = styled(RadixCheckbox.Root)`
   &[data-state="checked"] {
     background-color: #019ca6; // TODO: take from theme
   }
-  `;
-const CheckboxIndicator = styled(RadixCheckbox.Indicator)`
 `;
+const CheckboxIndicator = styled(RadixCheckbox.Indicator)``;
 const CheckboxLabel = styled.label`
   cursor: pointer;
 `;

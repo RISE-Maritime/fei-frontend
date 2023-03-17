@@ -10,7 +10,7 @@ declare module "styled-components" {
     backgroundColor?: Property.Background;
     fontFamily: Property.FontFamily;
     fontSize: Property.FontSize;
-    boldFontWeight: Property.FontWeight;
+    fontWeight?: Property.FontWeight
     lineHeight: Property.LineHeight;
     border?: Property.Border;
   }
@@ -29,15 +29,27 @@ declare module "styled-components" {
     colors: {
       black: Property.Color;
       white: Property.Color;
+      primary: Property.Color;
+      grey: Property.Color;
+      greyDark: Property.Color;
+      greyLight: Property.Color;
+      greyLightest: Property.Color;
       navbarBg: Property.Color;
       dividers: Property.Color;
-      primary: Property.Color;
+      borderGrey: Property.Color;
     };
     text: {
       primary: TextType;
       error: TextType;
       chip: TextType;
       tabHeaders: TextType;
+      label: TextType;
+      input: TextType;
+    };
+    headers: {
+      h1: TextType;
+      h2: TextType;
+      h3: TextType;
     };
     buttons: {
       primary: ButtonType;
@@ -46,7 +58,7 @@ declare module "styled-components" {
       text: ButtonType;
     };
     spacing: {
-      xxs: string,
+      xxs: string;
       xs: string;
       sm: string;
       default: string;

@@ -14,7 +14,7 @@ const Chip = styled.div<Props>`
   line-height: ${({ theme }) => theme.text.chip.lineHeight};
   padding: ${({ theme }) => `${theme.spacing.xs} ${theme.spacing.sm}`};
   font-weight: ${({ bold, theme }) =>
-    bold ? theme.text.chip.boldFontWeight : ""};
+    bold ? theme.text.chip.fontWeight : ""};
 `;
 
 export default Chip;

@@ -5,6 +5,7 @@ import { LanguageSelector } from "../../common/components";
 import RiseLogo from "../../common/RiseLogo/RiseLogo";
 import { Flex } from "../../common/containers";
 import HelpDialog from "./HelpDialog";
+import HeaderComponent from "../../common/text/Header";
 
 type Props = {};
 
@@ -15,7 +16,7 @@ const Header: React.FC<Props> = (props) => {
     <StyledHeader>
       <Flex align="center" gap="1.25rem">
         <RiseLogo />
-        <HeaderName>{t("general.projectName")}</HeaderName>
+        <HeaderComponent type="h1">{t("general.projectName")}</HeaderComponent>
       </Flex>
       <Flex align="center" gap="1.25rem">
         <HelpDialog />
@@ -25,17 +26,13 @@ const Header: React.FC<Props> = (props) => {
   );
 };
 
-const StyledHeader = styled.nav`
+const StyledHeader = styled.header`
   display: flex;
   align-items: center;
   justify-content: space-between;
   background-color: ${({ theme }) => theme.colors.navbarBg};
   color: ${({ theme }) => theme.colors.white};
   padding: 1.25rem;
-`;
-
-const HeaderName = styled.h4`
-  font-family: "Code pro";
 `;
 
 export default Header;

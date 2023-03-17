@@ -42,14 +42,17 @@ const TabsTrigger = styled(RadixTabs.Trigger)`
   background-color: transparent;
   font-size: ${({ theme }) => theme.text.tabHeaders.fontSize};
   color: ${({ theme }) => theme.text.tabHeaders.color};
-  letter-spacing: 0;
   padding: ${({ theme }) => theme.spacing.xs} 0;
+  cursor: pointer;
 
   &[data-state="active"] {
-    font-weight: 700;
+    font-weight: 600;
     color: ${({ theme }) => theme.colors.primary};
     border-bottom: 1px solid ${({ theme }) => theme.colors.primary};
   }
-  cursor: pointer;
+
+  :hover {
+    color: ${({ theme }) => theme.colors.primary};
+  }
 `;
 const TabsContent = styled(RadixTabs.Content)``;

@@ -1,8 +1,85 @@
 {
   "actions": {
+    "add": "",
     "clear": "",
+    "done": "",
     "help": "Help",
+    "newRow": "",
     "start": "Börja"
+  },
+  "calculationInput": {
+    "addInList": "",
+    "addOnMap": "",
+    "engineAge": {
+      "1984-2000": "1984-2000",
+      "after_2000": "Post 2000",
+      "before_1984": "Pre 1984"
+    },
+    "engineFuelTypes": {
+      "HFO": "",
+      "LNG": "",
+      "MDO": "",
+      "MeOH": ""
+    },
+    "engineType": {
+      "gas_turbine": "Gas turbin",
+      "HSD": "High-speed Diesel",
+      "LBSI": "LNG engins by Rolls-Royce/Bergen",
+      "LNG-Otto-MS": "Four-stroke, medium speed",
+      "MSD": "Medium-Speed Diesel",
+      "SSD": "Slow-Speed Diesel",
+      "steam_turbine": "Steam turbine"
+    },
+    "information": "Information",
+    "inputHours": "",
+    "noRoutes": "",
+    "propulsion": {
+      "age": "",
+      "count": "",
+      "fuelType": "",
+      "header": "",
+      "power": "",
+      "type": ""
+    },
+    "route": "Route",
+    "routeData": "",
+    "unitHours": "",
+    "vessel": {
+      "beam": "",
+      "doubleSided": "",
+      "draft": "",
+      "header": "Vessel information",
+      "length": "",
+      "size": "",
+      "speed": "",
+      "type": ""
+    },
+    "vesselType": {
+      "bulkcarrier": "",
+      "chemicaltanker": "",
+      "container": "",
+      "cruise": "",
+      "ferry-pax": "",
+      "ferry-ropax": "",
+      "generalcargo": "",
+      "liquifiedgastanker": "",
+      "miscellaneous-fishing": "",
+      "miscellaneous-other": "",
+      "offshore": "",
+      "oiltanker": "",
+      "otherliquidstanker": "",
+      "refrigeratedcargo": "",
+      "roro": "",
+      "service-other": "",
+      "service-tug": "",
+      "vehicle": "",
+      "yacht": ""
+    },
+    "voyage": {
+      "draft": "",
+      "length": "",
+      "speed": ""
+    }
   },
   "general": {
     "no": "",

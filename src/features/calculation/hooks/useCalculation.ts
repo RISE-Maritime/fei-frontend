@@ -6,23 +6,20 @@ import {
 } from "../types/calculationTypes";
 
 const useCalculation = () => {
-  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({
-    time_anchored: 0,
-    time_at_berth: 0,
-  });
+  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({});
   const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);
   const [vesselInformation, setVesselInformation] = useState<
     Partial<CalculationVessel>
   >({
-    propulsion_engine_type: "SSD",
-    propulsion_engine_fuel_type: "HFO",
-    propulsion_engine_age: "after_2000",
-    type: "bulk_carrier",
-    double_ended: false,
+    propulsion_engine_type: undefined,
+    propulsion_engine_fuel_type: undefined,
+    propulsion_engine_age: undefined,
+    type: undefined,
+    double_ended: undefined,
     number_of_propulsion_engines: 1,
   });
-  const [enabled, setEnabled] = useState(true);
   const [editingVoyage, setEdititingVoyage] = useState(false);
+  const [voyageByMap, setVoyageByMap] = useState(false);
 
   const onAddVoyageLeg = useCallback((length?: number) => {
     setVoyageLegs((prev) => [...prev, { length }]);
@@ -79,9 +76,18 @@ const useCalculation = () => {
   );
 
   const onSetEdititingVoyage = useCallback(
-    (editing: boolean) => setEdititingVoyage(editing),
+    (editing: boolean) => {
+      setVoyageByMap(true);
+      setEdititingVoyage(editing);
+    },
     [setEdititingVoyage]
   );
+
+  const clearVoyageLegs = useCallback(() => {
+    setVoyageByMap(false);
+    setEdititingVoyage(false);
+    setVoyageLegs([]);
+  }, []);
 
   return {
     onAddVoyageLeg,
@@ -93,10 +99,10 @@ const useCalculation = () => {
     voyageData,
     voyageLegs,
     vesselInformation,
-    enabled,
-    setEnabled,
     onSetEdititingVoyage,
     editingVoyage,
+    clearVoyageLegs,
+    voyageByMap,
   };
 };
 
