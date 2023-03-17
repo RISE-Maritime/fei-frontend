@@ -91,7 +91,7 @@ const InfoLabel = styled.span`
   background-color: ${({ theme }) => theme.text.input.backgroundColor};
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
-  color: ${({ theme }) => theme.text.input.color};
+  color: ${({ theme }) => theme.colors.greyDark};
 `;
 
 const InfoValue = styled.span``;

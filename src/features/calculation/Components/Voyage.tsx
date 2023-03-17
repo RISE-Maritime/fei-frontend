@@ -106,7 +106,7 @@ const Voyage: React.FC<Props> = ({
             </Cell>
             <span></span>
             {voyageInformation.map((voyage, i) => (
-              <>
+              <React.Fragment key={i}>
                 <VoyageInput
                   disabled={voyageByMap}
                   type="number"
@@ -154,7 +154,7 @@ const Voyage: React.FC<Props> = ({
                   <Icon icon={faClose} onClick={() => removeVoyageLeg(i)} />
                 )}
                 {voyageByMap && <span> </span>}
-              </>
+              </React.Fragment>
             ))}
           </VoyageGrid>
         </FullWidth>
@@ -182,7 +182,7 @@ const Voyage: React.FC<Props> = ({
               <IconButton
                 icon={faLocationDot}
                 variant="primary"
-                onClick={addVoyageLeg}
+                onClick={() => setEditingVoyage(true)}
               >
                 {t("actions.add")}
               </IconButton>
