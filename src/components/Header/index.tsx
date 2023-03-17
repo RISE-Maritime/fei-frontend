@@ -26,7 +26,7 @@ const Header: React.FC<Props> = (props) => {
   );
 };
 
-const StyledHeader = styled.nav`
+const StyledHeader = styled.header`
   display: flex;
   align-items: center;
   justify-content: space-between;

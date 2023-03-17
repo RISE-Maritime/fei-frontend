@@ -51,13 +51,14 @@ const palette = {
 const typography = {
   fontPrimary: "Lato",
   fontHeading: "CodePro-Bold",
-  bold: "600",
+  fontWeightBold: "600",
+  fontWeightNormal: "400",
   fontSizeXs: "0.75rem", // 12px
   fontSizeSm: "0.875rem", // 14px
   fontSizeDefault: "1rem", // 16px
   fontSizeM: "1.125rem", //18px
   fontSizeL: "1.5rem", //24px
-  lineHeightDefault: "1.357rem",
+  lineHeightDefault: "1.5rem",
 };
 
 const buttonText: TextType = {
@@ -65,7 +66,7 @@ const buttonText: TextType = {
   colorContrast: palette.black,
   fontFamily: typography.fontHeading,
   fontSize: typography.fontSizeDefault,
-  boldFontWeight: typography.bold,
+  fontWeight: typography.fontWeightBold,
   lineHeight: "1",
 };
 
@@ -76,7 +77,7 @@ const buttons = {
 };
 
 const text = {
-  boldFontWeight: typography.bold,
+  boldFontWeight: typography.fontWeightBold,
   fontFamily: typography.fontPrimary, //Could be removed in the future, as we set default font family on html in index.css
   fontSize: typography.fontSizeDefault,
   lineHeight: typography.lineHeightDefault,
@@ -109,7 +110,7 @@ const theme: DefaultTheme = {
     chip: {
       color: palette.black,
       colorContrast: palette.white,
-      boldFontWeight: typography.bold,
+      fontWeight: typography.fontWeightBold,
       backgroundColor: palette.white,
       fontFamily: typography.fontPrimary,
       fontSize: typography.fontSizeXs,
@@ -120,7 +121,7 @@ const theme: DefaultTheme = {
       ...text,
       color: "#828282",
       colorContrast: palette.black,
-      fontSize: "14px",
+      fontSize: typography.fontSizeSm,
     },
     label: {
       ...text,
@@ -142,23 +143,24 @@ const theme: DefaultTheme = {
       fontFamily: typography.fontHeading,
       fontSize: typography.fontSizeM,
       lineHeight: "1",
+      fontWeight: typography.fontWeightNormal,
     },
     h2: {
       ...text,
       color: palette.black,
       colorContrast: palette.white,
       fontFamily: typography.fontHeading,
-      fontSize: "18px",
-      lineHeight: "20px",
+      fontSize: typography.fontSizeM,
+      lineHeight: "1",
+      fontWeight: typography.fontWeightNormal,
     },
     h3: {
       ...text,
       color: palette.black,
       colorContrast: palette.white,
-      fontFamily: typography.fontPrimary,
+      fontFamily: typography.fontHeading,
       fontSize: typography.fontSizeDefault,
-      boldFontWeight: 700,
-      padding: "4px",
+      fontWeight: typography.fontWeightNormal,
     },
   },
   buttons: {
@@ -183,14 +185,14 @@ const theme: DefaultTheme = {
       border: `1px solid ${palette.borderGrey}`,
       boxShadow: "none",
       backgroundColor: palette.white,
-      backgroundColorHover: "#F0F0F0",
+      backgroundColorHover: palette.greyLightest,
       color: palette.black,
       text: {
         ...buttonText,
         color: palette.black,
         colorContrast: palette.white,
         fontFamily: typography.fontPrimary,
-        fontSize: "12px",
+        fontSize: typography.fontSizeXs,
       },
     },
     text: {
@@ -203,7 +205,7 @@ const theme: DefaultTheme = {
         ...text,
         color: palette.black,
         colorContrast: palette.white,
-        fontSize: "0.8rem",
+        fontSize: typography.fontSizeSm,
       },
     },
   },

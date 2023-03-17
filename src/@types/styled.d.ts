@@ -10,11 +10,9 @@ declare module "styled-components" {
     backgroundColor?: Property.Background;
     fontFamily: Property.FontFamily;
     fontSize: Property.FontSize;
-    boldFontWeight: Property.FontWeight;
+    fontWeight?: Property.FontWeight
     lineHeight: Property.LineHeight;
     border?: Property.Border;
-    letterSpacing?: Property.LetterSpacing;
-    padding?: Property.Padding;
   }
 
   interface ButtonType {
