@@ -1,3 +1,5 @@
+import { TFunction } from "i18next";
+
 export type Output = Array<{
   header: string | null;
   values: Array<{
@@ -8,7 +10,10 @@ export type Output = Array<{
   }>;
 }>;
 
-export const getGasHydrogenResult = (lastWsMessage: any) => {
+export const getGasHydrogenResult = (
+  lastWsMessage: any,
+  t: TFunction<"translation", undefined, "translation">
+) => {
   const outputGasHydrogen: Output = [
     {
       header: "Summering",
@@ -17,16 +22,18 @@ export const getGasHydrogenResult = (lastWsMessage: any) => {
           label: "Total vikt",
           value: lastWsMessage[0].total_weight_kg,
           unit: "kg",
+          decimals: 0,
         },
         {
           label: "Total volym",
           value: lastWsMessage[0].total_volume_m3,
           unit: "m³",
+          decimals: 1,
         },
         {
           label: "Ändring, djupgående",
           value: lastWsMessage[0].change_in_draft_m,
-          decimals: 3,
+          decimals: 1,
           unit: "m",
         },
       ],
@@ -46,18 +53,21 @@ export const getGasHydrogenResult = (lastWsMessage: any) => {
           value:
             lastWsMessage[0].details?.electrical_engines?.power_per_engine_kW,
           unit: "kW",
+          decimals: 0,
         },
         {
           label: "Volym per motor",
           value:
             lastWsMessage[0].details?.electrical_engines?.volume_per_engine_m3,
           unit: "m³",
+          decimals: 1,
         },
         {
           label: "Vikt per motor",
           value:
             lastWsMessage[0].details?.electrical_engines?.weight_per_engine_kg,
           unit: "kg",
+          decimals: 0,
         },
       ],
     },
@@ -74,6 +84,7 @@ export const getGasHydrogenResult = (lastWsMessage: any) => {
           label: "Volym",
           value: lastWsMessage[0].details?.fuel_cell_system?.volume_m3,
           unit: "m³",
+          decimals: 1,
         },
         {
           label: "Vikt",
@@ -90,16 +101,19 @@ export const getGasHydrogenResult = (lastWsMessage: any) => {
           label: "Kapacitet",
           value: lastWsMessage[0].details?.gas_tanks?.capacity_kg,
           unit: "kg",
+          decimals: 0,
         },
         {
           label: "Volym",
           value: lastWsMessage[0].details?.gas_tanks?.volume_m3,
           unit: "m³",
+          decimals: 1,
         },
         {
           label: "Vikt",
           value: lastWsMessage[0].details?.gas_tanks?.weight_kg,
           unit: "kg",
+          decimals: 0,
         },
       ],
     },
@@ -110,6 +124,7 @@ export const getGasHydrogenResult = (lastWsMessage: any) => {
           label: "Vikt",
           value: lastWsMessage[0].details?.hydrogen?.weight_kg,
           unit: "kg",
+          decimals: 0,
         },
       ],
     },
@@ -118,7 +133,10 @@ export const getGasHydrogenResult = (lastWsMessage: any) => {
   return outputGasHydrogen;
 };
 
-export const getBatteryResult = (lastWsMessage: any) => {
+export const getBatteryResult = (
+  lastWsMessage: any,
+  t: TFunction<"translation", undefined, "translation">
+) => {
   const outputBattery: Output = [
     {
       header: "Summering",
@@ -126,19 +144,19 @@ export const getBatteryResult = (lastWsMessage: any) => {
         {
           label: "Total vikt",
           value: lastWsMessage[1].total_weight_kg,
-          decimals: 3,
+          decimals: 0,
           unit: "kg",
         },
         {
           label: "Total volym",
           value: lastWsMessage[1].total_volume_m3,
-          decimals: 3,
+          decimals: 1,
           unit: "m³",
         },
         {
           label: "Ändring, djupgående",
           value: lastWsMessage[1].change_in_draft_m,
-          decimals: 3,
+          decimals: 1,
           unit: "m",
         },
       ],
@@ -157,21 +175,21 @@ export const getBatteryResult = (lastWsMessage: any) => {
           label: "Kraft per motor",
           value:
             lastWsMessage[1].details?.electrical_engines?.power_per_engine_kW,
-          decimals: 3,
+          decimals: 0,
           unit: "kW",
         },
         {
           label: "Volym per motor",
           value:
             lastWsMessage[1].details?.electrical_engines?.volume_per_engine_m3,
-          decimals: 3,
+          decimals: 1,
           unit: "m³",
         },
         {
           label: "Vikt per motor",
           value:
             lastWsMessage[1].details?.electrical_engines?.weight_per_engine_kg,
-          decimals: 3,
+          decimals: 0,
           unit: "kg",
         },
       ],
@@ -182,19 +200,19 @@ export const getBatteryResult = (lastWsMessage: any) => {
         {
           label: "Vikt",
           value: lastWsMessage[1].details?.battery_system?.weight_kg,
-          decimals: 3,
+          decimals: 0,
           unit: "kg",
         },
         {
           label: "Volym",
           value: lastWsMessage[1].details?.battery_system?.volume_m3,
-          decimals: 3,
+          decimals: 1,
           unit: "m³",
         },
         {
           label: "Kapacitet",
           value: lastWsMessage[1].details?.battery_system?.capacity_kWh,
-          decimals: 3,
+          decimals: 0,
           unit: "kWh",
         },
       ],

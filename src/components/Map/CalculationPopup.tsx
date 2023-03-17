@@ -1,4 +1,4 @@
-import styled from "@emotion/styled";
+import styled from "styled-components/macro";
 import { FormLabel, Input } from "@mui/material";
 import React, { memo } from "react";
 import { Popup } from "react-map-gl";
@@ -77,7 +77,7 @@ const CalculationPopup: React.FC<Props> = ({
   );
 };
 
-const InputContainer = styled("div")`
+const InputContainer = styled.div`
   display: flex;
   max-width: 100px;
 `;
