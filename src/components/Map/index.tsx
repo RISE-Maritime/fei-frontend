@@ -22,6 +22,7 @@ import useFilter from "../../features/infrastructure/useFilter"
 import useActiveFunctions from "../Sidemenu/useActiveFunctions"
 import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit"
 import styled from "styled-components/macro"
+import CalculationResult from "../../features/calculation/Components/CalculationResult"
 import useHeatmapLayer from "../../features/scenario/hooks/useHeatmapLayer"
 
 type VoyagePoint = {
@@ -246,6 +247,7 @@ export default function Map() {
         {isIndexActive(2) && voyageMarkers}
         {isIndexActive(2) && voyageLines}
         {isIndexActive(2) && voyagePoints.length > 1 && popups}
+        {/* <CalculationResult /> */}
       </MapGL>
       {editingVoyage && isIndexActive(2) && <VoyageMapEdit />}
     </>

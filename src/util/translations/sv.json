@@ -139,5 +139,25 @@
     "landcurrentelectricity": "Landström",
     "liquid": "Flytande",
     "liquidhydrogen": "Flytande väte"
+  },
+  "calculationResult": {
+    "hydrogen": "Vätgas",
+    "electricity": "El",
+    "summation": "Summering",
+    "totalWeight": "Total vikt dsfdsfs",
+    "totalVolume": "Total volym",
+    "draftChange": "Ändring djupgående",
+    "engineCount": "Antal motorer",
+    "powerPerEngine": "Installerad effekt",
+    "volumePerEngine": "Volym per motor",
+    "weightPerEngine": "Vikt per motor",
+    "power": "Installerad effekt",
+    "volume": "Volym",
+    "weight": "Vikt",
+    "capacity": "Kapacitet",
+    "electricalEngines": "Elektriska motorer",
+    "fuelcellSystem": "Bränslecell system",
+    "gastanks": "Gastankar",
+    "batterySystem": "Batterisystem"
   }
 }
