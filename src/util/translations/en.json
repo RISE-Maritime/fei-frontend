@@ -115,7 +115,7 @@
       "introItem4": "Submit tips and information about existing and/or planned hydrogen or electricity infrastructure investments for maritime applications in Sweden",
       "purpose": "The purpose of FEIM is threefold.",
       "purposeItem1": "To create a comprehensive societal picture of how electricity and hydrogen are already used today and potentially will be used in the future by the maritime industry. What does the demand look like, where is new infrastructure planned and what is already in place today?",
-      "purposeItem2": "Offer a platform to create discussion and scenario analyzes for the electrification/fossil independence of shipping through either battery, shore power connection or hydrogen use.",
+      "purposeItem2": "Offer a platform to create discussion and scenario analyses for the electrification/fossil independence of shipping through either battery, shore power connection or hydrogen use.",
       "purposeItem3": "Give support to the shipowner who is currently considering alternative propulsion (hydrogen or battery) in the form of a first indication of the powertrain dimensioning according to the fuel demand and operating pattern.",
       "body": "We hope you will get inspiration and useful insight from the map!",
       "sign": "/RISE"
@@ -132,9 +132,9 @@
     "results_other": "{{count}} results"
   },
   "sidemenu": {
-    "calculation": "",
-    "infrastructure": "",
-    "scenario": ""
+    "calculation": "Calculate powertrain",
+    "infrastructure": "Infrastructure map",
+    "scenario": "Scenario analysis"
   },
   "typesubtype": {
     "charging": "Charging",
