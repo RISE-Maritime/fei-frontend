@@ -34,10 +34,11 @@
     "inputHours": "Fyll i timmar",
     "noRoutes": "Inga avstånd angivna",
     "propulsion": {
+      "header": "Information huvudmaskin",
+
       "age": "Ålder på motor",
       "count": "Antal motorer",
       "fuelType": "Bränsletyp",
-      "header": "Framdrivningsmotor",
       "power": "Motorkraft",
       "type": "Motortyp"
     },
@@ -45,14 +46,18 @@
     "routeData": "Ruttdata",
     "unitHours": "h",
     "vessel": {
-      "beam": "Fartygsbredd",
-      "doubleSided": "Dubbelsidigt fartyg",
-      "draft": "Designat djupg.",
       "header": "Fartygsinformation",
-      "length": "Fartygslängd",
+      "type": "Fartygstyp",
       "size": "Fartygsstorlek",
-      "speed": "Designad hastighet",
-      "type": "Fartygstyp"
+      "sizeTooltip": "Fartygets bruttotonnage anges i den enhet som visas i fältet.",
+      "length": "Fartygslängd",
+      "lengthTooltip": "Längd över allt",
+      "beam": "Fartygsbredd",
+      "speed": "Desigfart",
+      "speedTooltip": "Den fart som fartyget är designat för att framföras i.",
+      "draft": "Designdjupgående",
+      "draftTooltip": "Djupgående enligt fartygsdesign.",
+      "doubleSided": "Dubbeländad" 
     },
     "vesselType": {
       "bulkcarrier": "Bulkfartyg",

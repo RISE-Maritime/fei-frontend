@@ -130,8 +130,9 @@ const theme: DefaultTheme = {
     },
     input: {
       ...text,
-      color: palette.grey,
+      color: palette.black,
       colorContrast: palette.white,
+      colorPlaceholder: palette.grey,
       border: `1px solid ${palette.borderGrey}`,
     },
   },
