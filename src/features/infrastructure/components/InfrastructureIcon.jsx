@@ -1,28 +1,59 @@
 import {
-  EvStation as IconElectricityCharging,
-  Power as IconElectricityLandCurrent,
-  Propane as IconPressurizedHydrogen,
-  AcUnit as IconLiquidHydrogen,
-  BatteryUnknown as IconUnknown,
-} from "@mui/icons-material"
+  faChargingStation as electricityCharging,
+  faPlug as electricityLandCurrent,
+  faAtom as pressurizedHydrogen,
+  faDroplet as liquidHydrogen,
+  faBell as iconUnknown,
+} from "@fortawesome/free-solid-svg-icons";
+import styled from "styled-components/macro";
+import { Icon } from "../../../common/components";
 
-export default function InfrastructureIcon({
-  type,
-  subtype,
-  className,
-  color,
-}) {
+export default function InfrastructureIcon({ type, subtype, selected }) {
   if (type === "electricity") {
     if (subtype === "charging")
-      return <IconElectricityCharging className={className} color={color} />
+      return (
+        <StyledIcon
+          selected={selected}
+          icon={electricityCharging}
+          color="white"
+        />
+      );
     if (subtype === "land current")
-      return <IconElectricityLandCurrent className={className} color={color} />
+      return (
+        <StyledIcon
+          selected={selected}
+          icon={electricityLandCurrent}
+          color="white"
+        />
+      );
   }
 
   if (subtype === "liquid")
-    return <IconLiquidHydrogen className={className} color={color} />
-  if (subtype === "compressed")
-    return <IconPressurizedHydrogen className={className} color={color} />
+    return (
+      <StyledIcon selected={selected} icon={liquidHydrogen} color="white" />
+    );
 
-  return <IconUnknown />
+  if (subtype === "compressed")
+    return (
+      <StyledIcon
+        selected={selected}
+        icon={pressurizedHydrogen}
+        color="white"
+      />
+    );
+
+  return <StyledIcon selected={selected} icon={iconUnknown} />;
 }
+
+const StyledIcon = styled(Icon)`
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  top: 0;
+  margin: auto;
+  padding-bottom: 5px;
+  height: ${({ selected, theme }) =>
+    selected ? theme.spacing.default : theme.spacing.sm};
+  color: #fff;
+`;

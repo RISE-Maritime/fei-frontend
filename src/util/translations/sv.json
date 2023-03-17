@@ -124,9 +124,9 @@
     "results_other": "{{count}} träffar"
   },
   "sidemenu": {
-    "calculation": "Räkna",
-    "infrastructure": "Infrastruktur",
-    "scenario": "Scenario"
+    "calculation": "Beräknad drivlina",
+    "infrastructure": "Infrastrukturkarta",
+    "scenario": "Scenarioanalys"
   },
   "typesubtype": {
     "charging": "Laddstation",
