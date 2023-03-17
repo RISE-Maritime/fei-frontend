@@ -235,9 +235,9 @@ export default function Map() {
       >
         <GeolocateControl position="top-right" />
         {pins}
-        {voyageMarkers}
-        {voyageLines}
-        {voyagePoints.length > 1 && popups}
+        {isIndexActive(2) && voyageMarkers}
+        {isIndexActive(2) && voyageLines}
+        {isIndexActive(2) && voyagePoints.length > 1 && popups}
       </MapGL>
       {editingVoyage && isIndexActive(2) && <VoyageMapEdit />}
     </>

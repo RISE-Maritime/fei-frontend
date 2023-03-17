@@ -7,12 +7,14 @@ import {
   VESSEL_TYPE,
 } from "../model/vesselInformation";
 import { CalculationVessel } from "../types/calculationTypes";
-import { Grid } from "../../../common/containers";
+import { Flex, Grid } from "../../../common/containers";
 import Label from "../../../common/input/Label";
 import { useTranslation } from "react-i18next";
 import { Checkbox, Input, RadioGroup, Select } from "../../../common/input";
 import styled from "styled-components/macro";
 import { Header } from "../../../common/text";
+import { Icon } from "../../../common/components";
+import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 
 interface Props {
   data: Partial<CalculationVessel>;
@@ -80,7 +82,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       <FullWidth>
         <Header type="h2">{t("calculationInput.vessel.header")}</Header>
       </FullWidth>
-      <Label label={t("calculationInput.vessel.type")}>
+
+      <Label tooltip="Hejsan svejsan" label={t("calculationInput.vessel.type")}>
         <Select
           items={VESSEL_TYPE.flatMap((category) =>
             category.types.flatMap((type) => ({
