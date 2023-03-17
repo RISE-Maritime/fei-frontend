@@ -1,25 +1,25 @@
 {
   "actions": {
-    "add": "",
-    "clear": "",
-    "done": "",
+    "add": "Add",
+    "clear": "Clear",
+    "done": "Done",
     "help": "Help",
-    "newRow": "",
-    "start": "Börja"
+    "newRow": "New row",
+    "start": "Start"
   },
   "calculationInput": {
-    "addInList": "",
-    "addOnMap": "",
+    "addInList": "Add in list",
+    "addOnMap": "Add on map",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Post 2000",
       "before_1984": "Pre 1984"
     },
     "engineFuelTypes": {
-      "HFO": "",
-      "LNG": "",
-      "MDO": "",
-      "MeOH": ""
+      "HFO": "Heavy Fuel Oil",
+      "LNG": "Liquid Natural Gas",
+      "MDO": "Marine Diesel Oil",
+      "MeOH": "Metanol"
     },
     "engineType": {
       "gas_turbine": "Gas turbin",
@@ -34,92 +34,100 @@
     "inputHours": "",
     "noRoutes": "",
     "propulsion": {
-      "age": "",
-      "count": "",
-      "fuelType": "",
-      "header": "",
-      "power": "",
-      "type": ""
+      "header": "Main Engine Information",
+      "type": "Engine type",
+      "count": "No. of engines",
+      "power": "Engine power",
+      "powerTooltip": "This power corresponds to the installed power per engine (main engine only).",
+      "age": "Engine age",
+      "fuelType": "Engine type"
     },
     "route": "Route",
-    "routeData": "",
-    "unitHours": "",
+    "routeData": "Route data",
+    "unitHours": "h",
     "vessel": {
-      "beam": "",
-      "doubleSided": "",
-      "draft": "",
       "header": "Vessel information",
-      "length": "",
-      "size": "",
-      "speed": "",
-      "type": ""
+      "type": "Vessel type",
+      "size": "Vessel size",
+      "sizeTooltip": "The vessel's gross tonnage shall be entered in the unit shown in the field.",
+      "length": "Vessel length",
+      "lengthTooltip": "Length over all",
+      "beam": "Vessel beam",
+      "speed": "Design speed",
+      "speedTooltip": "The speed at which the vessel is designed to operate.",
+      "draft": "Design draft",
+      "draftTooltip": "Draft according to ship design.",
+      "doubleSided": "Double ender"
     },
     "vesselType": {
-      "bulkcarrier": "",
-      "chemicaltanker": "",
-      "container": "",
-      "cruise": "",
-      "ferry-pax": "",
-      "ferry-ropax": "",
-      "generalcargo": "",
-      "liquifiedgastanker": "",
-      "miscellaneous-fishing": "",
-      "miscellaneous-other": "",
-      "offshore": "",
-      "oiltanker": "",
-      "otherliquidstanker": "",
-      "refrigeratedcargo": "",
-      "roro": "",
-      "service-other": "",
-      "service-tug": "",
-      "vehicle": "",
-      "yacht": ""
+      "bulkcarrier": "Bulk carrier",
+      "chemicaltanker": "Chemical tanker",
+      "container": "Container",
+      "cruise": "Cruise",
+      "ferry-pax": "Ferry pax",
+      "ferry-ropax": "Ferry Ro-pax",
+      "generalcargo": "General cargo",
+      "liquifiedgastanker": "Liquified gas tanker",
+      "miscellaneous-fishing": "Miscellaneous, fishing",
+      "miscellaneous-other": "Miscellaneous, other",
+      "offshore": "Offshore",
+      "oiltanker": "Oil tanker",
+      "otherliquidstanker": "Other liquids tanker",
+      "refrigeratedcargo": "Refrigerated cargo",
+      "roro": "RoRo",
+      "service-other": "Service, other",
+      "service-tug": "Tug",
+      "vehicle": "Vehicle",
+      "yacht": "Yacht"
     },
     "voyage": {
-      "draft": "",
-      "length": "",
-      "speed": ""
+      "draft": "Draft",
+      "length": "Distance",
+      "speed": "Speed"
     }
   },
   "general": {
-    "no": "",
+    "no": "No",
     "projectName": "Future energy investments for swedish coasts",
-    "yes": ""
+    "yes": "Yes"
   },
   "helpDialog": {
-    "contact": "Contact",
+    "contact":  {
+      "tabName": "Contact",
+      "body": "For questions about FEIM or more information about the project. Contact"
+    },
     "disclaimer": {
-      "paragraph1": "",
-      "paragraph2": "",
-      "paragraph3": "",
-      "paragraph4": "",
-      "paragraph5": "",
-      "paragraph6": "",
-      "tabName": ""
+      "tabName": "Acknowledgement",
+      "paragraph1": "This tool is created and operated by RISE Research Institute of Sweden. The purpose of the tool is to support maritime shipping's energy transition with a focus on electrification solutions and hydrogen use. This thematic focus does not mean that other alternative fuels are not considered equally important in the future fuel mix, but stems from a demand and a need for knowledge from the industry. It is also not excluded that other alternative fuels with associated infrastructure will be included in the FEIM map in the future.",
+      "paragraph2": "The data displayed in the function infrastructure map is based on data collected from the company/organization responsible for the infrastructure. RISE takes no responsibility for the information displayed under each infrastructure point and refers questions to the organization listed as responsible.",
+      "paragraph3": "In the scenario analysis function, the information is based on aggregated energy predictions based on AIS data. The energy calculations made in this function are in turn based on the IMO's (International Maritime Organization) Fourth Greenhouse Gas Study 2020.",
+      "paragraph4": "The function calculate powertrain is based, like the scenario function, on the IMO's (International Maritime Organization) Fourth Greenhouse Gas Study 2020. Further calculations regarding dimensioning of the powertrains and technical data for the components are produced based on results from previous research projects and available market information. What is important to keep in mind when using this function is that the result is based on several general assumptions and limitations regarding the structure of the powertrains - this is a must in order to be able to provide a service of this kind. This means that the result should be seen as a first indication of how the alternative powertrain might be dimensioned rather than a tailor-made solution.",
+      "paragraph5": "When submitting proposals for new data to the FEIM infrastructure map, the proposed information needs to be reviewed before publication. This means that some waiting time may occur before the information becomes visible on the website.",
+      "paragraph6": "The tool was created within the framework of the research project \"Future hydrogen and electricity infrastructure along Sweden's coasts\" in 2022-2023. This project was financed by the Swedish Energy Agency and carried out in collaboration with Blueflow Energy Management AB and Skärgårdsredarna."
     },
     "gettingStarted": {
-      "body": "",
-      "intro": "",
-      "introItem1": "",
-      "introItem2": "",
-      "introItem3": "",
-      "introItem4": "",
-      "purpose": "",
-      "purposeItem1": "",
-      "purposeItem2": "",
-      "purposeItem3": "",
-      "sign": "",
-      "tabName": "",
-      "title": ""
+      "tabName": "Getting started",
+      "title": "Welcome to the FEIM map!",
+      "intro": "This FEIM map is an online, interactive mapping tool with the purpose of visualizing how hydrogen and electricity infrastructure are used today, are planned to be used and how it potentially can affect the energy use from maritime applications along Sweden's coasts. In the map, you as a user can do the following:",
+      "introItem1": "Get information about existing or planned hydrogen or electricity infrastructure investments linked to maritime applications",
+      "introItem2":  "Create scenario analyses based on real AIS data from ships that operates along Sweden's coasts",
+      "introItem3": "Get an initial estimate on the design of an alternative powertrain (based on battery or hydrogen operation) given your specific vessel data and route choice",
+      "introItem4": "Submit tips and information about existing and/or planned hydrogen or electricity infrastructure investments for maritime applications in Sweden",
+      "purpose": "The purpose of FEIM is threefold.",
+      "purposeItem1": "To create a comprehensive societal picture of how electricity and hydrogen are already used today and potentially will be used in the future by the maritime industry. What does the demand look like, where is new infrastructure planned and what is already in place today?",
+      "purposeItem2": "Offer a platform to create discussion and scenario analyzes for the electrification/fossil independence of shipping through either battery, shore power connection or hydrogen use.",
+      "purposeItem3": "Give support to the shipowner who is currently considering alternative propulsion (hydrogen or battery) in the form of a first indication of the powertrain dimensioning according to the fuel demand and operating pattern.",
+      "body": "We hope you will get inspiration and useful insight from the map!",
+      "sign": "/RISE"
     }
   },
   "infrastructure": {
-    "capacity": "",
-    "operational": "",
-    "operationalFrom": ""
+    "capacity": "Capacity",
+    "operational": "Operational",
+    "operationalFrom": "Operational from"
   },
   "search": {
-    "filter": "",
+    "filter": "Filter",
     "results_one": "{{count}} result",
     "results_other": "{{count}} results"
   },
@@ -129,15 +137,15 @@
     "scenario": ""
   },
   "typesubtype": {
-    "charging": "",
+    "charging": "Charging",
     "chargingelectricity": "Charging station",
-    "compressed": "",
+    "compressed": "Compressed",
     "compressedhydrogen": "Compressed hydrogen",
-    "electricity": "",
-    "hydrogen": "",
-    "landcurrent": "",
+    "electricity": "Electricity",
+    "hydrogen": "Hydrogen",
+    "landcurrent": "Land current",
     "landcurrentelectricity": "Land current",
-    "liquid": "",
+    "liquid": "Liquid",
     "liquidhydrogen": "Liquid hydrogen"
   }
 }

@@ -35,12 +35,12 @@
     "noRoutes": "Inga avstånd angivna",
     "propulsion": {
       "header": "Information huvudmaskin",
-
-      "age": "Ålder på motor",
+      "type": "Typ av motor",
       "count": "Antal motorer",
-      "fuelType": "Bränsletyp",
-      "power": "Motorkraft",
-      "type": "Motortyp"
+      "power": "Motoreffekt",
+      "powerTooltip": "Denna effekt motsvarar den installerade effekten per motor (enbart huvudmaskin).",
+      "age": "Ålder på motor",
+      "fuelType": "Bränsletyp"
     },
     "route": "Rutt",
     "routeData": "Ruttdata",
@@ -92,7 +92,10 @@
     "yes": "Ja"
   },
   "helpDialog": {
-    "contact": "Kontakt",
+    "contact":  {
+      "tabName": "Kontakt",
+      "body": "Vid frågor om FEIM eller mer information om projektet. Kontakta"
+    },
     "disclaimer": {
       "tabName": "Att tänka på",
       "paragraph1": "Detta verktyg är skapat och driftas av RISE Research Institute of Sweden. Syftet med verktyget är att utgöra ett stöd försjöfartens energiomställning med fokus på elektrifieringslösningar och vätgasanvändning. Denna inriktning innebär inte att andra alternativ bränslen inte anses vara lika viktiga i framtidens bränslemix utan kommer av en efterfrågan och ett kunskapsbehov från industrin. Det är heller inte uteslutet att andra alternativa bränslen med tillhörande infrastruktur kommer inkluderas i verktyget i framtiden.",

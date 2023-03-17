@@ -34,7 +34,7 @@ const HelpDialog: React.FC<Props> = (props) => {
         headers={[
           t("helpDialog.gettingStarted.tabName"),
           t("helpDialog.disclaimer.tabName"),
-          t("helpDialog.contact"),
+          t("helpDialog.contact.tabName"),
         ]}
       >
         <TabContentContainer>
@@ -67,7 +67,7 @@ const HelpDialog: React.FC<Props> = (props) => {
           <p>{t("helpDialog.disclaimer.paragraph6")}</p>
         </TabContentContainer>
         <TabContentContainer>
-          CONTACT
+        <p>{t("helpDialog.contact.body")}</p>
         </TabContentContainer>
       </Tabs>
     </Dialog>
