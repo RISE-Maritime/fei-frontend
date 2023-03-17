@@ -11,6 +11,12 @@
   font-display: swap;
 }
 
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
 html {
   font-family: "Lato", "Helvetica Neue", "Helvetica", sans-serif;
 }
