@@ -10,6 +10,8 @@ import Tabs from "../../../common/components/Tabs";
 import { Header } from "../../../common/text";
 import { useTranslation } from "react-i18next";
 import { Flex } from "../../../common/containers";
+import { Icon, Tooltip } from "../../../common/components";
+import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 
 interface Props {}
 
@@ -40,7 +42,7 @@ const CalculationResult: React.FC<Props> = () => {
       <Tabs initialTab={0} headers={["Hydrogen", "Electricity"]}>
         <Flex column>
           {outputGasHydrogen.map((output) => (
-            <SectionContainer column>
+            <SectionContainer key={output.header} column>
               <Header type="h3">{output.header}</Header>
               {output.values.map(({ label, value, decimals, unit }) => (
                 <InfoDisplay
@@ -48,6 +50,7 @@ const CalculationResult: React.FC<Props> = () => {
                   value={value}
                   decimals={decimals}
                   unit={unit}
+                  tooltip="fdsfs"
                 />
               ))}
             </SectionContainer>
@@ -63,6 +66,7 @@ const CalculationResult: React.FC<Props> = () => {
                   value={value}
                   decimals={decimals}
                   unit={unit}
+                  tooltip="fsfdsvfd"
                 />
               ))}
             </SectionContainer>
@@ -92,12 +96,14 @@ const InfoLabel = styled.span`
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.colors.greyDark};
+  position: relative;
 `;
 
 const InfoValue = styled.span``;
 
 const InfoContainer = styled(Flex)`
   border-bottom: 1px solid ${({ theme }) => theme.colors.borderGrey};
+  position: relative;
 `;
 
 const InfoDisplay: React.FC<{
@@ -105,16 +111,35 @@ const InfoDisplay: React.FC<{
   value: number;
   unit?: string;
   decimals?: number;
+  tooltip: string;
   color?: "success" | "warning";
-}> = ({ label, value, unit, decimals = 3 }) => {
+}> = ({ label, value, unit, decimals = 3, tooltip }) => {
   return (
     <InfoContainer align="center" justify="space-between">
-      <InfoLabel>{label}</InfoLabel>
+      <InfoLabel>
+        {label}
+        <TooltipWrapper>
+          <Tooltip tooltip={tooltip}>
+            <StyledIcon icon={faQuestionCircle} size="xs" />
+          </Tooltip>
+        </TooltipWrapper>
+      </InfoLabel>
+
       <InfoValue>
         {value?.toFixed(decimals)} {unit}
       </InfoValue>
     </InfoContainer>
   );
 };
+
+const TooltipWrapper = styled.span`
+  position: absolute;
+  top: 4px;
+  right: -0.5rem;
+`;
+
+const StyledIcon = styled(Icon)`
+  color: ${({ theme }) => theme.colors.greyDark};
+`;
 
 export default CalculationResult;
