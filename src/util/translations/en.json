@@ -1,5 +1,6 @@
 {
   "actions": {
+    "clear": "",
     "help": "Help",
     "start": "Börja"
   },
@@ -11,19 +12,12 @@
   "helpDialog": {
     "contact": "Contact",
     "disclaimer": "Disclaimer",
-    "gettingStarted": "Getting started",
-    "title": "Welcome to SOMETHING"
+    "gettingStarted": "Getting started"
   },
   "infrastructure": {
     "capacity": "",
     "operational": "",
     "operationalFrom": ""
-  },
-  "mainPanel": {
-    "actions": {
-      "count": "Calculate"
-    },
-    "header": ""
   },
   "search": {
     "filter": "",
@@ -36,9 +30,15 @@
     "scenario": ""
   },
   "typesubtype": {
+    "charging": "",
     "chargingelectricity": "Charging station",
+    "compressed": "",
     "compressedhydrogen": "Compressed hydrogen",
+    "electricity": "",
+    "hydrogen": "",
+    "landcurrent": "",
     "landcurrentelectricity": "Land current",
+    "liquid": "",
     "liquidhydrogen": "Liquid hydrogen"
   }
 }
