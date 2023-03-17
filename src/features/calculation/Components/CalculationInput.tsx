@@ -26,8 +26,6 @@ const CalculationInput = () => {
     voyageByMap,
   } = useContext(CalculationContext);
 
-  if (!isIndexActive(2)) return null;
-
   return (
     <Container>
       <Tabs

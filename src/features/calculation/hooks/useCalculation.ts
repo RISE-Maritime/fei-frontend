@@ -77,7 +77,7 @@ const useCalculation = () => {
 
   const onSetEdititingVoyage = useCallback(
     (editing: boolean) => {
-      setVoyageByMap(true);
+      setVoyageByMap(editing);
       setEdititingVoyage(editing);
     },
     [setEdititingVoyage]

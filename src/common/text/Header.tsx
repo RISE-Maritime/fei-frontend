@@ -16,12 +16,13 @@ const Header: React.FC<Props> = (props) => {
 };
 
 const StyledHeader = styled.h1<{ type: keyof typeof theme.headers }>`
-  margin: 0 ;
+  margin: 0;
   font-family: ${({ theme, type }) => theme.headers[type].fontFamily};
   font-size: ${({ theme, type }) => theme.headers[type].fontSize};
   font-weight: ${({ theme, type }) => theme.headers[type].fontWeight};
   line-height: ${({ theme, type }) => theme.headers[type].lineHeight};
   color: ${({ theme, type }) => theme.headers[type].color};
+  padding-bottom: ${({ theme }) => theme.spacing.sm};
 `;
 
 export default Header;

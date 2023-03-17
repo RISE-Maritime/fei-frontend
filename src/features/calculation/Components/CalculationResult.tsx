@@ -1,82 +1,102 @@
 import React, { useContext } from "react";
-import { Card, Paper, Stack, styled, Typography } from "@mui/material";
+import styled from "styled-components/macro";
 import { CalculationContext } from "../contexts/CalculationHandler";
 import {
   getBatteryResult,
   getGasHydrogenResult,
 } from "../utils/getCalculationResultData";
+import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions";
+import Tabs from "../../../common/components/Tabs";
+import { Header } from "../../../common/text";
+import { useTranslation } from "react-i18next";
+import { Flex } from "../../../common/containers";
 
 interface Props {}
 
 const CalculationResult: React.FC<Props> = () => {
   const { lastMessage } = useContext(CalculationContext);
+  const { isIndexActive } = useActiveFunctions();
+  const { t } = useTranslation();
 
   if (lastMessage != null && lastMessage.errors != null) {
     return (
-      <Container>
+      <div>
         {lastMessage.errors.map((error: string, i: number) => (
-          <Typography key={i} sx={{ textAlign: "center" }}>
-            {error}
-          </Typography>
+          <span key={i}>{error}</span>
         ))}
-      </Container>
+      </div>
     );
   }
 
-  if (!lastMessage || !lastMessage[0] || !lastMessage[1]) return null;
+  if (!lastMessage || !lastMessage[0] || !lastMessage[1] || !isIndexActive(2))
+    return null;
 
-  const outputGasHydrogen = getGasHydrogenResult(lastMessage);
-  const outputBattery = getBatteryResult(lastMessage);
+  const outputGasHydrogen = getGasHydrogenResult(lastMessage, t);
+  const outputBattery = getBatteryResult(lastMessage, t);
 
   return (
-    <Container>
-      <Stack>
-        <CalculationCard>
-          <CardHeader variant="h5">Gas/Vätgas-system</CardHeader>
-          {outputGasHydrogen.map((o) => (
-            <React.Fragment key={o.header}>
-              <CalculationSectionCard>
-                {o.header && <InfoHeader>{o.header}</InfoHeader>}
-                <InfoContainer>
-                  {o.values.map((value) => (
-                    <InfoDisplay
-                      key={value.label}
-                      label={value.label}
-                      value={value.value}
-                      unit={value.unit}
-                      decimals={value.decimals}
-                    />
-                  ))}
-                </InfoContainer>
-              </CalculationSectionCard>
-            </React.Fragment>
+    <CalculationContainer column>
+      <StyledHeader type="h2">{t("sidemenu.calculation")}</StyledHeader>
+      <Tabs initialTab={0} headers={["Hydrogen", "Electricity"]}>
+        <Flex column>
+          {outputGasHydrogen.map((output) => (
+            <SectionContainer column>
+              <Header type="h3">{output.header}</Header>
+              {output.values.map(({ label, value, decimals, unit }) => (
+                <InfoDisplay
+                  label={label}
+                  value={value}
+                  decimals={decimals}
+                  unit={unit}
+                />
+              ))}
+            </SectionContainer>
           ))}
-        </CalculationCard>
-        <CalculationCard>
-          <CardHeader variant="h5">Batterisystem</CardHeader>
-          {outputBattery.map((o) => (
-            <React.Fragment key={o.header}>
-              <CalculationSectionCard>
-                {o.header && <InfoHeader>{o.header}</InfoHeader>}
-                <InfoContainer>
-                  {o.values.map((value) => (
-                    <InfoDisplay
-                      key={value.label}
-                      label={value.label}
-                      value={value.value}
-                      unit={value.unit}
-                      decimals={value.decimals}
-                    />
-                  ))}
-                </InfoContainer>
-              </CalculationSectionCard>
-            </React.Fragment>
+        </Flex>
+        <Flex column>
+          {outputBattery.map((output) => (
+            <SectionContainer column>
+              <Header type="h3">{output.header}</Header>
+              {output.values.map(({ label, value, decimals, unit }) => (
+                <InfoDisplay
+                  label={label}
+                  value={value}
+                  decimals={decimals}
+                  unit={unit}
+                />
+              ))}
+            </SectionContainer>
           ))}
-        </CalculationCard>
-      </Stack>
-    </Container>
+        </Flex>
+      </Tabs>
+    </CalculationContainer>
   );
 };
+
+const CalculationContainer = styled(Flex)`
+  padding: ${({ theme }) => theme.spacing.sm};
+`;
+
+const SectionContainer = styled(Flex)`
+  padding-bottom: ${({ theme }) => theme.spacing.sm};
+`;
+
+const StyledHeader = styled(Header)``;
+
+const InfoLabel = styled.span`
+  font-family: ${({ theme }) => theme.text.input.fontFamily};
+  font-size: ${({ theme }) => theme.text.input.fontSize};
+  background-color: ${({ theme }) => theme.text.input.backgroundColor};
+  line-height: ${({ theme }) => theme.text.input.lineHeight};
+  padding: ${({ theme }) => theme.spacing.xs};
+  color: ${({ theme }) => theme.text.input.color};
+`;
+
+const InfoValue = styled.span``;
+
+const InfoContainer = styled(Flex)`
+  border-bottom: 1px solid ${({ theme }) => theme.colors.borderGrey};
+`;
 
 const InfoDisplay: React.FC<{
   label: string;
@@ -86,51 +106,13 @@ const InfoDisplay: React.FC<{
   color?: "success" | "warning";
 }> = ({ label, value, unit, decimals = 3 }) => {
   return (
-    <div>
-      <Typography sx={{ fontWeight: 600 }} variant="caption">
-        {label}
-      </Typography>
-      <Typography sx={{ fontSize: "14px" }}>
+    <InfoContainer align="center" justify="space-between">
+      <InfoLabel>{label}</InfoLabel>
+      <InfoValue>
         {value?.toFixed(decimals)} {unit}
-      </Typography>
-    </div>
+      </InfoValue>
+    </InfoContainer>
   );
 };
-
-const Container = styled(Paper)`
-  position: relative;
-  padding: 20px;
-  max-height: calc(100vh - 65px);
-`;
-
-const CalculationSectionCard = styled("div")`
-  margin: 5px 0px;
-  padding: 5px;
-`;
-
-const InfoHeader = styled("h6")`
-  font-weight: 400;
-  font-size: 16px;
-  margin: 0 0;
-  margin-bottom: 4px;
-`;
-
-const InfoContainer = styled("div")`
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 60px;
-  row-gap: 5px;
-`;
-
-const CalculationCard = styled(Card)`
-  margin: 10px 0px;
-  padding: 5px 10px;
-`;
-
-const CardHeader = styled(Typography)`
-  padding: 4px 5px;
-`;
 
 export default CalculationResult;
