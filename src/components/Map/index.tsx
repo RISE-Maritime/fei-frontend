@@ -61,10 +61,12 @@ export default function Map() {
   }, [selectedInstallation, map])
 
   useEffect(() => {
-    map?.getMap().removeLayer(heatmapLayer.id)
+    if (map?.getMap().getLayer(heatmapLayer.id)) {
+      map?.getMap().removeLayer(heatmapLayer.id)
+    }
 
     if (showScenario) {
-      map?.getMap().addLayer(heatmapLayer)
+      setTimeout(() => map?.getMap().addLayer(heatmapLayer), 1)
     }
   }, [map, showScenario, heatmapLayer])
 

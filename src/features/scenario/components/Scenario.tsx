@@ -28,4 +28,6 @@ export default function Scenario({}) {
   )
 }
 
-const Container = styled.section``
+const Container = styled.section`
+  margin: 1em 0;
+`

@@ -81,6 +81,25 @@
       "speed": ""
     }
   },
+  "calculationResult": {
+    "batterySystem": "",
+    "capacity": "",
+    "draftChange": "",
+    "electricalEngines": "",
+    "engineCount": "",
+    "fuelcellSystem": "",
+    "gastanks": "",
+    "hydrogen": "",
+    "power": "",
+    "powerPerEngine": "",
+    "summation": "",
+    "totalVolume": "",
+    "totalWeight": "",
+    "volume": "",
+    "volumePerEngine": "",
+    "weight": "",
+    "weightPerEngine": ""
+  },
   "general": {
     "no": "",
     "projectName": "Future energy investments for swedish coasts",

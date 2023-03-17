@@ -2,13 +2,15 @@ import { useCallback, useEffect } from "react"
 import { useSearchParams } from "react-router-dom"
 import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions"
 
+const DEFAULT_SCENARIO = "accSpeed"
+
 export default function useSelectScenario() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { isIndexActive } = useActiveFunctions()
   const isScenarioActive = isIndexActive(1)
 
   const getSelectedScenario = useCallback(
-    () => searchParams.get("scenario"),
+    () => searchParams.get("scenario") || DEFAULT_SCENARIO,
     [searchParams]
   )
 
@@ -24,7 +26,7 @@ export default function useSelectScenario() {
 
   useEffect(() => {
     if (isScenarioActive && getSelectedScenario() == null) {
-      selectScenario("accSpeed")
+      selectScenario(DEFAULT_SCENARIO)
     }
   }, [isScenarioActive, selectScenario, getSelectedScenario])
 

@@ -4,6 +4,7 @@ import dummy from "./dummy.json"
 export type Entry = {
   accSpeed: number
   hexIds: string[]
+  [key: string]: number | string[]
 }
 
 export default function useScenarioData() {
