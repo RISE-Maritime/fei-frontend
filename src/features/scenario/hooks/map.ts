@@ -3,11 +3,11 @@ import { MapboxLayer } from "@deck.gl/mapbox/typed"
 import hexRgb from "hex-rgb"
 import useScenarioData, { Entry } from "./useScenarioData"
 import useSelectScenario from "./useSelectScenario"
-import { useMemo, useRef } from "react"
+import { useMemo } from "react"
 
 const MAX_ALPHA = 200
 
-export default function useHeatmapLayer() {
+export const useHeatmapLayer = () => {
   const { data } = useScenarioData()
   const { getSelectedScenario } = useSelectScenario()
   const selectedScenario = getSelectedScenario()

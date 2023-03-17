@@ -3,6 +3,7 @@ import dummy from "./dummy.json"
 
 export type Entry = {
   accSpeed: number
+  emissions: number
   hexIds: string[]
   [key: string]: number | string[]
 }
@@ -14,7 +15,14 @@ export default function useScenarioData() {
   }>({ data: [], isLoading: true })
 
   useEffect(() => {
-    setTimeout(() => setState({ data: dummy, isLoading: false }), 2000)
+    setTimeout(
+      () =>
+        setState({
+          data: dummy.map(e => ({ ...e, emissions: Math.random() * 10000 })),
+          isLoading: false,
+        }),
+      2000
+    )
   }, [])
 
   return { data, isLoading }

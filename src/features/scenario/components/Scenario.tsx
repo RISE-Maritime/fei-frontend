@@ -1,17 +1,17 @@
 import styled from "styled-components"
 import useScenarioData from "../hooks/useScenarioData"
-import { Flex } from "../../../common/containers"
 import { RadioGroup } from "../../../common/input"
 import useSelectScenario from "../hooks/useSelectScenario"
 
 export default function Scenario({}) {
   const { data, isLoading } = useScenarioData()
-
   const { getSelectedScenario, selectScenario } = useSelectScenario()
 
-  /*const accValue = data.reduce((acc, entry) => {
-
-  }, 0)*/
+  const accValue =
+    data.reduce(
+      (acc, entry) => acc + (entry[getSelectedScenario()] as number),
+      0
+    ) || 0
   return (
     <Container>
       <RadioGroup
@@ -23,7 +23,12 @@ export default function Scenario({}) {
         ]}
       />
       {isLoading && <p>Laddar...</p>}
-      {!isLoading && <p></p>}
+      {!isLoading && (
+        <p>
+          <b>Totalt: </b>
+          {accValue}
+        </p>
+      )}
     </Container>
   )
 }

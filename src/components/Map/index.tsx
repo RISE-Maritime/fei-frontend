@@ -22,8 +22,8 @@ import useFilter from "../../features/infrastructure/useFilter"
 import useActiveFunctions from "../Sidemenu/useActiveFunctions"
 import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit"
 import styled from "styled-components/macro"
-import CalculationResult from "../../features/calculation/Components/CalculationResult"
-import useHeatmapLayer from "../../features/scenario/hooks/useHeatmapLayer"
+import { useHeatmapLayer } from "../../features/scenario/hooks/map"
+import HexTooltip from "../../features/scenario/components/HexTooltip"
 
 type VoyagePoint = {
   key: string
@@ -40,6 +40,12 @@ export default function Map() {
   const { isIndexActive } = useActiveFunctions()
   const showScenario = isIndexActive(1)
   const heatmapLayer = useHeatmapLayer()
+  const [mouseCoordinates, setMouseCoordinates] = useState<{
+    lat: number
+    lon: number
+    x: number
+    y: number
+  }>({ lat: 0, lon: 0, x: 0, y: 0 })
 
   const {
     onAddVoyageLeg,
@@ -243,7 +249,16 @@ export default function Map() {
           pitch: 0,
         }}
         onClick={addVoyagePoint}
+        onMouseMove={e =>
+          setMouseCoordinates({
+            lat: e.lngLat.lat,
+            lon: e.lngLat.lng,
+            x: e.point.x,
+            y: e.point.y,
+          })
+        }
       >
+        <HexTooltip {...mouseCoordinates} />
         <GeolocateControl position="top-right" />
         {pins}
         {isIndexActive(2) && voyageMarkers}
