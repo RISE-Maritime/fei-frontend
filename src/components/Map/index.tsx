@@ -22,7 +22,7 @@ import useFilter from "../../features/infrastructure/useFilter"
 import useActiveFunctions from "../Sidemenu/useActiveFunctions"
 import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit"
 import styled from "styled-components/macro"
-import heatmapLayer from "../../features/scenario/layers/heatmapLayer"
+import useHeatmapLayer from "../../features/scenario/hooks/useHeatmapLayer"
 
 type VoyagePoint = {
   key: string
@@ -37,6 +37,8 @@ export default function Map() {
   const { isFilterActive, isAnyFilterActive } = useFilter()
   const { map } = useMap()
   const { isIndexActive } = useActiveFunctions()
+  const showScenario = isIndexActive(1)
+  const heatmapLayer = useHeatmapLayer()
 
   const {
     onAddVoyageLeg,
@@ -58,10 +60,12 @@ export default function Map() {
   }, [selectedInstallation, map])
 
   useEffect(() => {
-    map?.getMap().on("load", () => {
+    map?.getMap().removeLayer(heatmapLayer.id)
+
+    if (showScenario) {
       map?.getMap().addLayer(heatmapLayer)
-    })
-  }, [map])
+    }
+  }, [map, showScenario, heatmapLayer])
 
   useEffect(() => {
     if (voyageLegs.length <= 0) setVoyagePoints([])
