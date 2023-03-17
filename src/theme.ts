@@ -58,7 +58,7 @@ const typography = {
   fontSizeDefault: "1rem", // 16px
   fontSizeM: "1.125rem", //18px
   fontSizeL: "1.5rem", //24px
-  lineHeightDefault: "1.357rem",
+  lineHeightDefault: "1.5rem",
 };
 
 const buttonText: TextType = {
