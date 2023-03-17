@@ -63,8 +63,6 @@ const Installations: React.FC<Props> = (props) => {
     setVisibleInfrastructure(visible);
   });
 
-  if (!isIndexActive(0)) return null; // TODO: More fancy ?? or show everything anyways
-
   return (
     <Container>
       <Flex align="center" justify="space-between">

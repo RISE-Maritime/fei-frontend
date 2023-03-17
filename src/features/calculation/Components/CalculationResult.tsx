@@ -1,5 +1,4 @@
 import React, { useContext } from "react";
-import { Card, Paper, Stack, Typography } from "@mui/material";
 import styled from "styled-components/macro";
 import { CalculationContext } from "../contexts/CalculationHandler";
 import {
@@ -23,9 +22,7 @@ const CalculationResult: React.FC<Props> = () => {
     return (
       <div>
         {lastMessage.errors.map((error: string, i: number) => (
-          <Typography key={i} sx={{ textAlign: "center" }}>
-            {error}
-          </Typography>
+          <span key={i}>{error}</span>
         ))}
       </div>
     );
@@ -38,12 +35,12 @@ const CalculationResult: React.FC<Props> = () => {
   const outputBattery = getBatteryResult(lastMessage, t);
 
   return (
-    <div>
-      <Header type="h2">{t("sidemenu.calculation")}</Header>
+    <CalculationContainer column>
+      <StyledHeader type="h2">{t("sidemenu.calculation")}</StyledHeader>
       <Tabs initialTab={0} headers={["Hydrogen", "Electricity"]}>
         <Flex column>
           {outputGasHydrogen.map((output) => (
-            <Flex column gap="8px">
+            <SectionContainer column>
               <Header type="h3">{output.header}</Header>
               {output.values.map(({ label, value, decimals, unit }) => (
                 <InfoDisplay
@@ -53,12 +50,12 @@ const CalculationResult: React.FC<Props> = () => {
                   unit={unit}
                 />
               ))}
-            </Flex>
+            </SectionContainer>
           ))}
         </Flex>
         <Flex column>
           {outputBattery.map((output) => (
-            <Flex column gap="8px">
+            <SectionContainer column>
               <Header type="h3">{output.header}</Header>
               {output.values.map(({ label, value, decimals, unit }) => (
                 <InfoDisplay
@@ -68,19 +65,28 @@ const CalculationResult: React.FC<Props> = () => {
                   unit={unit}
                 />
               ))}
-            </Flex>
+            </SectionContainer>
           ))}
         </Flex>
       </Tabs>
-    </div>
+    </CalculationContainer>
   );
 };
+
+const CalculationContainer = styled(Flex)`
+  padding: ${({ theme }) => theme.spacing.sm};
+`;
+
+const SectionContainer = styled(Flex)`
+  padding-bottom: ${({ theme }) => theme.spacing.sm};
+`;
+
+const StyledHeader = styled(Header)``;
 
 const InfoLabel = styled.span`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
   background-color: ${({ theme }) => theme.text.input.backgroundColor};
-  letter-spacing: ${({ theme }) => theme.text.input.letterSpacing};
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.text.input.color};

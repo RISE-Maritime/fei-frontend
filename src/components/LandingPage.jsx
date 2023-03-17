@@ -9,6 +9,7 @@ import CalculationHandler from "../features/calculation/contexts/CalculationHand
 
 import { useTranslation } from "react-i18next";
 import CalculationResult from "../features/calculation/Components/CalculationResult";
+import useActiveFunctions from "./Sidemenu/useActiveFunctions";
 
 const LazyMap = React.lazy(() => import("./Map"));
 const LazyMenu = React.lazy(() => import("./Sidemenu"));
@@ -19,6 +20,7 @@ const LandingPage = () => {
   const { isError, data, error } = useQuery(["all_infrastructure"], () =>
     fetch("/api/approved_infrastructure").then((res) => res.json())
   );
+  const { isIndexActive } = useActiveFunctions();
 
   const { t } = useTranslation();
 
@@ -52,9 +54,11 @@ const LandingPage = () => {
           <Suspense>
             <LazyMap infrastructure={data} />
           </Suspense>
-          <ResultContainer>
-            <CalculationResult />
-          </ResultContainer>
+          {isIndexActive(2) && (
+            <ResultContainer>
+              <CalculationResult />
+            </ResultContainer>
+          )}
         </Content>
       </CalculationHandler>
     </MapProvider>

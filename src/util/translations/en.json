@@ -88,8 +88,30 @@
   },
   "helpDialog": {
     "contact": "Contact",
-    "disclaimer": "Disclaimer",
-    "gettingStarted": "Getting started"
+    "disclaimer": {
+      "paragraph1": "",
+      "paragraph2": "",
+      "paragraph3": "",
+      "paragraph4": "",
+      "paragraph5": "",
+      "paragraph6": "",
+      "tabName": ""
+    },
+    "gettingStarted": {
+      "body": "",
+      "intro": "",
+      "introItem1": "",
+      "introItem2": "",
+      "introItem3": "",
+      "introItem4": "",
+      "purpose": "",
+      "purposeItem1": "",
+      "purposeItem2": "",
+      "purposeItem3": "",
+      "sign": "",
+      "tabName": "",
+      "title": ""
+    }
   },
   "infrastructure": {
     "capacity": "",

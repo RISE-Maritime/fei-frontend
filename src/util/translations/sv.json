@@ -100,7 +100,7 @@
     "gettingStarted": {
       "tabName": "Komma igång",
       "title": "Välkommen till kartverktyget FEIM!",
-      "intro": "Detta verktyg är till för att synliggöra hur vätgas- och elinfrastruktur används idag, planeras och potentiellt kan komma att påverka energianvändningen från maritima tillämpningar längst Sveriges kuster. I kartverktyget kan du som användare göra följande:", 
+      "intro": "Detta verktyg är till för att synliggöra hur vätgas- och elinfrastruktur används idag, planeras och potentiellt kan komma att påverka energianvändningen från maritima tillämpningar längst Sveriges kuster. I kartverktyget kan du som användare göra följande:",
       "introItem1": "Få information om befintliga eller planerade vätgas- eller elinfrastruktursatsningar kopplade till maritima tillämpningar",
       "introItem2": "Skapa scenarioanalyser baserat på verkliga AIS data från fartyg som trafikerar Sveriges kuster",
       "introItem3": "Få en första uppskattning kring dimensionering av en alternativ drivlina (baserad på batteri eller vätgasdrift) givet din specifika fartygsdata och ruttval",
@@ -139,5 +139,25 @@
     "landcurrentelectricity": "Landström",
     "liquid": "Flytande",
     "liquidhydrogen": "Flytande väte"
+  },
+  "calculationResult": {
+    "hydrogen": "Vätgas",
+    "electricity": "El",
+    "summation": "Summering",
+    "totalWeight": "Total vikt dsfdsfs",
+    "totalVolume": "Total volym",
+    "draftChange": "Ändring djupgående",
+    "engineCount": "Antal motorer",
+    "powerPerEngine": "Installerad effekt",
+    "volumePerEngine": "Volym per motor",
+    "weightPerEngine": "Vikt per motor",
+    "power": "Installerad effekt",
+    "volume": "Volym",
+    "weight": "Vikt",
+    "capacity": "Kapacitet",
+    "electricalEngines": "Elektriska motorer",
+    "fuelcellSystem": "Bränslecell system",
+    "gastanks": "Gastankar",
+    "batterySystem": "Batterisystem"
   }
 }
