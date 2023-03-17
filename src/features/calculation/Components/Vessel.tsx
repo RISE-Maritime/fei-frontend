@@ -77,13 +77,13 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
   ]);
 
   return (
-    <Container columnsTemplate="1fr 1fr" gap="10px">
+    <Container columnsTemplate="50%" gap="1rem">
       {/* VESSEL */}
       <FullWidth>
         <Header type="h2">{t("calculationInput.vessel.header")}</Header>
       </FullWidth>
 
-      <Label tooltip="Hejsan svejsan" label={t("calculationInput.vessel.type")}>
+      <Label label={t("calculationInput.vessel.type")}>
         <Select
           items={VESSEL_TYPE.flatMap((category) =>
             category.types.flatMap((type) => ({
@@ -95,14 +95,14 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           onChange={(value) => updateData("type", value)}
         />
       </Label>
-      <Label label={t("calculationInput.vessel.size")}>
+      <Label tooltip="Fartygsstorlek"  label={t("calculationInput.vessel.size")}>
         <Input
           unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
           disabled={!data.type}
           type="number"
           value={data.size}
           onChange={(e) => updateData("size", parseFloat(e.target.value))}
-        ></Input>
+        />
       </Label>
       <Label label={t("calculationInput.vessel.length")}>
         <Input

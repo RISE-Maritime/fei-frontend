@@ -7,6 +7,7 @@ declare module "styled-components" {
   interface TextType {
     color: Property.Color;
     colorContrast: Property.Color;
+    colorPlaceholder?: Property.Color;
     backgroundColor?: Property.Background;
     fontFamily: Property.FontFamily;
     fontSize: Property.FontSize;
