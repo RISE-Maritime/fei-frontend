@@ -68,7 +68,6 @@ const SelectValue = styled(RadixSelect.Value)``;
 const SelectIcon = styled(RadixSelect.Icon)``;
 const SelectPortal = styled(RadixSelect.Portal)``;
 const SelectContent = styled(RadixSelect.Content)`
-  padding: ${({ theme }) => theme.spacing.sm};
   background-color: ${({ theme }) => theme.colors.white};
   z-index: 1001;
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
@@ -85,17 +84,16 @@ const SelectItem = styled(RadixSelect.Item)`
   color: ${({ theme }) => theme.text.input.color};
   user-select: none; // RadixUI fix for selecting elements behind the popover on click
 
-  &[data-state="checked"] {
+  [data-state="checked"] {
     background-color: ${({ theme }) => theme.colors.greyLightest};
   }
 
-  &:hover {
+  :hover {
     background-color: ${({ theme }) => theme.colors.greyLightest};
     cursor: pointer;
   }
-
 `;
+
 const SelectItemText = styled(RadixSelect.ItemText)``;
-// const SelectItemIndicator = styled(RadixSelect.ItemIndicator)``;
 
 export default Select;

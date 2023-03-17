@@ -95,7 +95,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           onChange={(value) => updateData("type", value)}
         />
       </Label>
-      <Label tooltip="Fartygsstorlek"  label={t("calculationInput.vessel.size")}>
+      <Label label={t("calculationInput.vessel.size")} tooltip={t("calculationInput.vessel.sizeTooltip")} >
         <Input
           unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
           disabled={!data.type}
@@ -104,7 +104,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           onChange={(e) => updateData("size", parseFloat(e.target.value))}
         />
       </Label>
-      <Label label={t("calculationInput.vessel.length")}>
+      <Label label={t("calculationInput.vessel.length")} tooltip={t("calculationInput.vessel.lengthTooltip")}>
         <Input
           value={data.length ?? ""}
           onChange={(e) => updateData("length", parseFloat(e.target.value))}
@@ -120,7 +120,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           unit="m"
         ></Input>
       </Label>
-      <Label label={t("calculationInput.vessel.speed")}>
+      <Label label={t("calculationInput.vessel.speed")} tooltip={t("calculationInput.vessel.speedTooltip")}>
         <Input
           value={data.design_speed ?? ""}
           onChange={(e) =>
@@ -130,7 +130,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           unit="kn"
         ></Input>
       </Label>
-      <Label label={t("calculationInput.vessel.draft")}>
+      <Label label={t("calculationInput.vessel.draft")} tooltip={t("calculationInput.vessel.draftTooltip")}>
         <Input
           type="number"
           unit="m"
