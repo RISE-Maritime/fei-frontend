@@ -43,7 +43,7 @@ const Voyage: React.FC<Props> = ({
 
   return (
     <>
-      <Grid columnsTemplate="1fr 1fr" gap="0.5rem">
+      <Grid columnsTemplate="1fr 1fr" gap="1rem">
         <Label label={t("calculationInput.atBerthLabel")}>
           <Input
             placeholder={t("calculationInput.inputHours")}
