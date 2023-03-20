@@ -31,33 +31,35 @@
       "steam_turbine": "Ångturbin"
     },
     "information": "Information",
+    "timeAnchoredLabel": "Förankrad",
+    "atBerthLabel": "Vid kaj",
     "inputHours": "Fyll i timmar",
     "noRoutes": "Inga avstånd angivna",
     "propulsion": {
-      "header": "Information huvudmaskin",
-      "type": "Typ av motor",
+      "age": "Ålder på motor",
       "count": "Antal motorer",
+      "fuelType": "Bränsletyp",
+      "header": "Information huvudmaskin",
       "power": "Motoreffekt",
       "powerTooltip": "Denna effekt motsvarar den installerade effekten per motor (enbart huvudmaskin).",
-      "age": "Ålder på motor",
-      "fuelType": "Bränsletyp"
+      "type": "Typ av motor"
     },
     "route": "Rutt",
     "routeData": "Ruttdata",
     "unitHours": "h",
     "vessel": {
-      "header": "Fartygsinformation",
-      "type": "Fartygstyp",
-      "size": "Fartygsstorlek",
-      "sizeTooltip": "Fartygets bruttotonnage anges i den enhet som visas i fältet.",
-      "length": "Fartygslängd",
-      "lengthTooltip": "Längd över allt",
       "beam": "Fartygsbredd",
-      "speed": "Desigfart",
-      "speedTooltip": "Den fart som fartyget är designat för att framföras i.",
+      "doubleSided": "Dubbeländad",
       "draft": "Designdjupgående",
       "draftTooltip": "Djupgående enligt fartygsdesign.",
-      "doubleSided": "Dubbeländad"
+      "header": "Fartygsinformation",
+      "length": "Fartygslängd",
+      "lengthTooltip": "Längd över allt",
+      "size": "Fartygsstorlek",
+      "sizeTooltip": "Fartygets bruttotonnage anges i den enhet som visas i fältet.",
+      "speed": "Desigfart",
+      "speedTooltip": "Den fart som fartyget är designat för att framföras i.",
+      "type": "Fartygstyp"
     },
     "vesselType": {
       "bulkcarrier": "Bulkfartyg",
@@ -89,7 +91,8 @@
   "general": {
     "no": "Nej",
     "projectName": "Vätgas- och elinfrastruktur för Sveriges kuster",
-    "yes": "Ja"
+    "yes": "Ja",
+    "or": "eller"
   },
   "helpDialog": {
     "contact": {
@@ -97,17 +100,16 @@
       "body": "Vid frågor om FEIM eller mer information om projektet. Kontakta"
     },
     "disclaimer": {
-      "tabName": "Att tänka på",
       "paragraph1": "Detta verktyg är skapat och driftas av RISE Research Institute of Sweden. Syftet med verktyget är att utgöra ett stöd försjöfartens energiomställning med fokus på elektrifieringslösningar och vätgasanvändning. Denna inriktning innebär inte att andra alternativ bränslen inte anses vara lika viktiga i framtidens bränslemix utan kommer av en efterfrågan och ett kunskapsbehov från industrin. Det är heller inte uteslutet att andra alternativa bränslen med tillhörande infrastruktur kommer inkluderas i verktyget i framtiden.",
       "paragraph2": "Den data som visas i verktygets infrastrukturkarta är baserat på uppgifter inhämtade från det företag/organisation som ansvarar för infrastrukturen. RISE tar således inget ansvar för den information som visas under respektive infrastrukturpunkt och hänvisar frågor till den organisation som står listad som ansvarig.",
       "paragraph3": "I verktygets scenario-funktion baseras informationen på aggregerade energiprediktioner utifrån AIS-data. De energiberäkningar som görs i denna funktion baseras i sin tur på IMO's (International maritime Organization) Fourth Greenhouse Gas Study 2020.",
       "paragraph4": "Verktygets funktion för att beräkna alternativa drivlinor baseras liksom scenario-funktioen på IMO's (International maritime Organization) Fourth Greenhouse Gas Study 2020. Vidare beräkningar gällande dimensionering av drivlinorna och teknisk data för komponenterna är framtaget baserat på resultat från tidigare forskningsprojekt och tillgänglig marknadsinformation. Vad som är viktigt att ha i åtanke när denna funktion används är att resultatet är baserat på flera generella antaganden och avgränsningar gällande drivlinornas uppbyggnad – detta är ett måste för att kunna tillhandahålla en tjänst av detta slag. Detta innebär att resultatet ska ses som en första indikation om hur den alternativa drivlinan kan komma att dimensioneras snarare än en skräddarsydd lösning.",
       "paragraph5": "Vid inlämning av förslag på ny data till verktygets infrastrukturkarta behöver den föreslagna informationen granskas innan publicering. Detta medför att viss väntetid kan förekomma innan informationen blir synlig på hemsidan.",
-      "paragraph6": "Verktyget är skapat inom ramen för forskningsprojektet ”Framtidens vätgas och elinfrastruktur längst Sveriges kuster” år 2022-2023. Detta projekt finansierades av Energimyndigheten och genomfördes i samarbete med Blueflow Energy Managment AB och Skärgårdsredarna."
+      "paragraph6": "Verktyget är skapat inom ramen för forskningsprojektet ”Framtidens vätgas och elinfrastruktur längst Sveriges kuster” år 2022-2023. Detta projekt finansierades av Energimyndigheten och genomfördes i samarbete med Blueflow Energy Managment AB och Skärgårdsredarna.",
+      "tabName": "Att tänka på"
     },
     "gettingStarted": {
-      "tabName": "Komma igång",
-      "title": "Välkommen till kartverktyget FEIM!",
+      "body": "Vi hoppas att du kommer få inspiration och nytta av verktyget!",
       "intro": "Detta verktyg är till för att synliggöra hur vätgas- och elinfrastruktur används idag, planeras och potentiellt kan komma att påverka energianvändningen från maritima tillämpningar längst Sveriges kuster. I kartverktyget kan du som användare göra följande:",
       "introItem1": "Få information om befintliga eller planerade vätgas- eller elinfrastruktursatsningar kopplade till maritima tillämpningar",
       "introItem2": "Skapa scenarioanalyser baserat på verkliga AIS data från fartyg som trafikerar Sveriges kuster",
@@ -117,8 +119,9 @@
       "purposeItem1": "Att skapa en heltäckande samhällsbild över hur el och vätgas redan används idag och i framtiden kommer att nyttas av sjöfarten. Hur ser behovsbilden ut, vart planeras utbyggnad och vad finns redan på plats idag?",
       "purposeItem2": "Erbjuda en plattform för att skapa diskussionsunderlag och scenarioanalyser för sjöfartens elektrifiering/fossiloberoende genom antingen batteri, landströmsanlutning eller vätgasanvändning.",
       "purposeItem3": "Ge stöd till den redare som idag överväger alternativ framdrift (vätgas eller batteri) i form av en första indikation av drivlinans dimensionering efter fartygets behov och driftmönster.",
-      "body": "Vi hoppas att du kommer få inspiration och nytta av verktyget!",
-      "sign": "/ RISE"
+      "sign": "/ RISE",
+      "tabName": "Komma igång",
+      "title": "Välkommen till kartverktyget FEIM!"
     }
   },
   "infrastructure": {

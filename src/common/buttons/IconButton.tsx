@@ -1,4 +1,5 @@
 import React from "react";
+import styled from "styled-components/macro";
 import { FontAwesomeIconProps } from "@fortawesome/react-fontawesome";
 import { Icon } from "../components";
 import Button, { ButtonProps } from "./Button";
@@ -9,6 +10,12 @@ type Props = ButtonProps & {
   iconPosition?: "start" | "end";
 };
 
+{/* 
+  TODO: Make sure the html is valid for buttons with icons.
+  It's not allowed to use divs inside buttons.
+*/}
+
+
 const IconButton: React.FC<Props> = ({
   icon,
   iconPosition = "start",
@@ -16,13 +23,18 @@ const IconButton: React.FC<Props> = ({
   ...buttonProps
 }) => {
   return (
-    <Button {...buttonProps}>
+    <StyledButton {...buttonProps}>
       <Flex gap="8px" align="center" reverse={iconPosition === "end"}>
         <Icon icon={icon} />
         {children}
       </Flex>
-    </Button>
+    </StyledButton>
   );
 };
+
+
+const StyledButton = styled(Button)`
+  font-size: 0.875rem; // TODO:Should be moved to theme, as small button styling
+`
 
 export default IconButton;

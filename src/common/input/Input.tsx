@@ -8,7 +8,7 @@ type Props = React.InputHTMLAttributes<HTMLInputElement> & {
 
 const Input: React.FC<Props> = ({ unit, ...props }) => {
   return (
-    <Container align="center" justify={"space-between"}>
+    <Container align="center" justify="space-between">
       <StyledInput {...props} />
       {unit && <Unit>{unit}</Unit>}
     </Container>
