@@ -92,22 +92,6 @@ const Installation: React.FC<Props> = (props) => {
       separators: false,
       values: [
         {
-          icon: faPhone,
-          iconSize: "sm",
-          label: null,
-          value: props.telephone ? props.telephone : null,
-        },
-        {
-          icon: faEnvelope,
-          iconSize: "sm",
-          label: null,
-          value: props.email ? (
-            <ExternalLink href={`mailto:${props.email}`}>
-              {props.email}
-            </ExternalLink>
-          ) : null,
-        },
-        {
           icon: faUpRightFromSquare,
           iconSize: "sm",
           label: null,
