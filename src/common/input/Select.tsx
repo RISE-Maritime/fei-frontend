@@ -21,7 +21,7 @@ const Select: React.FC<Props> = ({ items, selectedItem, onChange }) => {
       <SelectTrigger>
         <SelectValue />
         <SelectIcon>
-          <Icon icon={faChevronDown} size="sm"/>
+          <Icon icon={faChevronDown} size="sm" />
         </SelectIcon>
       </SelectTrigger>
       <SelectPortal>
@@ -84,8 +84,14 @@ const SelectItem = styled(RadixSelect.Item)`
   color: ${({ theme }) => theme.text.input.color};
   user-select: none; // RadixUI fix for selecting elements behind the popover on click
 
-  [data-state="checked"] {
+  &[data-state="checked"] {
     background-color: ${({ theme }) => theme.colors.greyLightest};
+  }
+
+  &[data-highlighted] {
+    outline: none;
+    background-color: ${({ theme }) => theme.colors.greyLightest};
+    cursor: pointer;
   }
 
   :hover {
