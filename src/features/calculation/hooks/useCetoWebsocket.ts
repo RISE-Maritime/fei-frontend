@@ -30,10 +30,10 @@ const useCetoWebsocket = (
       function: "suggest_alternative_energy_systems",
       vessel_data: {
         ...vesselInformation,
+        double_ended: vesselInformation.double_ended ?? false,
       },
       voyage_profile: {
         ...voyageData,
-        double_ended: vesselInformation.double_ended ?? false,
         legs_manoeuvring: voyage
           .filter((leg) => (leg.speed ?? 6) < 5)
           .map((leg) => [leg.length, leg.speed, leg.depth]),

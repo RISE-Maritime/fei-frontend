@@ -57,7 +57,7 @@
       "lengthTooltip": "Längd över allt",
       "size": "Fartygsstorlek",
       "sizeTooltip": "Fartygets bruttotonnage anges i den enhet som visas i fältet.",
-      "speed": "Desigfart",
+      "speed": "Designfart",
       "speedTooltip": "Den fart som fartyget är designat för att framföras i.",
       "type": "Fartygstyp"
     },
