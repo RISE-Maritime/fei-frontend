@@ -31,7 +31,9 @@
       "steam_turbine": "Steam turbine"
     },
     "information": "Information",
-    "inputHours": "",
+    "timeAnchoredLabel": "Time anchored",
+    "atBerthLabel": "Time at berth",
+    "inputHours": "Enter hours",
     "noRoutes": "No distances found",
     "propulsion": {
       "age": "Engine age",

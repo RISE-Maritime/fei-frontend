@@ -31,6 +31,8 @@
       "steam_turbine": "Ångturbin"
     },
     "information": "Information",
+    "timeAnchoredLabel": "Förankrad",
+    "atBerthLabel": "Vid kaj",
     "inputHours": "Fyll i timmar",
     "noRoutes": "Inga avstånd angivna",
     "propulsion": {

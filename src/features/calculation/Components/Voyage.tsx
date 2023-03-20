@@ -44,7 +44,7 @@ const Voyage: React.FC<Props> = ({
   return (
     <>
       <Grid columnsTemplate="1fr 1fr" gap="0.5rem">
-        <Label label="Förankrad">
+        <Label label={t("calculationInput.atBerthLabel")}>
           <Input
             placeholder={t("calculationInput.inputHours")}
             onChange={(e) =>
@@ -58,7 +58,7 @@ const Voyage: React.FC<Props> = ({
             unit={t("calculationInput.unitHours")}
           />
         </Label>
-        <Label label="Vid kaj">
+        <Label label={t("calculationInput.timeAnchoredLabel")}>
           <Input
             placeholder={t("calculationInput.inputHours")}
             onChange={(e) =>
