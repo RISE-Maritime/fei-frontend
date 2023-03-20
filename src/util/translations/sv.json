@@ -57,7 +57,7 @@
       "speedTooltip": "Den fart som fartyget är designat för att framföras i.",
       "draft": "Designdjupgående",
       "draftTooltip": "Djupgående enligt fartygsdesign.",
-      "doubleSided": "Dubbeländad" 
+      "doubleSided": "Dubbeländad"
     },
     "vesselType": {
       "bulkcarrier": "Bulkfartyg",
@@ -92,7 +92,7 @@
     "yes": "Ja"
   },
   "helpDialog": {
-    "contact":  {
+    "contact": {
       "tabName": "Kontakt",
       "body": "Vid frågor om FEIM eller mer information om projektet. Kontakta"
     },
@@ -150,8 +150,8 @@
   },
   "calculationResult": {
     "hydrogen": "Vätgas",
-    "electricity": "El",
-    "summation": "Summering",
+    "electricity": "Electricitet",
+    "summation": "Sammanfattning",
     "totalWeight": "Total vikt",
     "totalVolume": "Total volym",
     "draftChange": "Ändring djupgående",
@@ -166,6 +166,27 @@
     "electricalEngines": "Elektriska motorer",
     "fuelcellSystem": "Bränslecell system",
     "gastanks": "Gastankar",
-    "batterySystem": "Batterisystem"
+    "batterySystem": "Batterisystem",
+    "tooltips": {
+      "hydrogen": "Vätgas",
+      "electricity": "Electricitet",
+      "summation": "Summering",
+      "totalWeight": "Denna siffra refererar till drivlinans sammanlagda vikt (elmotor, bränslecell system, gastankar samt vätgas)",
+      "totalVolume": "Denna siffra refererar till drivlinans sammanlagda volym (elmotor, bränslecell system, gastankar samt vätgas)",
+      "draftChange": "Denna siffra indikerar hur mycket den alternativa drivlinan påverkar fartygets djupgående",
+      "engineCount": "Antal motorer",
+      "powerPerEngine": "Denna siffra beskriver den installerade effekten per elmotor",
+      "power": "Denna siffra beskriver den installerade effekten för bränslecellssystemet",
+      "volume": "Denna siffra refererar till tankarnas volym - inte vätgasens",
+      "weight": "Denna siffra referer till tankarnas vikt - inte vätgasens",
+      "capacityElectricity": "Batteriernas installerade lagringskapacitet",
+      "capacity": "Denna siffra baseras på antaget att gastankar med ett tryck på 350 bar används",
+      "electricalEngines": "Elektriska motorer",
+      "fuelcellSystem": "Bränslecell system",
+      "gastanks": "Gastankar",
+      "batterySystem": "Batterisystem",
+      "totalWeightElectricity": "Denna siffra refererar till drivlinans sammanlagda vikt (elmotor och batterisystem)",
+      "totalVolumeElectricity": "Denna siffra refererar till drivlinans sammanlagda volym (elmotor och batterisystem)"
+    }
   }
 }

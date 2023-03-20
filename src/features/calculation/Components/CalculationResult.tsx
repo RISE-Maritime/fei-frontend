@@ -39,20 +39,28 @@ const CalculationResult: React.FC<Props> = () => {
   return (
     <CalculationContainer column>
       <StyledHeader type="h2">{t("sidemenu.calculation")}</StyledHeader>
-      <Tabs initialTab={0} headers={["Hydrogen", "Electricity"]}>
+      <Tabs
+        initialTab={0}
+        headers={[
+          t("calculationResult.hydrogen"),
+          t("calculationResult.electricity"),
+        ]}
+      >
         <Flex column>
           {outputGasHydrogen.map((output) => (
             <SectionContainer key={output.header} column>
               <Header type="h3">{output.header}</Header>
-              {output.values.map(({ label, value, decimals, unit }) => (
-                <InfoDisplay
-                  label={label}
-                  value={value}
-                  decimals={decimals}
-                  unit={unit}
-                  tooltip="fdsfs"
-                />
-              ))}
+              {output.values.map(
+                ({ label, value, decimals, unit, tooltip }) => (
+                  <InfoDisplay
+                    label={label}
+                    value={value}
+                    decimals={decimals}
+                    unit={unit}
+                    tooltip={tooltip}
+                  />
+                )
+              )}
             </SectionContainer>
           ))}
         </Flex>
@@ -60,15 +68,17 @@ const CalculationResult: React.FC<Props> = () => {
           {outputBattery.map((output) => (
             <SectionContainer column>
               <Header type="h3">{output.header}</Header>
-              {output.values.map(({ label, value, decimals, unit }) => (
-                <InfoDisplay
-                  label={label}
-                  value={value}
-                  decimals={decimals}
-                  unit={unit}
-                  tooltip="fsfdsvfd"
-                />
-              ))}
+              {output.values.map(
+                ({ label, value, decimals, unit, tooltip }) => (
+                  <InfoDisplay
+                    label={label}
+                    value={value}
+                    decimals={decimals}
+                    unit={unit}
+                    tooltip={tooltip}
+                  />
+                )
+              )}
             </SectionContainer>
           ))}
         </Flex>
@@ -111,18 +121,20 @@ const InfoDisplay: React.FC<{
   value: number;
   unit?: string;
   decimals?: number;
-  tooltip: string;
+  tooltip?: string;
   color?: "success" | "warning";
 }> = ({ label, value, unit, decimals = 3, tooltip }) => {
   return (
     <InfoContainer align="center" justify="space-between">
       <InfoLabel>
         {label}
-        <TooltipWrapper>
-          <Tooltip tooltip={tooltip}>
-            <StyledIcon icon={faQuestionCircle} size="xs" />
-          </Tooltip>
-        </TooltipWrapper>
+        {tooltip && (
+          <TooltipWrapper>
+            <Tooltip tooltip={tooltip}>
+              <StyledIcon icon={faQuestionCircle} size="xs" />
+            </Tooltip>
+          </TooltipWrapper>
+        )}
       </InfoLabel>
 
       <InfoValue>

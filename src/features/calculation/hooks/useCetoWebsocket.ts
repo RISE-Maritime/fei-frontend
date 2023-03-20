@@ -33,6 +33,7 @@ const useCetoWebsocket = (
       },
       voyage_profile: {
         ...voyageData,
+        double_ended: vesselInformation.double_ended ?? false,
         legs_manoeuvring: voyage
           .filter((leg) => (leg.speed ?? 6) < 5)
           .map((leg) => [leg.length, leg.speed, leg.depth]),
