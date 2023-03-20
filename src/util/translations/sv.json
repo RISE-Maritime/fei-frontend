@@ -10,6 +10,7 @@
   "calculationInput": {
     "addInList": "Lägg till i lista",
     "addOnMap": "Lägg till i karta",
+    "atBerthLabel": "Vid kaj",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Efter 2000",
@@ -31,8 +32,6 @@
       "steam_turbine": "Ångturbin"
     },
     "information": "Information",
-    "timeAnchoredLabel": "Förankrad",
-    "atBerthLabel": "Vid kaj",
     "inputHours": "Fyll i timmar",
     "noRoutes": "Inga avstånd angivna",
     "propulsion": {
@@ -46,6 +45,7 @@
     },
     "route": "Rutt",
     "routeData": "Ruttdata",
+    "timeAnchoredLabel": "Förankrad",
     "unitHours": "h",
     "vessel": {
       "beam": "Fartygsbredd",
@@ -88,16 +88,49 @@
       "speed": "Hast."
     }
   },
+  "calculationResult": {
+    "batterySystem": "Batterisystem",
+    "capacity": "Kapacitet",
+    "draftChange": "Ändring djupgående",
+    "electricalEngines": "Elektriska motorer",
+    "electricity": "Elberäkning",
+    "engineCount": "Antal motorer",
+    "fuelcellSystem": "Bränslecellsystem",
+    "gastanks": "Gastankar",
+    "hydrogen": "Vätgasberäkning",
+    "power": "Installerad effekt",
+    "powerPerEngine": "Installerad effekt",
+    "summation": "Sammanfattning",
+    "tooltips": {
+      "capacity": "Denna siffra baseras på antaget att gastankar med ett tryck på 350 bar används",
+      "capacityElectricity": "Batteriernas installerade lagringskapacitet",
+      "draftChange": "Denna siffra indikerar hur mycket den alternativa drivlinan påverkar fartygets djupgående",
+      "power": "Denna siffra beskriver den installerade effekten för bränslecellssystemet",
+      "powerPerEngine": "Denna siffra beskriver den installerade effekten per elmotor",
+      "totalVolume": "Denna siffra refererar till drivlinans sammanlagda volym (elmotor, bränslecell system, gastankar samt vätgas)",
+      "totalVolumeElectricity": "Denna siffra refererar till drivlinans sammanlagda volym (elmotor och batterisystem)",
+      "totalWeight": "Denna siffra refererar till drivlinans sammanlagda vikt (elmotor, bränslecell system, gastankar samt vätgas)",
+      "totalWeightElectricity": "Denna siffra refererar till drivlinans sammanlagda vikt (elmotor och batterisystem)",
+      "volume": "Denna siffra refererar till tankarnas volym - inte vätgasens",
+      "weight": "Denna siffra referer till tankarnas vikt - inte vätgasens"
+    },
+    "totalVolume": "Total volym",
+    "totalWeight": "Total vikt",
+    "volume": "Volym",
+    "volumePerEngine": "Volym per motor",
+    "weight": "Vikt",
+    "weightPerEngine": "Vikt per motor"
+  },
   "general": {
     "no": "Nej",
+    "or": "eller",
     "projectName": "Vätgas- och elinfrastruktur för Sveriges kuster",
-    "yes": "Ja",
-    "or": "eller"
+    "yes": "Ja"
   },
   "helpDialog": {
     "contact": {
-      "tabName": "Kontakt",
-      "body": "Vid frågor om FEIM eller mer information om projektet. Kontakta"
+      "body": "Vid frågor om FEIM eller mer information om projektet. Kontakta",
+      "tabName": "Kontakt"
     },
     "disclaimer": {
       "paragraph1": "Detta verktyg är skapat och driftas av RISE Research Institute of Sweden. Syftet med verktyget är att utgöra ett stöd försjöfartens energiomställning med fokus på elektrifieringslösningar och vätgasanvändning. Denna inriktning innebär inte att andra alternativ bränslen inte anses vara lika viktiga i framtidens bränslemix utan kommer av en efterfrågan och ett kunskapsbehov från industrin. Det är heller inte uteslutet att andra alternativa bränslen med tillhörande infrastruktur kommer inkluderas i verktyget i framtiden.",
@@ -150,46 +183,5 @@
     "landcurrentelectricity": "Landström",
     "liquid": "Flytande",
     "liquidhydrogen": "Flytande väte"
-  },
-  "calculationResult": {
-    "hydrogen": "Vätgas",
-    "electricity": "Electricitet",
-    "summation": "Sammanfattning",
-    "totalWeight": "Total vikt",
-    "totalVolume": "Total volym",
-    "draftChange": "Ändring djupgående",
-    "engineCount": "Antal motorer",
-    "powerPerEngine": "Installerad effekt",
-    "volumePerEngine": "Volym per motor",
-    "weightPerEngine": "Vikt per motor",
-    "power": "Installerad effekt",
-    "volume": "Volym",
-    "weight": "Vikt",
-    "capacity": "Kapacitet",
-    "electricalEngines": "Elektriska motorer",
-    "fuelcellSystem": "Bränslecell system",
-    "gastanks": "Gastankar",
-    "batterySystem": "Batterisystem",
-    "tooltips": {
-      "hydrogen": "Vätgas",
-      "electricity": "Electricitet",
-      "summation": "Summering",
-      "totalWeight": "Denna siffra refererar till drivlinans sammanlagda vikt (elmotor, bränslecell system, gastankar samt vätgas)",
-      "totalVolume": "Denna siffra refererar till drivlinans sammanlagda volym (elmotor, bränslecell system, gastankar samt vätgas)",
-      "draftChange": "Denna siffra indikerar hur mycket den alternativa drivlinan påverkar fartygets djupgående",
-      "engineCount": "Antal motorer",
-      "powerPerEngine": "Denna siffra beskriver den installerade effekten per elmotor",
-      "power": "Denna siffra beskriver den installerade effekten för bränslecellssystemet",
-      "volume": "Denna siffra refererar till tankarnas volym - inte vätgasens",
-      "weight": "Denna siffra referer till tankarnas vikt - inte vätgasens",
-      "capacityElectricity": "Batteriernas installerade lagringskapacitet",
-      "capacity": "Denna siffra baseras på antaget att gastankar med ett tryck på 350 bar används",
-      "electricalEngines": "Elektriska motorer",
-      "fuelcellSystem": "Bränslecell system",
-      "gastanks": "Gastankar",
-      "batterySystem": "Batterisystem",
-      "totalWeightElectricity": "Denna siffra refererar till drivlinans sammanlagda vikt (elmotor och batterisystem)",
-      "totalVolumeElectricity": "Denna siffra refererar till drivlinans sammanlagda volym (elmotor och batterisystem)"
-    }
   }
 }
