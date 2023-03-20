@@ -9,9 +9,8 @@ import { Header } from "../../../common/text";
 import VoyageNoData from "./VoyageNoData";
 import { Icon } from "../../../common/components";
 import {
-  faBars,
   faClose,
-  faLocationDot,
+  faPlus,
 } from "@fortawesome/free-solid-svg-icons";
 import { IconButton } from "../../../common/buttons";
 
@@ -43,8 +42,8 @@ const Voyage: React.FC<Props> = ({
   const { t } = useTranslation();
 
   return (
-    <Grid columnsTemplate="1fr 1fr" gap="10px">
-      <Halfwidth>
+    <>
+      <Grid columnsTemplate="1fr 1fr" gap="0.5rem">
         <Label label="Förankrad">
           <Input
             placeholder={t("calculationInput.inputHours")}
@@ -59,8 +58,6 @@ const Voyage: React.FC<Props> = ({
             unit={t("calculationInput.unitHours")}
           />
         </Label>
-      </Halfwidth>
-      <Halfwidth>
         <Label label="Vid kaj">
           <Input
             placeholder={t("calculationInput.inputHours")}
@@ -75,39 +72,37 @@ const Voyage: React.FC<Props> = ({
             unit={t("calculationInput.unitHours")}
           />
         </Label>
-      </Halfwidth>
+      </Grid>
 
-      <FullWidth>
+      <Section>
         <Header type="h2">{t("calculationInput.routeData")}</Header>
-      </FullWidth>
-
-      {voyageInformation.length <= 0 && (
-        <VoyageNoData
-          onListClick={() => {
-            setEditingVoyage(false);
-            addVoyageLeg();
-          }}
-          onMapClick={() => {
-            setEditingVoyage(true);
-          }}
-        />
-      )}
-      {voyageInformation.length > 0 && (
-        <FullWidth>
+        {voyageInformation.length <= 0 && (
+          <VoyageNoData
+            onListClick={() => {
+              setEditingVoyage(false);
+              addVoyageLeg();
+            }}
+            onMapClick={() => {
+              setEditingVoyage(true);
+            }}
+          />
+        )}
+        {voyageInformation.length > 0 && (
           <VoyageGrid columnsTemplate="1fr 1fr 1fr 30px">
             <Cell>
-              <Header type="h3">{t("calculationInput.voyage.length")}</Header>
+              <CellLabel>{t("calculationInput.voyage.length")}</CellLabel>
             </Cell>
             <Cell>
-              <Header type="h3">{t("calculationInput.voyage.draft")}</Header>
+              <CellLabel>{t("calculationInput.voyage.draft")}</CellLabel>
             </Cell>
             <Cell>
-              <Header type="h3">{t("calculationInput.voyage.speed")}</Header>
+              <CellLabel>{t("calculationInput.voyage.speed")}</CellLabel>
             </Cell>
             <span></span>
             {voyageInformation.map((voyage, i) => (
               <React.Fragment key={i}>
                 <VoyageInput
+                  className="input-first"
                   disabled={voyageByMap}
                   type="number"
                   onChange={(e) =>
@@ -119,7 +114,6 @@ const Voyage: React.FC<Props> = ({
                   value={voyage.length ?? ""}
                   unit="m"
                 />
-
                 <VoyageInput
                   type="number"
                   onChange={(e) =>
@@ -134,7 +128,6 @@ const Voyage: React.FC<Props> = ({
                   value={voyage.depth ?? ""}
                   unit="m"
                 />
-
                 <VoyageInput
                   type="number"
                   onChange={(e) =>
@@ -151,27 +144,19 @@ const Voyage: React.FC<Props> = ({
                 />
 
                 {!voyageByMap && (
-                  <Icon icon={faClose} onClick={() => removeVoyageLeg(i)} />
+                  <StyledIcon icon={faClose} onClick={() => removeVoyageLeg(i)} />
                 )}
-                {voyageByMap && <span> </span>}
+
+                {voyageByMap && <span></span>}
               </React.Fragment>
             ))}
           </VoyageGrid>
-        </FullWidth>
-      )}
-      {voyageInformation.length > 0 && !editingVoyage && (
-        <FullWidth style={{ paddingTop: "20px" }}>
-          <Flex align="center" gap="16px" justify="flex-end">
-            <IconButton
-              icon={faBars}
-              variant="cancel"
-              onClick={clearVoyageLegs}
-            >
-              {t("actions.clear")}
-            </IconButton>
+        )}
+        {voyageInformation.length > 0 && !editingVoyage && (
+          <Flex align="center" gap="1rem" justify="space-between">
             {!voyageByMap && (
               <IconButton
-                icon={faLocationDot}
+                icon={faPlus}
                 variant="primary"
                 onClick={addVoyageLeg}
               >
@@ -180,43 +165,74 @@ const Voyage: React.FC<Props> = ({
             )}
             {voyageByMap && !editingVoyage && (
               <IconButton
-                icon={faLocationDot}
+                icon={faPlus}
                 variant="primary"
                 onClick={() => setEditingVoyage(true)}
               >
                 {t("actions.add")}
               </IconButton>
             )}
+            <IconButton
+              icon={faClose}
+              variant="cancel"
+              onClick={clearVoyageLegs}
+            >
+              {t("actions.clear")}
+            </IconButton>
           </Flex>
-        </FullWidth>
-      )}
-    </Grid>
+        )}
+      </Section>
+    </>
   );
 };
 
-const VoyageGrid = styled(Grid)``;
-
-const Cell = styled.div`
-  padding: 2px;
-  box-sizing: border-box;
-  border: 1px solid ${({ theme }) => theme.colors.borderGrey};
+const VoyageGrid = styled(Grid)`
+  margin-top: ${({ theme }) => theme.spacing.sm};
+  margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
-const VoyageInput = styled(Input)`
-  outline: none !important;
+const Section = styled.div`
+  margin-top: ${({ theme }) => theme.spacing.md};
+`
 
-  &:focus {
-    border-bottom: 1px solid ${({ theme }) => theme.colors.primary} !important;
-    margin-bottom: -1px;
+const Cell = styled.div`
+  padding: ${({ theme }) => theme.spacing.xs};
+  border-top: 1px solid ${({ theme }) => theme.colors.borderGrey};
+  border-right: 1px solid ${({ theme }) => theme.colors.borderGrey};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.borderGrey};
+
+  &:first-child {
+    border-left: 1px solid ${({ theme }) => theme.colors.borderGrey};
   }
 `;
 
-const Halfwidth = styled.div`
-  grid-column-start: span 1;
+const CellLabel = styled.p`
+  margin-top: 0;
+  margin-bottom: 0;
+  font-weight: 600;
+  line-height: 1;
+`
+
+const VoyageInput = styled(Input)`
+  border-radius: 0;
+  outline: none !important;
+  border-top: 0;
+
+  &:not(.input-first) {
+    border-left: 0;
+  }
+
+  &:focus {
+    border-bottom-color: ${({ theme }) => theme.colors.primary};
+  }
+
+  + span {
+    border-radius: 0;
+  }
 `;
 
-const FullWidth = styled.div`
-  grid-column-start: span 2;
-`;
+const StyledIcon = styled(Icon)`
+  margin-left:  ${({ theme }) => theme.spacing.xs};
+`
 
 export default Voyage;

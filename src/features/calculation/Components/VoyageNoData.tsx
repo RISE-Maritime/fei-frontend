@@ -16,29 +16,38 @@ const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
   const { editingVoyage } = useContext(CalculationContext);
   return (
     <>
-      <FullWidth>{t("calculationInput.noRoutes")}</FullWidth>
+      <Text>{t("calculationInput.noRoutes")}</Text>
       {!editingVoyage && (
-        <FullWidth>
-          <Flex align="center" gap="16px">
-            <IconButton icon={faBars} variant="primary" onClick={onListClick}>
-              {t("calculationInput.addInList")}
-            </IconButton>
-            <IconButton
-              icon={faLocationDot}
-              variant="primary"
-              onClick={onMapClick}
-            >
-              {t("calculationInput.addOnMap")}
-            </IconButton>
-          </Flex>
-        </FullWidth>
+        <StyledFlex align="center" gap="1rem" justify="space-between">
+          <IconButton icon={faBars} variant="primary" onClick={onListClick}>
+            {t("calculationInput.addInList")}
+          </IconButton>
+          <EditingVoyageText>{t("general.or")}</EditingVoyageText>
+          <IconButton
+            icon={faLocationDot}
+            variant="primary"
+            onClick={onMapClick}
+          >
+            {t("calculationInput.addOnMap")}
+          </IconButton>
+        </StyledFlex>
       )}
     </>
   );
 };
 
-const FullWidth = styled.div`
-  grid-column-start: span 2;
-`;
+const Text = styled.p`
+  margin-top: ${({theme}) => theme.spacing.xs};
+  margin-bottom: 0;
+`
+
+const EditingVoyageText = styled.p`
+  margin-top: 0;
+  margin-bottom: 0;
+`
+
+const StyledFlex = styled(Flex)`
+  margin-top: ${({theme}) => theme.spacing.md};
+`
 
 export default VoyageNoData;

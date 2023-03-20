@@ -171,13 +171,13 @@ const theme: DefaultTheme = {
       backgroundColorHover: "#107E88",
       text: {
         ...buttonText,
-        fontSize: typography.fontSizeSm,
       },
     },
     cancel: {
       ...buttons,
-      backgroundColor: "#C30B34",
+      backgroundColor: "#E83C63",
       backgroundColorHover: "#C30B34",
+      boxShadow: "inset 0 -2px 0 0 #C30B34",
       text: {
         ...buttonText,
       },
