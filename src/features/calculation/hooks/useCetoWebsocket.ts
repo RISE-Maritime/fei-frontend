@@ -30,6 +30,7 @@ const useCetoWebsocket = (
       function: "suggest_alternative_energy_systems",
       vessel_data: {
         ...vesselInformation,
+        double_ended: vesselInformation.double_ended ?? false,
       },
       voyage_profile: {
         ...voyageData,

@@ -14,7 +14,6 @@ import { Checkbox, Input, RadioGroup, Select } from "../../../common/input";
 import styled from "styled-components/macro";
 import { Header } from "../../../common/text";
 
-
 interface Props {
   data: Partial<CalculationVessel>;
   enabled: boolean;
@@ -92,7 +91,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             onChange={(value) => updateData("type", value)}
           />
         </Label>
-        <Label label={t("calculationInput.vessel.size")} tooltip={t("calculationInput.vessel.sizeTooltip")} >
+        <Label
+          label={t("calculationInput.vessel.size")}
+          tooltip={t("calculationInput.vessel.sizeTooltip")}
+        >
           <Input
             unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
             disabled={!data.type}
@@ -101,7 +103,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             onChange={(e) => updateData("size", parseFloat(e.target.value))}
           />
         </Label>
-        <Label label={t("calculationInput.vessel.length")} tooltip={t("calculationInput.vessel.lengthTooltip")}>
+        <Label
+          label={t("calculationInput.vessel.length")}
+          tooltip={t("calculationInput.vessel.lengthTooltip")}
+        >
           <Input
             value={data.length ?? ""}
             onChange={(e) => updateData("length", parseFloat(e.target.value))}
@@ -117,7 +122,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             unit="m"
           />
         </Label>
-        <Label label={t("calculationInput.vessel.speed")} tooltip={t("calculationInput.vessel.speedTooltip")}>
+        <Label
+          label={t("calculationInput.vessel.speed")}
+          tooltip={t("calculationInput.vessel.speedTooltip")}
+        >
           <Input
             value={data.design_speed ?? ""}
             onChange={(e) =>
@@ -127,7 +135,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             unit="kn"
           />
         </Label>
-        <Label label={t("calculationInput.vessel.draft")} tooltip={t("calculationInput.vessel.draftTooltip")}>
+        <Label
+          label={t("calculationInput.vessel.draft")}
+          tooltip={t("calculationInput.vessel.draftTooltip")}
+        >
           <Input
             type="number"
             unit="m"
@@ -146,7 +157,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           />
         </FullWidth>
       </StyledGrid>
-      
+
       {/* ENGINE */}
       <Header type="h2">{t("calculationInput.propulsion.header")}</Header>
       <StyledGrid columnsTemplate="50% 1fr" gap="1rem">
@@ -174,7 +185,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
             ]}
           />
         </Label>
-        <Label label={t("calculationInput.propulsion.power")} tooltip={t("calculationInput.propulsion.powerTooltip")}>
+        <Label
+          label={t("calculationInput.propulsion.power")}
+          tooltip={t("calculationInput.propulsion.powerTooltip")}
+        >
           <Input
             value={data.propulsion_engine_power ?? ""}
             onChange={(e) =>
@@ -198,7 +212,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           <Select
             items={ENGINE_FUEL_TYPES.map((type) => ({
               key: type,
-              name: engineFuelTypeTranslations.get(type) ?? "Missing translation",
+              name:
+                engineFuelTypeTranslations.get(type) ?? "Missing translation",
             }))}
             selectedItem={data.propulsion_engine_fuel_type}
             onChange={(newType) =>
@@ -216,10 +231,10 @@ const FullWidth = styled.div`
 `;
 
 const StyledGrid = styled(Grid)`
-  margin-top: ${({theme}) => theme.spacing.default};
+  margin-top: ${({ theme }) => theme.spacing.default};
 
   &:not(:last-child) {
-    margin-bottom: ${({theme}) => theme.spacing.md};
+    margin-bottom: ${({ theme }) => theme.spacing.md};
   }
 `;
 

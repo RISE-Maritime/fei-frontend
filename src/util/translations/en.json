@@ -10,6 +10,7 @@
   "calculationInput": {
     "addInList": "Add in list",
     "addOnMap": "Add on map",
+    "atBerthLabel": "Time at berth",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Post 2000",
@@ -31,8 +32,6 @@
       "steam_turbine": "Steam turbine"
     },
     "information": "Information",
-    "timeAnchoredLabel": "Time anchored",
-    "atBerthLabel": "Time at berth",
     "inputHours": "Enter hours",
     "noRoutes": "No distances found",
     "propulsion": {
@@ -46,6 +45,7 @@
     },
     "route": "Route",
     "routeData": "Route data",
+    "timeAnchoredLabel": "Time anchored",
     "unitHours": "h",
     "vessel": {
       "beam": "Vessel beam",
@@ -89,34 +89,48 @@
     }
   },
   "calculationResult": {
-    "batterySystem": "",
-    "capacity": "",
-    "draftChange": "",
-    "electricalEngines": "",
-    "engineCount": "",
-    "fuelcellSystem": "",
-    "gastanks": "",
-    "hydrogen": "",
-    "power": "",
-    "powerPerEngine": "",
-    "summation": "",
-    "totalVolume": "",
-    "totalWeight": "",
-    "volume": "",
-    "volumePerEngine": "",
-    "weight": "",
-    "weightPerEngine": ""
+    "batterySystem": "Battery system",
+    "capacity": "Capacity",
+    "draftChange": "Change in draft",
+    "electricalEngines": "Electric motors",
+    "electricity": "Calculation Electricity",
+    "engineCount": "Engine count",
+    "fuelcellSystem": "Fuel cell system",
+    "gastanks": "Hydrogen storage",
+    "hydrogen": "Calculation Hydrogen",
+    "power": "Installed power",
+    "powerPerEngine": "Installed power",
+    "summation": "Summary",
+    "tooltips": {
+      "capacity": "This figure is based on the assumption that gas tanks with a pressure of 350 bar are used",
+      "capacityElectricity": "The installed storage capacity of the batteries",
+      "draftChange": "This figure indicates how much the alternative powertrain affects the ship's draft",
+      "power": "This figure describes the installed power for the fuel cell systems",
+      "powerPerEngine": "This figure describes the installed power per electric motor",
+      "totalVolume": "This figure refers to the total volume of the powertrain (electric motor, fuel cell system, gas tanks and hydrogen)",
+      "totalVolumeElectricity": "This figure refers to the total volume of the drivetrain (electric motor and battery system)",
+      "totalWeight": "This figure refers to the total weight of the drivetrain (electric motor, fuel cell system, gas tanks and hydrogen)",
+      "totalWeightElectricity": "This figure refers to the combined weight of the powertrain (electric motor and battery system)",
+      "volume": "This figure refers to the volume of the tanks - not the hydrogen",
+      "weight": "This figure refers to the weight of the tanks - not the hydrogen"
+    },
+    "totalVolume": "Total volume",
+    "totalWeight": "Total weight",
+    "volume": "Volume",
+    "volumePerEngine": "Motor volume",
+    "weight": "Weight",
+    "weightPerEngine": "Motor weight"
   },
   "general": {
     "no": "No",
+    "or": "or",
     "projectName": "Future energy investments for Swedish coasts",
-    "yes": "Yes",
-    "or": "or"
+    "yes": "Yes"
   },
   "helpDialog": {
     "contact": {
-      "tabName": "Contact",
-      "body": "For questions about FEIM or more information about the project. Contact"
+      "body": "For questions about FEIM or more information about the project. Contact",
+      "tabName": "Contact"
     },
     "disclaimer": {
       "paragraph1": "This tool is created and operated by RISE Research Institute of Sweden. The purpose of the tool is to support maritime shipping's energy transition with a focus on electrification solutions and hydrogen use. This thematic focus does not mean that other alternative fuels are not considered equally important in the future fuel mix, but stems from a demand and a need for knowledge from the industry. It is also not excluded that other alternative fuels with associated infrastructure will be included in the FEIM map in the future.",
