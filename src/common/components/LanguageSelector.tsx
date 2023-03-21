@@ -65,8 +65,8 @@ const SelectTrigger = styled(Select.Trigger)`
   gap: ${({ theme }) => theme.spacing.xs};
   border: none;
   background-color: transparent;
-  font-family: inherit;
-  font-size: 1rem;
+  font-family: ${({ theme }) => theme.typography.fontPrimary};
+  font-size: ${({ theme }) => theme.typography.fontSizeDefault};
   color: inherit;
   cursor: pointer;
 `;
@@ -88,14 +88,14 @@ const SelectItem = styled(Select.Item)`
   display: flex;
   align-items: center;
   padding: ${({ theme }) => theme.spacing.default};
-  font-size: 14px;
+  font-size: ${({ theme }) => theme.typography.fontSizeSm};
   color:${({ theme }) => theme.colors.white};
   user-select: none;
   cursor: pointer;
 
   :hover,
   :focus {
-   color: #f0f0f0;
+   color: ${({theme}) => theme.colors.greyLightest};
   }
 `;
 

@@ -49,7 +49,7 @@ const SelectTrigger = styled(RadixSelect.Trigger)`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
   border: ${({ theme }) => theme.text.input.border};
-  border-radius: 0.25rem;
+  border-radius: ${({ theme }) => theme.spacing.xxs};
   background-color: transparent;
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};

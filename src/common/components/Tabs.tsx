@@ -46,7 +46,7 @@ const TabsTrigger = styled(RadixTabs.Trigger)`
   cursor: pointer;
 
   &[data-state="active"] {
-    font-weight: 600;
+    font-weight: ${({ theme }) => theme.typography.fontWeightBold};
     color: ${({ theme }) => theme.colors.primary};
     border-bottom: 1px solid ${({ theme }) => theme.colors.primary};
   }
