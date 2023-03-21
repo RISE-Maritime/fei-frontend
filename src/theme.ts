@@ -40,6 +40,7 @@ export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 const palette = {
   primary: "#019CA6",
   primaryDark: "#107E88",
+  complementary: "#482D55",
   error: "#E83C63",
   errorDark: "#C30B34",
   black: "#222",
@@ -90,6 +91,7 @@ const theme: DefaultTheme = {
   colors: {
     primary: palette.primary,
     primaryDark: palette.primaryDark,
+    complementary: palette.complementary,
     error: palette.error,
     errorDark: palette.errorDark,
     black: palette.black,

@@ -32,6 +32,7 @@ declare module "styled-components" {
       white: Property.Color;
       primary: Property.Color;
       primaryDark: Property.Color;
+      complementary: Property.Color;
       error: Property.Color;
       errorDark: Property.Color;
       grey: Property.Color;

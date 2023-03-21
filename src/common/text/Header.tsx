@@ -5,10 +5,11 @@ import theme from "../../theme";
 type Props = {
   type: keyof typeof theme.headers;
   children: React.ReactNode;
+  className?: string;
 };
 
 const Header: React.FC<Props> = (props) => (
-  <StyledHeader type={props.type} as={props.type}>
+  <StyledHeader type={props.type} as={props.type} className={props.className}>
     {props.children}
   </StyledHeader>
 );

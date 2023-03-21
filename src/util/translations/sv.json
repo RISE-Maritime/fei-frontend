@@ -129,8 +129,14 @@
   },
   "helpDialog": {
     "contact": {
-      "body": "Vid frågor om FEIM eller mer information om projektet. Kontakta",
-      "tabName": "Kontakt"
+      "body": "Vid frågor om FEIM eller mer information om projektet, kontakta",
+      "director": "Enhetschef",
+      "email": "E-post",
+      "location": "Ort",
+      "phone": "Telefon",
+      "projectManager": "Projektledare",
+      "tabName": "Kontakt",
+      "unit": "Enhet"
     },
     "disclaimer": {
       "paragraph1": "Detta verktyg är skapat och driftas av RISE Research Institute of Sweden. Syftet med verktyget är att utgöra ett stöd försjöfartens energiomställning med fokus på elektrifieringslösningar och vätgasanvändning. Denna inriktning innebär inte att andra alternativ bränslen inte anses vara lika viktiga i framtidens bränslemix utan kommer av en efterfrågan och ett kunskapsbehov från industrin. Det är heller inte uteslutet att andra alternativa bränslen med tillhörande infrastruktur kommer inkluderas i verktyget i framtiden.",

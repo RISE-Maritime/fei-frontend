@@ -129,8 +129,14 @@
   },
   "helpDialog": {
     "contact": {
-      "body": "For questions about FEIM or more information about the project. Contact",
-      "tabName": "Contact"
+      "body": "For questions about FEIM or more information about the project, contact",
+      "director": "Director Maritime transport & logistic systems",
+      "email": "Email",
+      "location": "Located",
+      "phone": "Phone",
+      "projectManager": "Project manager",
+      "tabName": "Contact",
+      "unit": "Unit"
     },
     "disclaimer": {
       "paragraph1": "This tool is created and operated by RISE Research Institute of Sweden. The purpose of the tool is to support maritime shipping's energy transition with a focus on electrification solutions and hydrogen use. This thematic focus does not mean that other alternative fuels are not considered equally important in the future fuel mix, but stems from a demand and a need for knowledge from the industry. It is also not excluded that other alternative fuels with associated infrastructure will be included in the FEIM map in the future.",
