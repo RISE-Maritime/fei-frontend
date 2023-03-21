@@ -31,6 +31,9 @@ declare module "styled-components" {
       black: Property.Color;
       white: Property.Color;
       primary: Property.Color;
+      primaryDark: Property.Color;
+      error: Property.Color;
+      errorDark: Property.Color;
       grey: Property.Color;
       greyDark: Property.Color;
       greyLight: Property.Color;
@@ -39,6 +42,18 @@ declare module "styled-components" {
       dividers: Property.Color;
       borderGrey: Property.Color;
     };
+    typography: {
+      fontPrimary: string
+      fontHeading: string,
+      fontWeightBold: string,
+      fontWeightNormal: string,
+      fontSizeXs: string,
+      fontSizeSm: string,
+      fontSizeDefault: string,
+      fontSizeM: string,
+      fontSizeL: string,
+      lineHeightDefault: string,
+    },
     text: {
       primary: TextType;
       error: TextType;

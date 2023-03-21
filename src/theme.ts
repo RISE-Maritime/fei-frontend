@@ -38,8 +38,11 @@ export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 // };
 
 const palette = {
-  cyan: "#019CA6",
-  black: "#000",
+  primary: "#019CA6",
+  primaryDark: "#107E88",
+  error: "#E83C63",
+  errorDark: "#C30B34",
+  black: "#222",
   white: "#fff",
   grey: "#828282",
   greyLightest: "#F6F6F6",
@@ -73,7 +76,7 @@ const buttonText: TextType = {
 const buttons = {
   color: palette.white,
   border: "unset",
-  boxShadow: "inset 0 -2px 0 0 #107E88",
+  boxShadow: `inset 0 -2px 0 0 ${palette.primaryDark}`,
 };
 
 const text = {
@@ -85,7 +88,10 @@ const text = {
 
 const theme: DefaultTheme = {
   colors: {
-    primary: palette.cyan,
+    primary: palette.primary,
+    primaryDark: palette.primaryDark,
+    error: palette.error,
+    errorDark: palette.errorDark,
     black: palette.black,
     white: palette.white,
     navbarBg: palette.black,
@@ -96,6 +102,18 @@ const theme: DefaultTheme = {
     dividers:palette.greyLight,
     borderGrey: palette.greyLight,
   },
+  typography: {
+    fontPrimary: typography.fontPrimary,
+    fontHeading: typography.fontHeading,
+    fontWeightBold: typography.fontWeightBold,
+    fontWeightNormal: typography.fontWeightNormal,
+    fontSizeXs: typography.fontSizeXs,
+    fontSizeSm: typography.fontSizeSm,
+    fontSizeDefault: typography.fontSizeDefault,
+    fontSizeM: typography.fontSizeM,
+    fontSizeL: typography.fontSizeL,
+    lineHeightDefault: typography.lineHeightDefault,
+  },
   text: {
     primary: {
       ...text,
@@ -104,8 +122,8 @@ const theme: DefaultTheme = {
     },
     error: {
       ...text,
-      color: "red",
-      colorContrast: "red",
+      color: palette.error,
+      colorContrast: palette.errorDark,
     },
     chip: {
       color: palette.black,
@@ -119,7 +137,7 @@ const theme: DefaultTheme = {
     },
     tabHeaders: {
       ...text,
-      color: "#828282",
+      color: palette.grey,
       colorContrast: palette.black,
       fontSize: typography.fontSizeSm,
     },
@@ -167,17 +185,17 @@ const theme: DefaultTheme = {
   buttons: {
     primary: {
       ...buttons,
-      backgroundColor: palette.cyan,
-      backgroundColorHover: "#107E88",
+      backgroundColor: palette.primary,
+      backgroundColorHover: palette.primaryDark,
       text: {
         ...buttonText,
       },
     },
     cancel: {
       ...buttons,
-      backgroundColor: "#E83C63",
-      backgroundColorHover: "#C30B34",
-      boxShadow: "inset 0 -2px 0 0 #C30B34",
+      backgroundColor: palette.error,
+      backgroundColorHover: palette.errorDark,
+      boxShadow: `inset 0 -2px 0 0 ${palette.errorDark}`,
       text: {
         ...buttonText,
       },
