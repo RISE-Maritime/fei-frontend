@@ -25,5 +25,7 @@ export default function useScenarioData() {
     )
   }, [])
 
-  return { data, isLoading }
+  const options = Object.keys(data[0] || {}).filter(k => k !== "hexIds")
+
+  return { data, isLoading, options }
 }

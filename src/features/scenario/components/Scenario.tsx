@@ -2,9 +2,11 @@ import styled from "styled-components"
 import useScenarioData from "../hooks/useScenarioData"
 import { RadioGroup } from "../../../common/input"
 import useSelectScenario from "../hooks/useSelectScenario"
+import { useTranslation } from "react-i18next"
 
 export default function Scenario({}) {
-  const { data, isLoading } = useScenarioData()
+  const { data, isLoading, options } = useScenarioData()
+  const { t } = useTranslation()
   const { getSelectedScenario, selectScenario } = useSelectScenario()
 
   const accValue =
@@ -17,15 +19,15 @@ export default function Scenario({}) {
       <RadioGroup
         value={getSelectedScenario() || undefined}
         onValueChange={selectScenario}
-        items={[
-          { key: "accSpeed", label: "Ackumulerad fart" },
-          { key: "emissions", label: "Utsläpp" },
-        ]}
+        items={options.map(option => ({
+          key: option,
+          label: t(`scenario.options.${option}` as any) as string,
+        }))}
       />
       {isLoading && <p>Laddar...</p>}
       {!isLoading && (
         <p>
-          <b>Totalt: </b>
+          <b>{t("scenario.total")}: </b>
           {accValue}
         </p>
       )}

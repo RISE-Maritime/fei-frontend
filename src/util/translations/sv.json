@@ -137,6 +137,13 @@
     "operational": "I drift",
     "operationalFrom": "I drift från"
   },
+  "scenario": {
+    "options": {
+      "accSpeed": "Ackumulerad fart",
+      "emissions": "Utsläpp"
+    },
+    "total": "Totalt"
+  },
   "search": {
     "filter": "Filtrera",
     "results_one": "{{count}} träff",

@@ -137,6 +137,13 @@
     "operational": "",
     "operationalFrom": ""
   },
+  "scenario": {
+    "options": {
+      "accSpeed": "Accumulated speed",
+      "emissions": "Emissions"
+    },
+    "total": "Total"
+  },
   "search": {
     "filter": "",
     "results_one": "{{count}} result",

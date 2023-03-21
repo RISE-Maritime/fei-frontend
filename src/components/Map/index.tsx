@@ -10,7 +10,7 @@ import MapGL, {
 } from "react-map-gl"
 import VOYAGER from "./voyager.json"
 
-import maplibregl from "maplibre-gl" // ! is important here
+import maplibregl, { Entry } from "maplibre-gl" // ! is important here
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
 import InfrastructurePin from "./InfrastructurePin"
 import { useRecoilValue } from "recoil"
@@ -31,6 +31,13 @@ type VoyagePoint = {
   lng: number
 }
 
+type MouseCoordinates = {
+  lat: number
+  lon: number
+  x: number
+  y: number
+}
+
 export default function Map() {
   const { selectInstallation, selectedInstallation } =
     useInstallationSelection()
@@ -39,13 +46,11 @@ export default function Map() {
   const { map } = useMap()
   const { isIndexActive } = useActiveFunctions()
   const showScenario = isIndexActive(1)
+  const [selectedScenarioEntry, setSelectedScenarioEntry] =
+    useState<Entry | null>(null)
   const heatmapLayer = useHeatmapLayer()
-  const [mouseCoordinates, setMouseCoordinates] = useState<{
-    lat: number
-    lon: number
-    x: number
-    y: number
-  }>({ lat: 0, lon: 0, x: 0, y: 0 })
+  const [mouseCoordinates, setMouseCoordinates] =
+    useState<MouseCoordinates | null>(null)
 
   const {
     onAddVoyageLeg,
@@ -257,8 +262,15 @@ export default function Map() {
             y: e.point.y,
           })
         }
+        onMouseOut={e => setMouseCoordinates(null)}
       >
-        <HexTooltip {...mouseCoordinates} />
+        <HexTooltip
+          lat={mouseCoordinates?.lat}
+          lon={mouseCoordinates?.lon}
+          x={mouseCoordinates?.x}
+          y={mouseCoordinates?.y}
+          setSelectedHex={entry => heatmapLayer.setProps}
+        />
         <GeolocateControl position="top-right" />
         {pins}
         {isIndexActive(2) && voyageMarkers}
