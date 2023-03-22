@@ -30,28 +30,13 @@ pip install -r requirements.txt -r requirements_dev.txt
 npm install frontend
 ```
 
-3. In different terminal windows:
+3. Start the React server.
 
-   a. Start Traefik in its development configuration:
+```cmd
+npm start
+```
 
-   ```
-   docker-compose -f docker-compose.dev.yml up
-   ```
-
-   b. Run:
-
-   ```cmd
-   export $(xargs < .env) && uvicorn backend.main:app --reload --port 8000
-   ```
-
-   c. Start the React development server:
-
-   ```cmd
-   cd frontend
-   npm start
-   ```
-
-   The API's documentation is available at `http://localhost/api/docs`
+The API's documentation is available at `http://localhost/api/docs`
 
 --- Translations
 

@@ -9,12 +9,10 @@ import {
   SimpleForm,
   Datagrid,
   regex,
-  email,
   TextField,
   NumberField,
   UrlField,
   BooleanField,
-  EmailField,
   NumberInput,
   TextInput,
   BooleanInput,
@@ -22,8 +20,11 @@ import {
   maxValue,
   minLength,
   maxLength,
+  useTranslate
 } from "react-admin";
 import { useWatch } from "react-hook-form";
+import { Chip } from '@mui/material';
+
 
 const types = ["hydrogen", "electricity"];
 
@@ -62,8 +63,18 @@ const NullableTextInput = ({
   />
 );
 
-export const InfrastructureList = () => (
-  <List>
+const QuickFilter = ({ label }) => {
+  const translate = useTranslate();
+  return <Chip sx={{ marginBottom: 1 }} label={translate(label)} />;
+};
+
+const postFilters = [
+  <QuickFilter source="not_approved" label="Not Approved" defaultValue={true} />,
+
+];
+
+export const InfrastructureList = (props) => (
+  <List {...props} filters={postFilters}>
     <Datagrid rowClick="edit">
       <TextField source="id" />
       <TextField source="name" />
@@ -76,8 +87,8 @@ export const InfrastructureList = () => (
       <TextField source="type" />
       <TextField source="subtype" />
       <UrlField source="website" />
-      <EmailField source="email" />
-      <TextField source="telephone" />
+      <TextField source="created" />
+      <TextField source="updated" />
       <BooleanField source="approved" />
     </Datagrid>
   </List>
@@ -116,11 +127,7 @@ const validateWebsite = regex(
   /[-a-zA-Z0-9@:%._+~#=]{1,256}.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&//=]*)/,
   "Must be a valid URL"
 );
-const validateEmail = email("Must be a valid email.");
-const validateTelephone = regex(
-  /^[+]?[(]?[0-9]{2,3}[)]?([-\s.]?[0-9])+/,
-  "Must be a valide telephone number (e.g. +46 123 123)"
-);
+
 
 export const InfrastructureEdit = () => (
   <Edit title={<InfrastructureName />}>
@@ -145,8 +152,7 @@ export const InfrastructureEdit = () => (
       />
       <SubtypeInput source="subtype" />
       <NullableTextInput source="website" validate={validateWebsite} />
-      <NullableTextInput source="email" validate={validateEmail} />
-      <NullableTextInput source="telephone" validate={validateTelephone} />
+
       <BooleanInput source="approved" />
     </SimpleForm>
   </Edit>
@@ -175,8 +181,7 @@ export const InfrastructureCreate = (props) => (
       />
       <SubtypeInput source="subtype" />
       <NullableTextInput source="website" validate={validateWebsite} />
-      <NullableTextInput source="email" validate={validateEmail} />
-      <NullableTextInput source="telephone" validate={validateTelephone} />
+
     </SimpleForm>
   </Create>
 );
