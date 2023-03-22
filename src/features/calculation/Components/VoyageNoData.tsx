@@ -1,19 +1,19 @@
-import { faBars, faLocationDot } from "@fortawesome/free-solid-svg-icons";
-import React, { useContext } from "react";
-import { useTranslation } from "react-i18next";
-import { IconButton } from "../../../common/buttons";
-import { Flex } from "../../../common/containers";
-import styled from "styled-components/macro";
-import { CalculationContext } from "../contexts/CalculationHandler";
+import { faBars, faLocationDot } from "@fortawesome/free-solid-svg-icons"
+import React, { useContext } from "react"
+import { useTranslation } from "react-i18next"
+import { IconButton } from "../../../common/buttons"
+import { Flex } from "../../../common/containers"
+import styled from "styled-components/macro"
+import { CalculationContext } from "../contexts/CalculationHandler"
 
 type Props = {
-  onListClick: () => void;
-  onMapClick: () => void;
-};
+  onListClick: () => void
+  onMapClick: () => void
+}
 
 const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
-  const { t } = useTranslation();
-  const { editingVoyage } = useContext(CalculationContext);
+  const { t } = useTranslation()
+  const { editingVoyage } = useContext(CalculationContext)
   return (
     <>
       <Text>{t("calculationInput.noRoutes")}</Text>
@@ -33,11 +33,11 @@ const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
         </StyledFlex>
       )}
     </>
-  );
-};
+  )
+}
 
 const Text = styled.p`
-  margin-top: ${({theme}) => theme.spacing.xs};
+  margin-top: ${({ theme }) => theme.spacing.xs};
   margin-bottom: 0;
 `
 
@@ -47,7 +47,7 @@ const EditingVoyageText = styled.p`
 `
 
 const StyledFlex = styled(Flex)`
-  margin-top: ${({theme}) => theme.spacing.md};
+  margin-top: ${({ theme }) => theme.spacing.md};
 `
 
-export default VoyageNoData;
+export default VoyageNoData

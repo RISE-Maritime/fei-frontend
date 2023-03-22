@@ -1,30 +1,27 @@
-import React from "react";
-import styled from "styled-components/macro";
-import { VoyageData, VoyageLeg } from "../types/calculationTypes";
-import Label from "../../../common/input/Label";
-import { Input } from "../../../common/input";
-import { Flex, Grid } from "../../../common/containers";
-import { useTranslation } from "react-i18next";
-import { Header } from "../../../common/text";
-import VoyageNoData from "./VoyageNoData";
-import { Icon } from "../../../common/components";
-import {
-  faClose,
-  faPlus,
-} from "@fortawesome/free-solid-svg-icons";
-import { IconButton } from "../../../common/buttons";
+import React from "react"
+import styled from "styled-components/macro"
+import { VoyageData, VoyageLeg } from "../types/calculationTypes"
+import Label from "../../../common/input/Label"
+import { Input } from "../../../common/input"
+import { Flex, Grid } from "../../../common/containers"
+import { useTranslation } from "react-i18next"
+import { Header } from "../../../common/text"
+import VoyageNoData from "./VoyageNoData"
+import { Icon } from "../../../common/components"
+import { faClose, faPlus } from "@fortawesome/free-solid-svg-icons"
+import { IconButton } from "../../../common/buttons"
 
 interface Props {
-  setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;
-  addVoyageLeg: () => void;
-  removeVoyageLeg: (index: number) => void;
-  voyageLegs: Array<Partial<VoyageLeg>>;
-  voyageSummary: Partial<VoyageData>;
-  setVoyageSummary: (field: keyof VoyageData, value: number) => void;
-  editingVoyage: boolean;
-  setEditingVoyage: (editing: boolean) => void;
-  clearVoyageLegs: () => void;
-  voyageByMap: boolean;
+  setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void
+  addVoyageLeg: () => void
+  removeVoyageLeg: (index: number) => void
+  voyageLegs: Array<Partial<VoyageLeg>>
+  voyageSummary: Partial<VoyageData>
+  setVoyageSummary: (field: keyof VoyageData, value: number) => void
+  editingVoyage: boolean
+  setEditingVoyage: (editing: boolean) => void
+  clearVoyageLegs: () => void
+  voyageByMap: boolean
 }
 
 const Voyage: React.FC<Props> = ({
@@ -39,7 +36,7 @@ const Voyage: React.FC<Props> = ({
   clearVoyageLegs,
   voyageByMap,
 }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <>
@@ -47,7 +44,7 @@ const Voyage: React.FC<Props> = ({
         <Label label={t("calculationInput.atBerthLabel")}>
           <Input
             placeholder={t("calculationInput.inputHours")}
-            onChange={(e) =>
+            onChange={e =>
               setVoyageSummary(
                 "time_at_berth",
                 Math.min(Number.parseFloat(e.target.value), 24 * 365)
@@ -61,7 +58,7 @@ const Voyage: React.FC<Props> = ({
         <Label label={t("calculationInput.timeAnchoredLabel")}>
           <Input
             placeholder={t("calculationInput.inputHours")}
-            onChange={(e) =>
+            onChange={e =>
               setVoyageSummary(
                 "time_anchored",
                 Math.min(Number.parseFloat(e.target.value), 24 * 365)
@@ -79,11 +76,11 @@ const Voyage: React.FC<Props> = ({
         {voyageInformation.length <= 0 && (
           <VoyageNoData
             onListClick={() => {
-              setEditingVoyage(false);
-              addVoyageLeg();
+              setEditingVoyage(false)
+              addVoyageLeg()
             }}
             onMapClick={() => {
-              setEditingVoyage(true);
+              setEditingVoyage(true)
             }}
           />
         )}
@@ -105,7 +102,7 @@ const Voyage: React.FC<Props> = ({
                   className="input-first"
                   disabled={voyageByMap}
                   type="number"
-                  onChange={(e) =>
+                  onChange={e =>
                     setVoyageInformation(i, {
                       ...voyage,
                       length: Number.parseFloat(e.target.value ?? "0") ?? 0,
@@ -116,7 +113,7 @@ const Voyage: React.FC<Props> = ({
                 />
                 <VoyageInput
                   type="number"
-                  onChange={(e) =>
+                  onChange={e =>
                     setVoyageInformation(i, {
                       ...voyage,
                       depth: Math.min(
@@ -130,7 +127,7 @@ const Voyage: React.FC<Props> = ({
                 />
                 <VoyageInput
                   type="number"
-                  onChange={(e) =>
+                  onChange={e =>
                     setVoyageInformation(i, {
                       ...voyage,
                       speed: Math.min(
@@ -144,7 +141,10 @@ const Voyage: React.FC<Props> = ({
                 />
 
                 {!voyageByMap && (
-                  <StyledIcon icon={faClose} onClick={() => removeVoyageLeg(i)} />
+                  <StyledIcon
+                    icon={faClose}
+                    onClick={() => removeVoyageLeg(i)}
+                  />
                 )}
 
                 {voyageByMap && <span></span>}
@@ -183,13 +183,13 @@ const Voyage: React.FC<Props> = ({
         )}
       </Section>
     </>
-  );
-};
+  )
+}
 
 const VoyageGrid = styled(Grid)`
   margin-top: ${({ theme }) => theme.spacing.sm};
   margin-bottom: ${({ theme }) => theme.spacing.md};
-`;
+`
 
 const Section = styled.div`
   margin-top: ${({ theme }) => theme.spacing.md};
@@ -204,7 +204,7 @@ const Cell = styled.div`
   &:first-child {
     border-left: 1px solid ${({ theme }) => theme.colors.borderGrey};
   }
-`;
+`
 
 const CellLabel = styled.p`
   margin-top: 0;
@@ -229,10 +229,10 @@ const VoyageInput = styled(Input)`
   + span {
     border-radius: 0;
   }
-`;
-
-const StyledIcon = styled(Icon)`
-  margin-left:  ${({ theme }) => theme.spacing.xs};
 `
 
-export default Voyage;
+const StyledIcon = styled(Icon)`
+  margin-left: ${({ theme }) => theme.spacing.xs};
+`
+
+export default Voyage
