@@ -21,11 +21,11 @@ export default function useScenarioData() {
           data: dummy.map(e => ({ ...e, emissions: Math.random() * 10000 })),
           isLoading: false,
         }),
-      2000
+      1
     )
   }, [])
 
-  const options = Object.keys(data[0] || {}).filter(k => k !== "hexIds")
+  const scenarios = Object.keys(data[0] || {}).filter(k => k !== "hexIds")
 
-  return { data, isLoading, options }
+  return { data, isLoading, scenarios }
 }

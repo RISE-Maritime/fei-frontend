@@ -138,7 +138,7 @@
     "operationalFrom": "I drift från"
   },
   "scenario": {
-    "options": {
+    "scenarios": {
       "accSpeed": "Ackumulerad fart",
       "emissions": "Utsläpp"
     },

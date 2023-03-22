@@ -9,11 +9,11 @@ type Props = {
   lon: number | undefined
   x: number | undefined
   y: number | undefined
-  setSelectedHex: (entry: Entry) => void
+  setSelectedHex: (entry: Entry | null) => void
 }
 
 export default function HexTooltip({ lat, lon, x, y, setSelectedHex }: Props) {
-  const { data } = useScenarioData()
+  const { data, scenarios } = useScenarioData()
   const { isIndexActive } = useActiveFunctions()
   const { t } = useTranslation()
 
@@ -24,17 +24,18 @@ export default function HexTooltip({ lat, lon, x, y, setSelectedHex }: Props) {
   const cell = latLngToCell(lat, lon, 5)
   const entry = data.find(e => e.hexIds.includes(cell))
 
-  if (!entry) return null
+  if (!entry) {
+    setSelectedHex(null)
+    return null
+  }
 
   setSelectedHex(entry)
 
-  const attrs = Object.keys(entry).filter(k => k !== "hexIds")
-
   return (
     <Popup style={{ left: x + 20, top: y + 20 }}>
-      {attrs.map(attr => (
+      {scenarios.map(attr => (
         <Row key={attr}>
-          <Text key={attr}>{t(`scenario.options.${attr}` as any)}:</Text>
+          <Text key={attr}>{t(`scenario.scenarios.${attr}` as any)}:</Text>
           <Text>
             <b>{Math.round((entry[attr] as number) / 1000)}k</b>
           </Text>

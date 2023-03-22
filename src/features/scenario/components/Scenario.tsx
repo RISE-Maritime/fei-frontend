@@ -5,7 +5,7 @@ import useSelectScenario from "../hooks/useSelectScenario"
 import { useTranslation } from "react-i18next"
 
 export default function Scenario({}) {
-  const { data, isLoading, options } = useScenarioData()
+  const { data, isLoading, scenarios } = useScenarioData()
   const { t } = useTranslation()
   const { getSelectedScenario, selectScenario } = useSelectScenario()
 
@@ -19,9 +19,9 @@ export default function Scenario({}) {
       <RadioGroup
         value={getSelectedScenario() || undefined}
         onValueChange={selectScenario}
-        items={options.map(option => ({
-          key: option,
-          label: t(`scenario.options.${option}` as any) as string,
+        items={scenarios.map(scenario => ({
+          key: scenario,
+          label: t(`scenario.scenarios.${scenario}` as any) as string,
         }))}
       />
       {isLoading && <p>Laddar...</p>}

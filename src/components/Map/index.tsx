@@ -1,4 +1,4 @@
-import React, { useEffect } from "react"
+import React, { useEffect, useRef } from "react"
 import { useCallback, useContext, useMemo, useState } from "react"
 import MapGL, {
   GeolocateControl,
@@ -10,7 +10,7 @@ import MapGL, {
 } from "react-map-gl"
 import VOYAGER from "./voyager.json"
 
-import maplibregl, { Entry } from "maplibre-gl" // ! is important here
+import maplibregl from "maplibre-gl" // ! is important here
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
 import InfrastructurePin from "./InfrastructurePin"
 import { useRecoilValue } from "recoil"
@@ -24,6 +24,7 @@ import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit"
 import styled from "styled-components/macro"
 import { useHeatmapLayer } from "../../features/scenario/hooks/map"
 import HexTooltip from "../../features/scenario/components/HexTooltip"
+import { Entry } from "../../features/scenario/hooks/useScenarioData"
 
 type VoyagePoint = {
   key: string
@@ -46,11 +47,16 @@ export default function Map() {
   const { map } = useMap()
   const { isIndexActive } = useActiveFunctions()
   const showScenario = isIndexActive(1)
-  const [selectedScenarioEntry, setSelectedScenarioEntry] =
-    useState<Entry | null>(null)
-  const heatmapLayer = useHeatmapLayer()
   const [mouseCoordinates, setMouseCoordinates] =
     useState<MouseCoordinates | null>(null)
+
+  const [selectedScenarioHex, setSelectedScenarioHex] = useState<Entry | null>(
+    null
+  )
+
+  const heatmapLayer = useHeatmapLayer({
+    selectedEntry: selectedScenarioHex,
+  })
 
   const {
     onAddVoyageLeg,
@@ -72,12 +78,9 @@ export default function Map() {
   }, [selectedInstallation, map])
 
   useEffect(() => {
-    if (map?.getMap().getLayer(heatmapLayer.id)) {
-      map?.getMap().removeLayer(heatmapLayer.id)
-    }
-
-    if (showScenario) {
-      setTimeout(() => map?.getMap().addLayer(heatmapLayer), 1)
+    // Add layer if not present
+    if (!map?.getMap().getLayer(heatmapLayer.id)) {
+      map?.getMap().addLayer(heatmapLayer)
     }
   }, [map, showScenario, heatmapLayer])
 
@@ -269,7 +272,7 @@ export default function Map() {
           lon={mouseCoordinates?.lon}
           x={mouseCoordinates?.x}
           y={mouseCoordinates?.y}
-          setSelectedHex={entry => heatmapLayer.setProps}
+          setSelectedHex={setSelectedScenarioHex}
         />
         <GeolocateControl position="top-right" />
         {pins}

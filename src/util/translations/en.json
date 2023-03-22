@@ -138,7 +138,7 @@
     "operationalFrom": ""
   },
   "scenario": {
-    "options": {
+    "scenarios": {
       "accSpeed": "Accumulated speed",
       "emissions": "Emissions"
     },

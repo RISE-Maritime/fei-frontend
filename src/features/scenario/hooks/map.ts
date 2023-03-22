@@ -3,17 +3,23 @@ import { MapboxLayer } from "@deck.gl/mapbox/typed"
 import hexRgb from "hex-rgb"
 import useScenarioData, { Entry } from "./useScenarioData"
 import useSelectScenario from "./useSelectScenario"
-import { useMemo } from "react"
+import { useEffect, useMemo, useRef } from "react"
+import { Color, Accessor } from "@deck.gl/core/typed"
 
 const MAX_ALPHA = 200
 
-export const useHeatmapLayer = () => {
+type Props = {
+  selectedEntry: Entry | null
+}
+
+export const useHeatmapLayer = (props?: Props) => {
+  const { selectedEntry } = props || {}
   const { data } = useScenarioData()
   const { getSelectedScenario } = useSelectScenario()
   const selectedScenario = getSelectedScenario()
 
-  return useMemo(() => {
-    const getFillColor = (d: any) => {
+  const getFillColor = useMemo<Accessor<Entry, Color>>(
+    () => (d: any) => {
       const maxValue =
         Math.max(...data.map(entry => entry[selectedScenario] as number)) || 1
 
@@ -23,22 +29,50 @@ export const useHeatmapLayer = () => {
       const alpha = MAX_ALPHA - MAX_ALPHA * Math.pow(fraction - 1, 2)
 
       return hexRgb("#482d55", { format: "array", alpha })
-    }
+    },
+    [data, selectedScenario]
+  )
 
-    return new MapboxLayer<
-      H3ClusterLayer<Entry, { type: typeof H3ClusterLayer }>
-    >({
+  const getLineWidth = useMemo<Accessor<Entry, number>>(
+    () => (d: any) => {
+      if (selectedEntry?.hexIds === d.__source.object.hexIds) {
+        return 6
+      }
+
+      return 1
+    },
+    [selectedEntry]
+  )
+
+  const mapRef = useRef(
+    new MapboxLayer<H3ClusterLayer<Entry, { type: typeof H3ClusterLayer }>>({
       id: `scenario`,
-      data: data as Entry[],
+      data,
       pickable: true,
       stroked: true,
       filled: true,
       extruded: false,
       getHexagons: d => d.hexIds,
-      getFillColor,
-      getLineColor: d => [255, 255, 255, 150],
+      getLineColor: d => [255, 255, 255, 255],
+      getLineWidth: d => 10000,
+      lineWidthUnits: "pixels",
       lineWidthMinPixels: 1,
       type: H3ClusterLayer,
     })
-  }, [data, selectedScenario])
+  )
+
+  useEffect(() => {
+    mapRef.current.setProps({
+      id: "scenario",
+      getFillColor,
+      getLineWidth,
+      data,
+      updateTriggers: {
+        getFillColor: [data],
+        getLineWidth: [selectedEntry],
+      },
+    })
+  }, [data, getFillColor, selectedEntry, getLineWidth])
+
+  return mapRef.current
 }
