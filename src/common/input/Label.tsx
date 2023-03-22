@@ -22,13 +22,15 @@ const Label: React.FC<Props> = ({ label, tooltip, ...props }) => {
   };
 
   return (
-    <Flex column gap="8px">
+    <Flex column gap="0.5rem">
       <RadixLabelRoot htmlFor={id.current} {...props}>
         {label}
         {tooltip && (
-          <Tooltip tooltip={tooltip}>
-            <Icon icon={faQuestionCircle} />
-          </Tooltip>
+          <TooltipWrapper>
+            <Tooltip tooltip={tooltip}>
+              <StyledIcon icon={faQuestionCircle} size="xs"/>
+            </Tooltip>
+          </TooltipWrapper>
         )}
       </RadixLabelRoot>
       {renderChildren()}
@@ -37,17 +39,22 @@ const Label: React.FC<Props> = ({ label, tooltip, ...props }) => {
 };
 
 const RadixLabelRoot = styled(RadixLabel.Root)`
-  text-transform: capitalize;
+  position: relative;
+  align-self: flex-start;
   font-family: ${({ theme }) => theme.text.label.fontFamily};
   font-size: ${({ theme }) => theme.text.label.fontSize};
-  border: ${({ theme }) => theme.text.label.border};
   color: ${({ theme }) => theme.text.label.color};
-  background-color: ${({ theme }) => theme.text.label.backgroundColor};
-  line-height: ${({ theme }) => theme.text.label.lineHeight};
-
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.sm};
+  line-height: 1;
 `;
+
+const TooltipWrapper = styled.span`
+  position: absolute;
+  top: -6px;
+  right: -1rem;
+`
+
+const StyledIcon = styled(Icon)`
+  color: ${({theme}) => theme.colors.greyDark};
+`
 
 export default Label;

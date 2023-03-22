@@ -36,15 +36,15 @@ const RadioGroup: React.FC<Props> = ({ items, ...props }) => {
 const ItemContainer = styled.div`
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: ${({ theme }) => theme.spacing.xs};
   cursor: pointer;
 `;
 
 const SelectedDot = styled.span`
   border-radius: 100%;
   background-color: ${({ theme }) => theme.colors.primary};
-  height: 12px;
-  width: 12px;
+  height: ${({ theme }) => theme.spacing.sm};
+  width: ${({ theme }) => theme.spacing.sm};
 `;
 
 const RadioGroupRoot = styled(RadixRadioGroup.Root)`
@@ -55,8 +55,8 @@ const RadioGroupRoot = styled(RadixRadioGroup.Root)`
 `;
 const RadioGroupItem = styled(RadixRadioGroup.Item)`
   all: unset;
-  width: 16px;
-  height: 16px;
+  width: ${({ theme }) => theme.spacing.default};
+  height: ${({ theme }) => theme.spacing.default};
   border-radius: 100%;
   color: ${({ theme }) => theme.colors.primary};
   border: 1px solid ${({ theme }) => theme.colors.primary};

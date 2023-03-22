@@ -64,6 +64,7 @@ export default function Map() {
     voyageLegs,
     onReplaceVoyageLegs,
     editingVoyage,
+    voyageByMap,
   } = useContext(CalculationContext)
 
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([])
@@ -243,10 +244,11 @@ export default function Map() {
     })
   }, [voyagePoints, onSetVoyageInformation, voyageLegs])
 
+  const crossHairCursor = editingVoyage && voyageByMap
   return (
     <>
       <MapGL
-        cursor={editingVoyage ? "crosshair" : undefined}
+        cursor={crossHairCursor ? "crosshair" : undefined}
         id="map"
         mapLib={maplibregl}
         mapStyle={VOYAGER as any}
@@ -279,7 +281,6 @@ export default function Map() {
         {isIndexActive(2) && voyageMarkers}
         {isIndexActive(2) && voyageLines}
         {isIndexActive(2) && voyagePoints.length > 1 && popups}
-        {/* <CalculationResult /> */}
       </MapGL>
       {editingVoyage && isIndexActive(2) && <VoyageMapEdit />}
     </>

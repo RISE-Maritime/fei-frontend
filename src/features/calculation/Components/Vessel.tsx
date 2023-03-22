@@ -7,14 +7,12 @@ import {
   VESSEL_TYPE,
 } from "../model/vesselInformation";
 import { CalculationVessel } from "../types/calculationTypes";
-import { Flex, Grid } from "../../../common/containers";
+import { Grid } from "../../../common/containers";
 import Label from "../../../common/input/Label";
 import { useTranslation } from "react-i18next";
 import { Checkbox, Input, RadioGroup, Select } from "../../../common/input";
 import styled from "styled-components/macro";
 import { Header } from "../../../common/text";
-import { Icon } from "../../../common/components";
-import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 
 interface Props {
   data: Partial<CalculationVessel>;
@@ -77,139 +75,154 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
   ]);
 
   return (
-    <Container columnsTemplate="1fr 1fr" gap="10px">
+    <div>
       {/* VESSEL */}
-      <FullWidth>
-        <Header type="h2">{t("calculationInput.vessel.header")}</Header>
-      </FullWidth>
-
-      <Label tooltip="Hejsan svejsan" label={t("calculationInput.vessel.type")}>
-        <Select
-          items={VESSEL_TYPE.flatMap((category) =>
-            category.types.flatMap((type) => ({
-              name: vesselTypeTranslations.get(type) ?? "Translation missing",
-              key: type,
-            }))
-          )}
-          selectedItem={data.type ?? null}
-          onChange={(value) => updateData("type", value)}
-        />
-      </Label>
-      <Label label={t("calculationInput.vessel.size")}>
-        <Input
-          unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
-          disabled={!data.type}
-          type="number"
-          value={data.size}
-          onChange={(e) => updateData("size", parseFloat(e.target.value))}
-        ></Input>
-      </Label>
-      <Label label={t("calculationInput.vessel.length")}>
-        <Input
-          value={data.length ?? ""}
-          onChange={(e) => updateData("length", parseFloat(e.target.value))}
-          type="number"
-          unit="m"
-        ></Input>
-      </Label>
-      <Label label={t("calculationInput.vessel.beam")}>
-        <Input
-          value={data.beam ?? ""}
-          onChange={(e) => updateData("beam", parseFloat(e.target.value))}
-          type="number"
-          unit="m"
-        ></Input>
-      </Label>
-      <Label label={t("calculationInput.vessel.speed")}>
-        <Input
-          value={data.design_speed ?? ""}
-          onChange={(e) =>
-            updateData("design_speed", parseFloat(e.target.value))
-          }
-          type="number"
-          unit="kn"
-        ></Input>
-      </Label>
-      <Label label={t("calculationInput.vessel.draft")}>
-        <Input
-          type="number"
-          unit="m"
-          value={data.design_draft}
-          onChange={(e) =>
-            updateData("design_draft", parseFloat(e.target.value))
-          }
-        ></Input>
-      </Label>
-      <FullWidth>
-        <Checkbox
-          id="vessel-double-sided"
-          label={t("calculationInput.vessel.doubleSided")}
-          checked={data.double_ended ?? false}
-          onCheckedChange={(checked) => updateData("double_ended", checked)}
-        />
-      </FullWidth>
+      <Header type="h2">{t("calculationInput.vessel.header")}</Header>
+      <StyledGrid columnsTemplate="50% 1fr" gap="1rem">
+        <Label label={t("calculationInput.vessel.type")}>
+          <Select
+            items={VESSEL_TYPE.flatMap((category) =>
+              category.types.flatMap((type) => ({
+                name: vesselTypeTranslations.get(type) ?? "Translation missing",
+                key: type,
+              }))
+            )}
+            selectedItem={data.type ?? null}
+            onChange={(value) => updateData("type", value)}
+          />
+        </Label>
+        <Label
+          label={t("calculationInput.vessel.size")}
+          tooltip={t("calculationInput.vessel.sizeTooltip")}
+        >
+          <Input
+            unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
+            disabled={!data.type}
+            type="number"
+            value={data.size}
+            onChange={(e) => updateData("size", parseFloat(e.target.value))}
+          />
+        </Label>
+        <Label
+          label={t("calculationInput.vessel.length")}
+          tooltip={t("calculationInput.vessel.lengthTooltip")}
+        >
+          <Input
+            value={data.length ?? ""}
+            onChange={(e) => updateData("length", parseFloat(e.target.value))}
+            type="number"
+            unit="m"
+          />
+        </Label>
+        <Label label={t("calculationInput.vessel.beam")}>
+          <Input
+            value={data.beam ?? ""}
+            onChange={(e) => updateData("beam", parseFloat(e.target.value))}
+            type="number"
+            unit="m"
+          />
+        </Label>
+        <Label
+          label={t("calculationInput.vessel.speed")}
+          tooltip={t("calculationInput.vessel.speedTooltip")}
+        >
+          <Input
+            value={data.design_speed ?? ""}
+            onChange={(e) =>
+              updateData("design_speed", parseFloat(e.target.value))
+            }
+            type="number"
+            unit="kn"
+          />
+        </Label>
+        <Label
+          label={t("calculationInput.vessel.draft")}
+          tooltip={t("calculationInput.vessel.draftTooltip")}
+        >
+          <Input
+            type="number"
+            unit="m"
+            value={data.design_draft}
+            onChange={(e) =>
+              updateData("design_draft", parseFloat(e.target.value))
+            }
+          />
+        </Label>
+        <FullWidth>
+          <Checkbox
+            id="vessel-double-sided"
+            label={t("calculationInput.vessel.doubleSided")}
+            checked={data.double_ended ?? false}
+            onCheckedChange={(checked) => updateData("double_ended", checked)}
+          />
+        </FullWidth>
+      </StyledGrid>
 
       {/* ENGINE */}
-      <FullWidth>
-        <Header type="h2">{t("calculationInput.propulsion.header")}</Header>
-      </FullWidth>
-      <Label label={t("calculationInput.propulsion.type")}>
-        <Select
-          items={ENGINE_TYPES.map((type) => ({
-            key: type,
-            name: engineTypeTranslations.get(type) ?? "Missing translation",
-          }))}
-          selectedItem={data.propulsion_engine_type}
-          onChange={(newSelected) =>
-            updateData("propulsion_engine_type", newSelected)
-          }
-        />
-      </Label>
-      <Label label={t("calculationInput.propulsion.count")}>
-        <RadioGroup
-          value={data.number_of_propulsion_engines?.toString()}
-          onValueChange={(newValue) =>
-            updateData("number_of_propulsion_engines", parseInt(newValue))
-          }
-          items={[
-            { key: "1", label: "1" },
-            { key: "2", label: "2" },
-          ]}
-        />
-      </Label>
-      <Label label={t("calculationInput.propulsion.power")}>
-        <Input
-          value={data.propulsion_engine_power ?? ""}
-          onChange={(e) =>
-            updateData("propulsion_engine_power", parseFloat(e.target.value))
-          }
-          type="number"
-          unit="kW"
-        ></Input>
-      </Label>
-      <Label label={t("calculationInput.propulsion.age")}>
-        <Select
-          items={ENGINE_AGE.map((age) => ({
-            key: age,
-            name: engineAgeTranslations.get(age) ?? "Missing translation",
-          }))}
-          selectedItem={data.propulsion_engine_age}
-          onChange={(newAge) => updateData("propulsion_engine_age", newAge)}
-        />
-      </Label>
-      <Label label={t("calculationInput.propulsion.fuelType")}>
-        <Select
-          items={ENGINE_FUEL_TYPES.map((type) => ({
-            key: type,
-            name: engineFuelTypeTranslations.get(type) ?? "Missing translation",
-          }))}
-          selectedItem={data.propulsion_engine_fuel_type}
-          onChange={(newType) =>
-            updateData("propulsion_engine_fuel_type", newType)
-          }
-        />
-      </Label>
-    </Container>
+      <Header type="h2">{t("calculationInput.propulsion.header")}</Header>
+      <StyledGrid columnsTemplate="50% 1fr" gap="1rem">
+        <Label label={t("calculationInput.propulsion.type")}>
+          <Select
+            items={ENGINE_TYPES.map((type) => ({
+              key: type,
+              name: engineTypeTranslations.get(type) ?? "Missing translation",
+            }))}
+            selectedItem={data.propulsion_engine_type}
+            onChange={(newSelected) =>
+              updateData("propulsion_engine_type", newSelected)
+            }
+          />
+        </Label>
+        <Label label={t("calculationInput.propulsion.count")}>
+          <RadioGroup
+            value={data.number_of_propulsion_engines?.toString()}
+            onValueChange={(newValue) =>
+              updateData("number_of_propulsion_engines", parseInt(newValue))
+            }
+            items={[
+              { key: "1", label: "1" },
+              { key: "2", label: "2" },
+            ]}
+          />
+        </Label>
+        <Label
+          label={t("calculationInput.propulsion.power")}
+          tooltip={t("calculationInput.propulsion.powerTooltip")}
+        >
+          <Input
+            value={data.propulsion_engine_power ?? ""}
+            onChange={(e) =>
+              updateData("propulsion_engine_power", parseFloat(e.target.value))
+            }
+            type="number"
+            unit="kW"
+          />
+        </Label>
+        <Label label={t("calculationInput.propulsion.age")}>
+          <Select
+            items={ENGINE_AGE.map((age) => ({
+              key: age,
+              name: engineAgeTranslations.get(age) ?? "Missing translation",
+            }))}
+            selectedItem={data.propulsion_engine_age}
+            onChange={(newAge) => updateData("propulsion_engine_age", newAge)}
+          />
+        </Label>
+        <Label label={t("calculationInput.propulsion.fuelType")}>
+          <Select
+            items={ENGINE_FUEL_TYPES.map((type) => ({
+              key: type,
+              name:
+                engineFuelTypeTranslations.get(type) ?? "Missing translation",
+            }))}
+            selectedItem={data.propulsion_engine_fuel_type}
+            onChange={(newType) =>
+              updateData("propulsion_engine_fuel_type", newType)
+            }
+          />
+        </Label>
+      </StyledGrid>
+    </div>
   );
 };
 
@@ -217,6 +230,12 @@ const FullWidth = styled.div`
   grid-column-start: span 2;
 `;
 
-const Container = styled(Grid)``;
+const StyledGrid = styled(Grid)`
+  margin-top: ${({ theme }) => theme.spacing.default};
+
+  &:not(:last-child) {
+    margin-bottom: ${({ theme }) => theme.spacing.md};
+  }
+`;
 
 export default Vessel;

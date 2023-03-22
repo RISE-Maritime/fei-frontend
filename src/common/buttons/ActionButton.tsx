@@ -8,6 +8,11 @@ type Props = {
   icon: React.ReactNode;
 };
 
+{/* 
+  TODO: Make sure the html is valid for buttons with icons.
+  It's not allowed to use divs inside buttons.
+*/}
+
 const ActionButton: React.FC<Props> = React.forwardRef<
   HTMLButtonElement,
   Props

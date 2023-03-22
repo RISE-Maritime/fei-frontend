@@ -7,6 +7,7 @@ export type Output = Array<{
     value: number
     unit?: string
     decimals?: number
+    tooltip?: string
   }>
 }>
 
@@ -23,18 +24,21 @@ export const getGasHydrogenResult = (
           value: lastWsMessage[0].total_weight_kg,
           unit: "kg",
           decimals: 0,
+          tooltip: t("calculationResult.tooltips.totalWeight"),
         },
         {
           label: t("calculationResult.totalVolume"),
           value: lastWsMessage[0].total_volume_m3,
           unit: "m³",
           decimals: 1,
+          tooltip: t("calculationResult.tooltips.totalVolume"),
         },
         {
           label: t("calculationResult.draftChange"),
           value: lastWsMessage[0].change_in_draft_m,
           decimals: 1,
           unit: "m",
+          tooltip: t("calculationResult.tooltips.draftChange"),
         },
       ],
     },
@@ -54,6 +58,7 @@ export const getGasHydrogenResult = (
             lastWsMessage[0].details?.electrical_engines?.power_per_engine_kW,
           unit: "kW",
           decimals: 0,
+          tooltip: t("calculationResult.tooltips.powerPerEngine"),
         },
         {
           label: t("calculationResult.volumePerEngine"),
@@ -79,6 +84,7 @@ export const getGasHydrogenResult = (
           value: lastWsMessage[0].details?.fuel_cell_system?.power_kW,
           unit: "kW",
           decimals: 0,
+          tooltip: t("calculationResult.tooltips.power"),
         },
         {
           label: t("calculationResult.volume"),
@@ -102,18 +108,21 @@ export const getGasHydrogenResult = (
           value: lastWsMessage[0].details?.gas_tanks?.capacity_kg,
           unit: "kg",
           decimals: 0,
+          tooltip: t("calculationResult.tooltips.capacity"),
         },
         {
           label: t("calculationResult.volume"),
           value: lastWsMessage[0].details?.gas_tanks?.volume_m3,
           unit: "m³",
           decimals: 1,
+          tooltip: t("calculationResult.tooltips.volume"),
         },
         {
           label: t("calculationResult.weight"),
           value: lastWsMessage[0].details?.gas_tanks?.weight_kg,
           unit: "kg",
           decimals: 0,
+          tooltip: t("calculationResult.tooltips.weight"),
         },
       ],
     },
@@ -146,18 +155,21 @@ export const getBatteryResult = (
           value: lastWsMessage[1].total_weight_kg,
           decimals: 0,
           unit: "kg",
+          tooltip: t("calculationResult.tooltips.totalWeightElectricity"),
         },
         {
           label: t("calculationResult.totalVolume"),
           value: lastWsMessage[1].total_volume_m3,
           decimals: 1,
           unit: "m³",
+          tooltip: t("calculationResult.tooltips.totalVolumeElectricity"),
         },
         {
           label: t("calculationResult.draftChange"),
           value: lastWsMessage[1].change_in_draft_m,
           decimals: 1,
           unit: "m",
+          tooltip: t("calculationResult.tooltips.draftChange"),
         },
       ],
     },
@@ -177,6 +189,7 @@ export const getBatteryResult = (
             lastWsMessage[1].details?.electrical_engines?.power_per_engine_kW,
           decimals: 0,
           unit: "kW",
+          tooltip: t("calculationResult.tooltips.powerPerEngine"),
         },
         {
           label: t("calculationResult.volumePerEngine"),
@@ -198,10 +211,11 @@ export const getBatteryResult = (
       header: t("calculationResult.batterySystem"),
       values: [
         {
-          label: t("calculationResult.weight"),
-          value: lastWsMessage[1].details?.battery_system?.weight_kg,
+          label: t("calculationResult.capacity"),
+          value: lastWsMessage[1].details?.battery_system?.capacity_kWh,
           decimals: 0,
-          unit: "kg",
+          unit: "kWh",
+          tooltip: t("calculationResult.tooltips.capacityElectricity"),
         },
         {
           label: t("calculationResult.volume"),
@@ -210,10 +224,10 @@ export const getBatteryResult = (
           unit: "m³",
         },
         {
-          label: "Kapacitet",
-          value: lastWsMessage[1].details?.battery_system?.capacity_kWh,
+          label: t("calculationResult.weight"),
+          value: lastWsMessage[1].details?.battery_system?.weight_kg,
           decimals: 0,
-          unit: "kWh",
+          unit: "kg",
         },
       ],
     },

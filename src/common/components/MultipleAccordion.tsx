@@ -15,6 +15,11 @@ export type AccordionItem = {
   disabled?: boolean;
 };
 
+
+{/* TODO: Not valid html
+    Heading elements (TriggerText) are not allowed to contain block elements, such as divs
+*/}
+
 const MultipleAccordion: React.FC<Props> = ({ defaultOpen, items }) => {
   return (
     <AccordionRoot type="multiple" defaultValue={defaultOpen}>
@@ -47,22 +52,25 @@ const fadeOut = keyframes({
   to: { opacity: "0" },
 });
 
-const AccordionRoot = styled(RadixAccordion.Root)`
+const AccordionRoot = styled(RadixAccordion.Root)``;
+
+const RadixAccordionItem = styled(RadixAccordion.Item)`
+  padding: ${({theme}) => theme.spacing.default};
+  border-top: 1px solid ${({theme}) => theme.colors.greyLight};
+
   &:last-child {
-    border-bottom: 1px solid #c8c8c8;
+    border-bottom: 1px solid ${({theme}) => theme.colors.greyLight};
   }
 `;
-const RadixAccordionItem = styled(RadixAccordion.Item)`
-  padding: 19px 16px;
-  border-top: 1px solid #c8c8c8;
-`;
+
 const AccordionHeader = styled(RadixAccordion.Header)`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-weight: initial;
   margin: 0;
+  font-weight: ${({theme}) => theme.typography.fontWeightNormal};
 `;
+
 const AccordionTrigger = styled(RadixAccordion.Trigger)`
   background-color: transparent;
   border: none;
@@ -84,7 +92,7 @@ const AccordionContent = styled(RadixAccordion.Content)`
 `;
 
 const TriggerText = styled.span`
-  font-size: 18px;
+  font-size: ${({theme}) => theme.typography.fontSizeM};
 `;
 
 export default memo(MultipleAccordion);

@@ -56,7 +56,7 @@ const UnstyledButton = styled.button`
   background-color: transparent;
   color: inherit;
   font-size: inherit;
-  font-family: inherit;
+  font-family: ${({theme}) => theme.typography.fontPrimary};
   padding: 0;
   cursor: pointer;
 
