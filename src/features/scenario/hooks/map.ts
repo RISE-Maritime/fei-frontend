@@ -68,11 +68,11 @@ export const useHeatmapLayer = (props?: Props) => {
       getLineWidth,
       data,
       updateTriggers: {
-        getFillColor: [data],
+        getFillColor: [data, selectedScenario],
         getLineWidth: [selectedEntry],
       },
     })
-  }, [data, getFillColor, selectedEntry, getLineWidth])
+  }, [data, getFillColor, selectedEntry, selectedScenario, getLineWidth])
 
   return mapRef.current
 }
