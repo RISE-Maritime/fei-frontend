@@ -81,7 +81,7 @@ export default function Map() {
     // Add layer if not present
     if (showScenario && !map?.getMap().getLayer(heatmapLayer.id)) {
       map?.getMap().addLayer(heatmapLayer)
-    } else if (!showScenario) {
+    } else if (!showScenario && map?.getMap().getLayer(heatmapLayer.id)) {
       map?.getMap().removeLayer(heatmapLayer.id)
     }
   }, [map, showScenario, heatmapLayer])
