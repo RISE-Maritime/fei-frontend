@@ -49,7 +49,6 @@ export default function Map() {
   const showScenario = isIndexActive(1)
   const [mouseCoordinates, setMouseCoordinates] =
     useState<MouseCoordinates | null>(null)
-
   const [selectedScenarioHex, setSelectedScenarioHex] = useState<Entry | null>(
     null
   )
@@ -80,8 +79,10 @@ export default function Map() {
 
   useEffect(() => {
     // Add layer if not present
-    if (!map?.getMap().getLayer(heatmapLayer.id)) {
+    if (showScenario && !map?.getMap().getLayer(heatmapLayer.id)) {
       map?.getMap().addLayer(heatmapLayer)
+    } else if (!showScenario) {
+      map?.getMap().removeLayer(heatmapLayer.id)
     }
   }, [map, showScenario, heatmapLayer])
 
