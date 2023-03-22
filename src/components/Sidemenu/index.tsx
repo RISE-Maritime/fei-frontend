@@ -8,6 +8,7 @@ import Installations from "../../features/infrastructure/components/Installation
 import Scenario from "../../features/scenario/components/Scenario"
 import useActiveFunctions from "./useActiveFunctions"
 import CalculationInput from "../../features/calculation/Components/CalculationInput"
+import Version from "./Version"
 
 type Props = {
   parentRef: React.RefObject<any>
@@ -47,6 +48,7 @@ const Sidemenu: React.FC<Props> = ({ parentRef }) => {
   return (
     <StyledDrawer parentRef={parentRef} defaultOpen>
       <StyledMultipleAccordion defaultOpen={["0"]} items={items} />
+      <Version />
     </StyledDrawer>
   )
 }
