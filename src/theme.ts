@@ -37,112 +37,183 @@ export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 //   },
 // };
 
-
 const palette = {
-  cyan: "#019CA6",
+  primary: "#019CA6",
+  primaryDark: "#107E88",
+  complementary: "#482D55",
+  error: "#E83C63",
+  errorDark: "#C30B34",
   black: "#222",
   white: "#fff",
+  grey: "#828282",
+  greyLightest: "#F6F6F6",
+  greyLight: "#c8c8c8",
+  greyDark: "#555",
+  borderGrey: "#c8c8c8",
 };
 
 const typography = {
   fontPrimary: "Lato",
-  fontHeading: "Code pro",
-  bold: "600",
+  fontHeading: "CodePro-Bold",
+  fontWeightBold: "700",
+  fontWeightNormal: "400",
   fontSizeXs: "0.75rem", // 12px
   fontSizeSm: "0.875rem", // 14px
   fontSizeDefault: "1rem", // 16px
   fontSizeM: "1.125rem", //18px
   fontSizeL: "1.5rem", //24px
-  lineHeightDefault: "1.357rem",
-}
+  lineHeightDefault: "1.5rem",
+};
 
 const buttonText: TextType = {
   color: palette.white,
   colorContrast: palette.black,
   fontFamily: typography.fontHeading,
   fontSize: typography.fontSizeDefault,
-  boldFontWeight: typography.bold,
+  fontWeight: typography.fontWeightBold,
   lineHeight: "1",
 };
 
 const buttons = {
   color: palette.white,
   border: "unset",
-  boxShadow: "inset 0 -2px 0 0 #107E88",
+  boxShadow: `inset 0 -2px 0 0 ${palette.primaryDark}`,
 };
 
 const text = {
-  boldFontWeight: typography.bold,
+  boldFontWeight: typography.fontWeightBold,
   fontFamily: typography.fontPrimary, //Could be removed in the future, as we set default font family on html in index.css
-  fontSize:typography.fontSizeDefault,
+  fontSize: typography.fontSizeDefault,
   lineHeight: typography.lineHeightDefault,
 };
 
 const theme: DefaultTheme = {
   colors: {
-    primary: palette.cyan,
+    primary: palette.primary,
+    primaryDark: palette.primaryDark,
+    complementary: palette.complementary,
+    error: palette.error,
+    errorDark: palette.errorDark,
     black: palette.black,
     white: palette.white,
     navbarBg: palette.black,
-    dividers: "#c8c8c8",
+    grey: palette.grey,
+    greyDark: palette.greyDark,
+    greyLight: palette.greyLight,
+    greyLightest: palette.greyLightest,
+    dividers:palette.greyLight,
+    borderGrey: palette.greyLight,
+  },
+  typography: {
+    fontPrimary: typography.fontPrimary,
+    fontHeading: typography.fontHeading,
+    fontWeightBold: typography.fontWeightBold,
+    fontWeightNormal: typography.fontWeightNormal,
+    fontSizeXs: typography.fontSizeXs,
+    fontSizeSm: typography.fontSizeSm,
+    fontSizeDefault: typography.fontSizeDefault,
+    fontSizeM: typography.fontSizeM,
+    fontSizeL: typography.fontSizeL,
+    lineHeightDefault: typography.lineHeightDefault,
   },
   text: {
     primary: {
       ...text,
-      color: "black",
-      colorContrast: "white",
+      color: palette.black,
+      colorContrast: palette.white,
     },
     error: {
       ...text,
-      color: "red",
-      colorContrast: "red",
+      color: palette.error,
+      colorContrast: palette.errorDark,
     },
     chip: {
       color: palette.black,
       colorContrast: palette.white,
-      boldFontWeight: typography.bold,
+      fontWeight: typography.fontWeightBold,
       backgroundColor: palette.white,
       fontFamily: typography.fontPrimary,
       fontSize: typography.fontSizeXs,
       lineHeight: "1",
-      border: "1px solid #C8C8C8",
+      border:`1px solid ${palette.borderGrey}`,
     },
     tabHeaders: {
       ...text,
-      color: "#828282",
+      color: palette.grey,
       colorContrast: palette.black,
-      fontSize: "14px",
+      fontSize: typography.fontSizeSm,
+    },
+    label: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+    },
+    input: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+      colorPlaceholder: palette.grey,
+      border: `1px solid ${palette.borderGrey}`,
+    },
+  },
+  headers: {
+    h1: {
+      ...text,
+      color: palette.white,
+      colorContrast: palette.black,
+      fontFamily: typography.fontHeading,
+      fontSize: typography.fontSizeM,
+      lineHeight: "1",
+      fontWeight: typography.fontWeightNormal,
+    },
+    h2: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+      fontFamily: typography.fontHeading,
+      fontSize: typography.fontSizeM,
+      lineHeight: "1",
+      fontWeight: typography.fontWeightNormal,
+    },
+    h3: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+      fontFamily: typography.fontHeading,
+      fontSize: typography.fontSizeDefault,
+      fontWeight: typography.fontWeightNormal,
     },
   },
   buttons: {
     primary: {
       ...buttons,
-      backgroundColor: palette.cyan,
-      backgroundColorHover: "#107E88",
+      backgroundColor: palette.primary,
+      backgroundColorHover: palette.primaryDark,
       text: {
         ...buttonText,
       },
     },
     cancel: {
       ...buttons,
-      backgroundColor: palette.cyan,
-      backgroundColorHover: "#C30B34",
+      backgroundColor: palette.error,
+      backgroundColorHover: palette.errorDark,
+      boxShadow: `inset 0 -2px 0 0 ${palette.errorDark}`,
       text: {
         ...buttonText,
       },
     },
     action: {
-      border: "1px solid #DADADA",
+      border: `1px solid ${palette.borderGrey}`,
       boxShadow: "none",
       backgroundColor: palette.white,
-      backgroundColorHover: "#F0F0F0",
+      backgroundColorHover: palette.greyLightest,
       color: palette.black,
       text: {
         ...buttonText,
         color: palette.black,
-        colorContrast:palette.white,
+        colorContrast: palette.white,
         fontFamily: typography.fontPrimary,
-        fontSize: "12px",
+        fontSize: typography.fontSizeXs,
       },
     },
     text: {
@@ -155,7 +226,7 @@ const theme: DefaultTheme = {
         ...text,
         color: palette.black,
         colorContrast: palette.white,
-        fontSize: "0.8rem",
+        fontSize: typography.fontSizeSm,
       },
     },
   },

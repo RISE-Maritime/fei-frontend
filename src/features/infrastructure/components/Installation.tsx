@@ -1,12 +1,15 @@
 import React, { useEffect, useRef } from "react";
 import styled from "styled-components/macro";
 import {
+  faAtom,
   faDroplet,
-  faBattery,
   faBatteryEmpty,
   faPhone,
   faUpRightFromSquare,
   faClose,
+  IconDefinition,
+  faPlug,
+  faChargingStation,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faCalendarCheck,
@@ -20,8 +23,20 @@ import { InfrastructureInstallation } from "../../../recoil/atoms";
 import { Flex } from "../../../common/containers";
 
 const ICONS = {
-  hydrogen: faDroplet,
-  electricity: faBattery,
+  "liquid": faDroplet,
+  "compressed": faAtom,
+  "land current": faPlug,
+  "charging": faChargingStation,
+};
+
+type Value = {
+  separators: boolean;
+  values: {
+    icon: IconDefinition;
+    iconSize: string;
+    label: string | null;
+    value: number | null | string | React.ReactNode;
+  }[];
 };
 
 type Props = InfrastructureInstallation & {
@@ -47,7 +62,7 @@ const Installation: React.FC<Props> = (props) => {
     "land currentelectricity": t("typesubtype.landcurrentelectricity"),
   };
 
-  const expandedInfo = [
+  const expandedInfo: Value[] = [
     {
       separators: true,
       values: [
@@ -61,13 +76,15 @@ const Installation: React.FC<Props> = (props) => {
           icon: faCalendarCheck,
           iconSize: "sm",
           label: t("infrastructure.operationalFrom"),
-          value: props.operational_from_year ? props.operational_from_year : "N/A",
+          value: props.operational_from_year
+            ? props.operational_from_year
+            : null,
         },
         {
           icon: faBatteryEmpty,
           iconSize: "sm",
           label: t("infrastructure.capacity"),
-          value: props.capacity ? props.capacity : "N/A",
+          value: props.capacity ? props.capacity : null,
         },
       ],
     },
@@ -75,38 +92,18 @@ const Installation: React.FC<Props> = (props) => {
       separators: false,
       values: [
         {
-          icon: faPhone,
-          iconSize: "sm",
-          label: null,
-          value: props.telephone ? props.telephone : "N/A",
-        },
-        {
-          icon: faEnvelope,
-          iconSize: "sm",
-          label: null,
-          value: props.email ? (
-              <ExternalLink href={`mailto:${props.email}`}>
-                {props.email}
-              </ExternalLink>
-          ) : (
-            "N/A"
-          ),
-        },
-        {
           icon: faUpRightFromSquare,
           iconSize: "sm",
           label: null,
           value: props.website ? (
-              <ExternalLink
-                href={`${props.website}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {props.website}
-              </ExternalLink>
-          ) : (
-            "N/A"
-          ),
+            <ExternalLink
+              href={`${props.website}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {props.website}
+            </ExternalLink>
+          ) : null,
         },
       ],
     },
@@ -122,7 +119,7 @@ const Installation: React.FC<Props> = (props) => {
     >
       <Section>
         <Flex>
-          <InstallationIcon icon={ICONS[props.type]} />
+          <InstallationIcon icon={ICONS[props.subtype]} $operational={props.operational} />
           <InstallationHeader>
             <Header>{props.name}</Header>
             <HeaderText>
@@ -143,23 +140,27 @@ const Installation: React.FC<Props> = (props) => {
             size="sm"
             icon={faClose}
           />
-          {expandedInfo.map((section, i) => (
-            <Section key={i} separators={section.separators}>
-              <Flex column>
-                {section.values.map(({ icon, iconSize, label, value }, i) => (
-                  <ValueContainer key={`${label}-${value}-${i}`}>
-                    <Icon icon={icon} size={iconSize as SizeOptions} />                    
-                    <ValueRow>
-                      <Value>
-                        {label && <Label>{label}: </Label>}
-                        {value}
-                      </Value>
-                    </ValueRow>
-                  </ValueContainer>
-                ))}
-              </Flex>
-            </Section>
-          ))}
+          {expandedInfo
+            .filter((info) => info.values.some((val) => val.value != null))
+            .map((section, i) => (
+              <Section key={i} separators={section.separators}>
+                <Flex column>
+                  {section.values
+                    .filter(({ value }) => value != null)
+                    .map(({ icon, iconSize, label, value }, i) => (
+                      <ValueContainer key={`${label}-${value}-${i}`}>
+                        <Icon icon={icon} size={iconSize as SizeOptions} />
+                        <ValueRow>
+                          <Value>
+                            {label && <Label>{label}: </Label>}
+                            {value}
+                          </Value>
+                        </ValueRow>
+                      </ValueContainer>
+                    ))}
+                </Flex>
+              </Section>
+            ))}
         </>
       )}
     </Container>
@@ -171,18 +172,20 @@ const Container = styled.li<{ open: boolean }>`
   list-style: none;
   display: flex;
   flex-direction: column;
-  border: 1px solid ${({ open, theme }) => (open ? theme.colors.primary : "#c8c8c8")}; // TODO: ta från tema
+  border: 1px solid
+    ${({ open, theme }) => (open ? theme.colors.primary : "#c8c8c8")}; // TODO: ta från tema
   transition: height 5s ease-in-out;
 
   ${({ open }) =>
-    !open &&`
+    !open &&
+    `
       cursor: pointer;
   `}
 `;
 
 const Section = styled.div<{ separators?: boolean }>`
-  padding: ${({ theme })=> theme.spacing.sm };
-  
+  padding: ${({ theme }) => theme.spacing.sm};
+
   &:not(:first-child) {
     border-top: 1px solid #c8c8c8;
   }
@@ -194,24 +197,24 @@ const CloseIcon = styled(Icon)`
   right: 4px;
 `;
 
-const InstallationIcon = styled(Icon)`
-  color: ${({ theme })=> theme.colors.primary };
+const InstallationIcon = styled(Icon)<{$operational:boolean}>`
+  color: ${({$operational, theme}) => $operational ? theme.colors.primary : theme.colors.grey}
 `;
 
 const InstallationHeader = styled.div`
-  margin-left: ${({ theme })=> theme.spacing.sm };
-`
+  margin-left: ${({ theme }) => theme.spacing.sm};
+`;
 
 const ValueContainer = styled(Flex)`
   &:not(:first-child) {
-    margin-top: ${({ theme })=> theme.spacing.xs };
+    margin-top: ${({ theme }) => theme.spacing.xs};
   }
-`
+`;
 
 const ValueRow = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-left: ${({ theme })=> theme.spacing.sm };
+  margin-left: ${({ theme }) => theme.spacing.sm};
 `;
 
 const Value = styled.p`
@@ -222,12 +225,12 @@ const Value = styled.p`
 
 const Label = styled.span`
   font-weight: 600;
-  color: ${({ theme })=> theme.colors.black };
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 const ExternalLink = styled.a`
   color: inherit;
-  
+
   :hover,
   :focus {
     color: #555;
@@ -236,7 +239,7 @@ const ExternalLink = styled.a`
 
 // TODO: Reusable Text/Header/Label components?
 const Header = styled.p`
-  color: ${({ theme })=> theme.colors.black };
+  color: ${({ theme }) => theme.colors.black};
   font-size: 16px;
   font-weight: 600;
   line-height: 1;

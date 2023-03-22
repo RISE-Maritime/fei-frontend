@@ -1,27 +1,27 @@
-import React, { useMemo } from "react";
-import {
-  Fab,
-  FormControlLabel,
-  FormLabel,
-  IconButton,
-  Input,
-  Stack,
-  styled,
-  Typography,
-} from "@mui/material";
-import AddIcon from "@mui/icons-material/Add";
-import ClearIcon from "@mui/icons-material/Clear";
-import { VoyageData, VoyageLeg } from "../types/calculationTypes";
+import React from "react"
+import styled from "styled-components/macro"
+import { VoyageData, VoyageLeg } from "../types/calculationTypes"
+import Label from "../../../common/input/Label"
+import { Input } from "../../../common/input"
+import { Flex, Grid } from "../../../common/containers"
+import { useTranslation } from "react-i18next"
+import { Header } from "../../../common/text"
+import VoyageNoData from "./VoyageNoData"
+import { Icon } from "../../../common/components"
+import { faClose, faPlus } from "@fortawesome/free-solid-svg-icons"
+import { IconButton } from "../../../common/buttons"
 
 interface Props {
-  setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;
-  addVoyageLeg: () => void;
-  removeVoyageLeg: (index: number) => void;
-  voyageLegs: Array<Partial<VoyageLeg>>;
-  voyageSummary: Partial<VoyageData>;
-  setVoyageSummary: (field: keyof VoyageData, value: number) => void;
-  editingVoyage: boolean;
-  setEditingVoyage: (editing: boolean) => void;
+  setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void
+  addVoyageLeg: () => void
+  removeVoyageLeg: (index: number) => void
+  voyageLegs: Array<Partial<VoyageLeg>>
+  voyageSummary: Partial<VoyageData>
+  setVoyageSummary: (field: keyof VoyageData, value: number) => void
+  editingVoyage: boolean
+  setEditingVoyage: (editing: boolean) => void
+  clearVoyageLegs: () => void
+  voyageByMap: boolean
 }
 
 const Voyage: React.FC<Props> = ({
@@ -33,192 +33,206 @@ const Voyage: React.FC<Props> = ({
   setVoyageSummary,
   editingVoyage,
   setEditingVoyage,
+  clearVoyageLegs,
+  voyageByMap,
 }) => {
-  const fabMenu = useMemo(
-    () => (
-      <Stack
-        sx={{ mt: 4 }}
-        direction="row"
-        alignItems="center"
-        justifyContent="center"
-      >
-        <Fab
-          sx={{ mr: 2 }}
-          disabled={editingVoyage && voyageInformation.length > 0}
-          color="primary"
-          variant="extended"
-          onClick={() => {
-            setEditingVoyage(false);
-            addVoyageLeg();
-          }}
-        >
-          <AddIcon sx={{ mr: 1 }} />
-          Lägg till i lista
-        </Fab>
-        <Fab
-          disabled={voyageInformation.length > 0 && !editingVoyage}
-          color="secondary"
-          variant="extended"
-          onClick={() => {
-            setEditingVoyage(true);
-          }}
-        >
-          <AddIcon sx={{ mr: 1 }} />
-          {editingVoyage ? "Använder karta" : "Använd karta"}
-        </Fab>
-      </Stack>
-    ),
-    [addVoyageLeg, editingVoyage, setEditingVoyage, voyageInformation.length]
-  );
-
-  if (voyageInformation.length <= 0) {
-    return (
-      <Container>
-        <Stack alignItems="center" spacing={3}>
-          <Typography>Inga distanser hittade</Typography>
-          {fabMenu}
-        </Stack>
-      </Container>
-    );
-  }
+  const { t } = useTranslation()
 
   return (
-    <Container>
-      <SummaryContainer>
-        <FormControlLabel
-          label="Förankrad"
-          labelPlacement="top"
-          sx={{ paddingLeft: "4px" }}
-          control={
-            <Input
-              onChange={(e) =>
-                setVoyageSummary(
-                  "time_at_berth",
-                  Math.min(Number.parseFloat(e.target.value), 24 * 365)
-                )
-              }
-              type="number"
-              size="small"
-              value={voyageSummary.time_at_berth ?? ""}
-              placeholder="Hr"
-            />
-          }
-        />
-        <FormControlLabel
-          label="Vid kaj"
-          labelPlacement="top"
-          control={
-            <Input
-              onChange={(e) =>
-                setVoyageSummary(
-                  "time_anchored",
-                  Math.min(Number.parseFloat(e.target.value), 24 * 365)
-                )
-              }
-              sx={{ paddingLeft: "4px" }}
-              type="number"
-              size="small"
-              value={voyageSummary.time_anchored ?? ""}
-              placeholder="Hr"
-            />
-          }
-        />
-      </SummaryContainer>
-      <Table>
-        <Header>Längd</Header>
-        <Header>Djupg.</Header>
-        <Header>Hast.</Header>
-        <Header></Header>
-        {voyageInformation.map((voyage, i) => (
-          <React.Fragment key={i}>
-            <Input
-              disabled={editingVoyage}
-              type="number"
-              size="small"
-              onChange={(e) =>
-                setVoyageInformation(i, {
-                  ...voyage,
-                  length: Number.parseFloat(e.target.value ?? "0") ?? 0,
-                })
-              }
-              value={voyage.length ?? ""}
-              placeholder="nm"
-            />
-            <Input
-              type="number"
-              size="small"
-              onChange={(e) =>
-                setVoyageInformation(i, {
-                  ...voyage,
-                  depth: Math.min(
-                    Number.parseFloat(e.target.value ?? "0") ?? 0,
-                    25
-                  ),
-                })
-              }
-              value={voyage.depth ?? ""}
-              placeholder="m"
-            />
-            <Input
-              type="number"
-              size="small"
-              onChange={(e) =>
-                setVoyageInformation(i, {
-                  ...voyage,
-                  speed: Math.min(
-                    Number.parseFloat(e.target.value ?? "0") ?? 0,
-                    50
-                  ),
-                })
-              }
-              value={voyage.speed ?? ""}
-              placeholder="kn"
-            />
+    <>
+      <Grid columnsTemplate="1fr 1fr" gap="1rem">
+        <Label label={t("calculationInput.atBerthLabel")}>
+          <Input
+            placeholder={t("calculationInput.inputHours")}
+            onChange={e =>
+              setVoyageSummary(
+                "time_at_berth",
+                Math.min(Number.parseFloat(e.target.value), 24 * 365)
+              )
+            }
+            type="number"
+            value={voyageSummary.time_at_berth ?? ""}
+            unit={t("calculationInput.unitHours")}
+          />
+        </Label>
+        <Label label={t("calculationInput.timeAnchoredLabel")}>
+          <Input
+            placeholder={t("calculationInput.inputHours")}
+            onChange={e =>
+              setVoyageSummary(
+                "time_anchored",
+                Math.min(Number.parseFloat(e.target.value), 24 * 365)
+              )
+            }
+            type="number"
+            value={voyageSummary.time_anchored ?? ""}
+            unit={t("calculationInput.unitHours")}
+          />
+        </Label>
+      </Grid>
+
+      <Section>
+        <Header type="h2">{t("calculationInput.routeData")}</Header>
+        {voyageInformation.length <= 0 && (
+          <VoyageNoData
+            onListClick={() => {
+              setEditingVoyage(false)
+              addVoyageLeg()
+            }}
+            onMapClick={() => {
+              setEditingVoyage(true)
+            }}
+          />
+        )}
+        {voyageInformation.length > 0 && (
+          <VoyageGrid columnsTemplate="1fr 1fr 1fr 30px">
+            <Cell>
+              <CellLabel>{t("calculationInput.voyage.length")}</CellLabel>
+            </Cell>
+            <Cell>
+              <CellLabel>{t("calculationInput.voyage.draft")}</CellLabel>
+            </Cell>
+            <Cell>
+              <CellLabel>{t("calculationInput.voyage.speed")}</CellLabel>
+            </Cell>
+            <span></span>
+            {voyageInformation.map((voyage, i) => (
+              <React.Fragment key={i}>
+                <VoyageInput
+                  className="input-first"
+                  disabled={voyageByMap}
+                  type="number"
+                  onChange={e =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      length: Number.parseFloat(e.target.value ?? "0") ?? 0,
+                    })
+                  }
+                  value={voyage.length ?? ""}
+                  unit="m"
+                />
+                <VoyageInput
+                  type="number"
+                  onChange={e =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      depth: Math.min(
+                        Number.parseFloat(e.target.value ?? "0") ?? 0,
+                        25
+                      ),
+                    })
+                  }
+                  value={voyage.depth ?? ""}
+                  unit="m"
+                />
+                <VoyageInput
+                  type="number"
+                  onChange={e =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      speed: Math.min(
+                        Number.parseFloat(e.target.value ?? "0") ?? 0,
+                        50
+                      ),
+                    })
+                  }
+                  value={voyage.speed ?? ""}
+                  unit="kn"
+                />
+
+                {!voyageByMap && (
+                  <StyledIcon
+                    icon={faClose}
+                    onClick={() => removeVoyageLeg(i)}
+                  />
+                )}
+
+                {voyageByMap && <span></span>}
+              </React.Fragment>
+            ))}
+          </VoyageGrid>
+        )}
+        {voyageInformation.length > 0 && !editingVoyage && (
+          <Flex align="center" gap="1rem" justify="space-between">
+            {!voyageByMap && (
+              <IconButton
+                icon={faPlus}
+                variant="primary"
+                onClick={addVoyageLeg}
+              >
+                {t("actions.newRow")}
+              </IconButton>
+            )}
+            {voyageByMap && !editingVoyage && (
+              <IconButton
+                icon={faPlus}
+                variant="primary"
+                onClick={() => setEditingVoyage(true)}
+              >
+                {t("actions.add")}
+              </IconButton>
+            )}
             <IconButton
-              disabled={editingVoyage}
-              size="small"
-              onClick={() => removeVoyageLeg(i)}
+              icon={faClose}
+              variant="cancel"
+              onClick={clearVoyageLegs}
             >
-              <ClearIcon />
+              {t("actions.clear")}
             </IconButton>
-          </React.Fragment>
-        ))}
-      </Table>
-      {fabMenu}
-    </Container>
-  );
-};
+          </Flex>
+        )}
+      </Section>
+    </>
+  )
+}
 
-const Container = styled("div")`
-  padding-top: 20px;
-  min-height: 400px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  margin-right: 20px;
-`;
+const VoyageGrid = styled(Grid)`
+  margin-top: ${({ theme }) => theme.spacing.sm};
+  margin-bottom: ${({ theme }) => theme.spacing.md};
+`
 
-const Table = styled("div")`
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 30px;
-  row-gap: 2px;
-  column-gap: 40px;
-  padding-bottom: 10px;
-  align-items: top;
-`;
+const Section = styled.div`
+  margin-top: ${({ theme }) => theme.spacing.md};
+`
 
-const Header = styled(FormLabel)`
-  font-size: 14px;
+const Cell = styled.div`
+  padding: ${({ theme }) => theme.spacing.xs};
+  border-top: 1px solid ${({ theme }) => theme.colors.borderGrey};
+  border-right: 1px solid ${({ theme }) => theme.colors.borderGrey};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.borderGrey};
+
+  &:first-child {
+    border-left: 1px solid ${({ theme }) => theme.colors.borderGrey};
+  }
+`
+
+const CellLabel = styled.p`
+  margin-top: 0;
+  margin-bottom: 0;
   font-weight: 600;
-`;
+  line-height: 1;
+`
 
-const SummaryContainer = styled("div")`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  align-items: center;
-  padding-bottom: 20px;
-`;
+const VoyageInput = styled(Input)`
+  border-radius: 0;
+  outline: none !important;
+  border-top: 0;
 
-export default Voyage;
+  &:not(.input-first) {
+    border-left: 0;
+  }
+
+  &:focus {
+    border-bottom-color: ${({ theme }) => theme.colors.primary};
+  }
+
+  + span {
+    border-radius: 0;
+  }
+`
+
+const StyledIcon = styled(Icon)`
+  margin-left: ${({ theme }) => theme.spacing.xs};
+`
+
+export default Voyage
