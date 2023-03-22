@@ -55,7 +55,7 @@ const palette = {
 const typography = {
   fontPrimary: "Lato",
   fontHeading: "CodePro-Bold",
-  fontWeightBold: "600",
+  fontWeightBold: "700",
   fontWeightNormal: "400",
   fontSizeXs: "0.75rem", // 12px
   fontSizeSm: "0.875rem", // 14px
