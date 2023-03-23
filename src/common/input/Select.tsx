@@ -12,10 +12,11 @@ export type SelectItemProp = {
 type Props = {
   items: SelectItemProp[];
   selectedItem: string | null | undefined;
+  side?: "bottom" | "top" | "right" | "left";
   onChange: (value: string) => void;
 };
 
-const Select: React.FC<Props> = ({ items, selectedItem, onChange }) => {
+const Select: React.FC<Props> = ({ items, selectedItem, side, onChange }) => {
   return (
     <SelectRoot value={selectedItem ?? undefined} onValueChange={onChange}>
       <SelectTrigger>
@@ -25,7 +26,10 @@ const Select: React.FC<Props> = ({ items, selectedItem, onChange }) => {
         </SelectIcon>
       </SelectTrigger>
       <SelectPortal>
-        <SelectContent>
+        <SelectContent
+          position={side != null ? "popper" : undefined}
+          side={side}
+        >
           <SelectViewPort>
             {items.map((item) => {
               return (
@@ -71,6 +75,7 @@ const SelectContent = styled(RadixSelect.Content)`
   background-color: ${({ theme }) => theme.colors.white};
   z-index: 1001;
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
+  width: var(--radix-select-trigger-width);
 `;
 
 const SelectViewPort = styled(RadixSelect.Viewport)``;
