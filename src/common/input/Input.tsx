@@ -30,8 +30,8 @@ const Unit = styled.span`
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.text.input.colorPlaceholder};
-  border-top-right-radius: 0.25rem;
-  border-bottom-right-radius: 0.25rem;
+  border-top-right-radius: ${({ theme }) => theme.spacing.xxs};
+  border-bottom-right-radius: ${({ theme }) => theme.spacing.xxs};
 `;
 
 const StyledInput = styled.input<Props>`
@@ -43,7 +43,7 @@ const StyledInput = styled.input<Props>`
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.text.input.color};
   width: 100%;
-  border-radius: 0.25rem;
+  border-radius: ${({ theme }) => theme.spacing.xxs};
 
   :focus {
     outline: 1px solid ${({ theme }) => theme.colors.primary};

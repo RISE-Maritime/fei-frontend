@@ -39,12 +39,12 @@ const CheckboxRoot = styled(RadixCheckbox.Root)`
   width: 1.125rem;
   height: 1.125rem;
   background-color: ${({ theme }) => theme.colors.white};
-  border: 1px solid #019ca6; // TODO: take from theme
+  border: 1px solid ${({ theme }) => theme.colors.primary};
   color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
 
   &[data-state="checked"] {
-    background-color: #019ca6; // TODO: take from theme
+    background-color: ${({ theme }) => theme.colors.primary};
   }
 `;
 const CheckboxIndicator = styled(RadixCheckbox.Indicator)``;

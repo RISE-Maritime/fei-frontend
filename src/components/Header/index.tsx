@@ -14,11 +14,11 @@ const Header: React.FC<Props> = (props) => {
 
   return (
     <StyledHeader>
-      <Flex align="center" gap="1.25rem">
+      <Flex align="center" gap="1.5rem">
         <RiseLogo />
         <HeaderComponent type="h1">{t("general.projectName")}</HeaderComponent>
       </Flex>
-      <Flex align="center" gap="1.25rem">
+      <Flex align="center" gap="1.5rem">
         <HelpDialog />
         <LanguageSelector />
       </Flex>
@@ -32,7 +32,7 @@ const StyledHeader = styled.header`
   justify-content: space-between;
   background-color: ${({ theme }) => theme.colors.navbarBg};
   color: ${({ theme }) => theme.colors.white};
-  padding: 1.25rem;
+  padding: ${({ theme }) => theme.spacing.md};
 `;
 
 export default Header;

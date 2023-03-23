@@ -42,6 +42,7 @@ const Drawer: React.FC<Props> = ({
 };
 
 const DialogRoot = styled(RadixDialog.Root)``;
+
 const DialogTrigger = styled(RadixDialog.Trigger)`
   position: absolute;
   z-index: 999;  
@@ -53,7 +54,9 @@ const DialogTrigger = styled(RadixDialog.Trigger)`
   background-color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
 `;
+
 const DialogPortal = styled(RadixDialog.Portal)``;
+
 const DialogOverlay = styled(RadixDialog.Overlay)`
   position: "absolute";
   top: 0;
@@ -92,9 +95,6 @@ const DialogContent = styled(RadixDialog.Content)`
     animation: ${fadeOut} 250ms 0ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 `;
-
-// const DialogTitle = styled(RadixDialog.Title)``;
-// const DialogDescription = styled(RadixDialog.Description)``;
 
 const DialogClose = styled(RadixDialog.Close)`
   display: flex;
