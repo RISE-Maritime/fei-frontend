@@ -164,9 +164,19 @@
     }
   },
   "infrastructure": {
+    "name": "Namn",
     "capacity": "Kapacitet",
     "operational": "I drift",
-    "operationalFrom": "I drift från"
+    "public": "Publik",
+    "operationalFrom": "I drift från",
+    "operationalFromYear": "I drift från år",
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "type": "Typ",
+    "subtype": "Subtyp",
+    "website": "Websida",
+    "submitInfrastructure": "Lämna in infrastruktur",
+    "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
   },
   "scenario": {
     "scenarios": {
@@ -190,7 +200,7 @@
     "chargingelectricity": "Laddstation",
     "compressed": "Komprimerat",
     "compressedhydrogen": "Komprimerat väte",
-    "electricity": "Electricity",
+    "electricity": "Elektricitet",
     "hydrogen": "Väte",
     "landcurrent": "Landström",
     "landcurrentelectricity": "Landström",
