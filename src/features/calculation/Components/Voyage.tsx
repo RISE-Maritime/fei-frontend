@@ -115,7 +115,7 @@ const Voyage: React.FC<Props> = ({
                     })
                   }
                   value={voyage.length ?? ""}
-                  unit="m"
+                  unit="nm"
                 />
                 <VoyageInput
                   type="number"
