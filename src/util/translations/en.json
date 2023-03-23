@@ -34,7 +34,6 @@
     },
     "information": "Information",
     "inputHours": "Enter hours",
-    "noRoutes": "No distances found",
     "propulsion": {
       "age": "Engine age",
       "count": "No. of engines",
@@ -46,6 +45,9 @@
     },
     "route": "Route",
     "routeData": "Route data",
+    "routeExplanation1": "In these section you fill in your desired route.",
+    "routeExplanation2": "Either you choose to do it independently of the map \"Add in list\" or you draw your desired route on the map by selecting \"Add on map\". Then press \"Done\" to get your result or \"Clear\" to start over.",
+    "routeExplanation3": "If you draw your route on the map, you can simply choose to undo a section by clicking on the point you want to delete.",
     "timeAnchoredLabel": "Time anchored",
     "timeAnchoredTooltip": "Total number of hours spent anchored",
     "unitHours": "h",
@@ -125,7 +127,6 @@
   },
   "general": {
     "no": "No",
-    "or": "or",
     "projectName": "FEIM - Future energy infrastructure: Maritime",
     "yes": "Yes"
   },

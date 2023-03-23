@@ -101,7 +101,7 @@ const theme: DefaultTheme = {
     greyDark: palette.greyDark,
     greyLight: palette.greyLight,
     greyLightest: palette.greyLightest,
-    dividers:palette.greyLight,
+    dividers: palette.greyLight,
     borderGrey: palette.greyLight,
   },
   typography: {
@@ -135,7 +135,7 @@ const theme: DefaultTheme = {
       fontFamily: typography.fontPrimary,
       fontSize: typography.fontSizeXs,
       lineHeight: "1",
-      border:`1px solid ${palette.borderGrey}`,
+      border: `1px solid ${palette.borderGrey}`,
     },
     tabHeaders: {
       ...text,
@@ -154,6 +154,12 @@ const theme: DefaultTheme = {
       colorContrast: palette.white,
       colorPlaceholder: palette.grey,
       border: `1px solid ${palette.borderGrey}`,
+    },
+    explanation: {
+      ...text,
+      color: palette.greyDark,
+      colorContrast: palette.white,
+      fontSize: typography.fontSizeSm,
     },
   },
   headers: {

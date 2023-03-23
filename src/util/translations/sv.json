@@ -34,7 +34,6 @@
     },
     "information": "Information",
     "inputHours": "Fyll i timmar",
-    "noRoutes": "Inga avstånd angivna",
     "propulsion": {
       "age": "Ålder på motor",
       "count": "Antal motorer",
@@ -46,6 +45,9 @@
     },
     "route": "Rutt",
     "routeData": "Ruttdata",
+    "routeExplanation1": "I dessa fält fyller du i din önskade rutt.",
+    "routeExplanation2": "Antingen väljer du att göra det oberoende av kartan \"Lägg till i lista\" eller så ritar du upp din önskade rutt i kartan genom att välja \"Lägg till i karta\". Tryck sedan \"Klar\" för att få fram ditt resultat eller \"Rensa\" för att börja om.",
+    "routeExplanation3": "Ritar du upp din rutt i kartan kan du enklet välja att ångra en delsträcka genom att klicka på den punkten som du vill ta bort.",
     "timeAnchoredLabel": "Förankrad",
     "timeAnchoredTooltip": "Totalt antal timmar spenderade förankrad",
     "unitHours": "h",
@@ -125,7 +127,6 @@
   },
   "general": {
     "no": "Nej",
-    "or": "eller",
     "projectName": "FEIM - Framtidens energiinfrastruktur: Maritimt",
     "yes": "Ja"
   },

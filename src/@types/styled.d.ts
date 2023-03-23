@@ -11,7 +11,7 @@ declare module "styled-components" {
     backgroundColor?: Property.Background;
     fontFamily: Property.FontFamily;
     fontSize: Property.FontSize;
-    fontWeight?: Property.FontWeight
+    fontWeight?: Property.FontWeight;
     lineHeight: Property.LineHeight;
     border?: Property.Border;
   }
@@ -44,17 +44,17 @@ declare module "styled-components" {
       borderGrey: Property.Color;
     };
     typography: {
-      fontPrimary: string
-      fontHeading: string,
-      fontWeightBold: string,
-      fontWeightNormal: string,
-      fontSizeXs: string,
-      fontSizeSm: string,
-      fontSizeDefault: string,
-      fontSizeM: string,
-      fontSizeL: string,
-      lineHeightDefault: string,
-    },
+      fontPrimary: string;
+      fontHeading: string;
+      fontWeightBold: string;
+      fontWeightNormal: string;
+      fontSizeXs: string;
+      fontSizeSm: string;
+      fontSizeDefault: string;
+      fontSizeM: string;
+      fontSizeL: string;
+      lineHeightDefault: string;
+    };
     text: {
       primary: TextType;
       error: TextType;
@@ -62,6 +62,7 @@ declare module "styled-components" {
       tabHeaders: TextType;
       label: TextType;
       input: TextType;
+      explanation: TextType;
     };
     headers: {
       h1: TextType;

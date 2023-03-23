@@ -5,6 +5,7 @@ import { IconButton } from "../../../common/buttons";
 import { Flex } from "../../../common/containers";
 import styled from "styled-components/macro";
 import { CalculationContext } from "../contexts/CalculationHandler";
+import { Explanation } from "../../../common/text";
 
 type Props = {
   onListClick: () => void;
@@ -16,13 +17,16 @@ const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
   const { editingVoyage } = useContext(CalculationContext);
   return (
     <>
-      <Text>{t("calculationInput.noRoutes")}</Text>
+      <ExplanationContainer column gap="4px">
+        <Explanation>{t("calculationInput.routeExplanation1")}</Explanation>
+        <Explanation>{t("calculationInput.routeExplanation2")}</Explanation>
+        <Explanation>{t("calculationInput.routeExplanation3")}</Explanation>
+      </ExplanationContainer>
       {!editingVoyage && (
         <StyledFlex align="center" gap="1rem" justify="space-between">
           <IconButton icon={faBars} variant="primary" onClick={onListClick}>
             {t("calculationInput.addInList")}
           </IconButton>
-          <EditingVoyageText>{t("general.or")}</EditingVoyageText>
           <IconButton
             icon={faLocationDot}
             variant="primary"
@@ -36,18 +40,12 @@ const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
   );
 };
 
-const Text = styled.p`
-  margin-top: ${({theme}) => theme.spacing.xs};
-  margin-bottom: 0;
-`
-
-const EditingVoyageText = styled.p`
-  margin-top: 0;
-  margin-bottom: 0;
-`
+const ExplanationContainer = styled(Flex)`
+  padding-top: ${({ theme }) => theme.spacing.sm};
+`;
 
 const StyledFlex = styled(Flex)`
-  margin-top: ${({theme}) => theme.spacing.md};
-`
+  margin-top: ${({ theme }) => theme.spacing.md};
+`;
 
 export default VoyageNoData;
