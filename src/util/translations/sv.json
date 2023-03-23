@@ -11,6 +11,7 @@
     "addInList": "Lägg till i lista",
     "addOnMap": "Lägg till i karta",
     "atBerthLabel": "Vid kaj",
+    "atBerthTooltip": "Totalt antal timmar spenderade vid kaj",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Efter 2000",
@@ -46,6 +47,7 @@
     "route": "Rutt",
     "routeData": "Ruttdata",
     "timeAnchoredLabel": "Förankrad",
+    "timeAnchoredTooltip": "Totalt antal timmar spenderade förankrad",
     "unitHours": "h",
     "vessel": {
       "beam": "Fartygsbredd",

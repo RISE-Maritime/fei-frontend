@@ -11,6 +11,7 @@
     "addInList": "Add in list",
     "addOnMap": "Add on map",
     "atBerthLabel": "Time at berth",
+    "atBerthTooltip": "Total number of hours spent at berth",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Post 2000",
@@ -46,6 +47,7 @@
     "route": "Route",
     "routeData": "Route data",
     "timeAnchoredLabel": "Time anchored",
+    "timeAnchoredTooltip": "Total number of hours spent anchored",
     "unitHours": "h",
     "vessel": {
       "beam": "Vessel beam",

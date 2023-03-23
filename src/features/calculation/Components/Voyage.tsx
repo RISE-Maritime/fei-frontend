@@ -8,10 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Header } from "../../../common/text";
 import VoyageNoData from "./VoyageNoData";
 import { Icon } from "../../../common/components";
-import {
-  faClose,
-  faPlus,
-} from "@fortawesome/free-solid-svg-icons";
+import { faClose, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { IconButton } from "../../../common/buttons";
 
 interface Props {
@@ -44,7 +41,10 @@ const Voyage: React.FC<Props> = ({
   return (
     <>
       <Grid columnsTemplate="1fr 1fr" gap="1rem">
-        <Label label={t("calculationInput.atBerthLabel")}>
+        <Label
+          label={t("calculationInput.atBerthLabel")}
+          tooltip={t("calculationInput.atBerthTooltip")}
+        >
           <Input
             placeholder={t("calculationInput.inputHours")}
             onChange={(e) =>
@@ -58,7 +58,10 @@ const Voyage: React.FC<Props> = ({
             unit={t("calculationInput.unitHours")}
           />
         </Label>
-        <Label label={t("calculationInput.timeAnchoredLabel")}>
+        <Label
+          label={t("calculationInput.timeAnchoredLabel")}
+          tooltip={t("calculationInput.timeAnchoredTooltip")}
+        >
           <Input
             placeholder={t("calculationInput.inputHours")}
             onChange={(e) =>
@@ -144,7 +147,10 @@ const Voyage: React.FC<Props> = ({
                 />
 
                 {!voyageByMap && (
-                  <StyledIcon icon={faClose} onClick={() => removeVoyageLeg(i)} />
+                  <StyledIcon
+                    icon={faClose}
+                    onClick={() => removeVoyageLeg(i)}
+                  />
                 )}
 
                 {voyageByMap && <span></span>}
@@ -193,7 +199,7 @@ const VoyageGrid = styled(Grid)`
 
 const Section = styled.div`
   margin-top: ${({ theme }) => theme.spacing.md};
-`
+`;
 
 const Cell = styled.div`
   padding: ${({ theme }) => theme.spacing.xs};
@@ -211,7 +217,7 @@ const CellLabel = styled.p`
   margin-bottom: 0;
   font-weight: 600;
   line-height: 1;
-`
+`;
 
 const VoyageInput = styled(Input)`
   border-radius: 0;
@@ -232,7 +238,7 @@ const VoyageInput = styled(Input)`
 `;
 
 const StyledIcon = styled(Icon)`
-  margin-left:  ${({ theme }) => theme.spacing.xs};
-`
+  margin-left: ${({ theme }) => theme.spacing.xs};
+`;
 
 export default Voyage;
