@@ -75,6 +75,7 @@ const SelectContent = styled(RadixSelect.Content)`
   background-color: ${({ theme }) => theme.colors.white};
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
   width: var(--radix-select-trigger-width);
+  z-index: ${({ theme }) => theme.zIndex.popover};
 `;
 
 const SelectViewPort = styled(RadixSelect.Viewport)``;
