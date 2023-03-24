@@ -31,7 +31,7 @@ const StyledFlex = styled.div<Omit<BaseProps, "wrap"> & { $wrap?: boolean }>`
   flex-direction: ${({ column, reverse }) =>
     column
       ? reverse
-        ? "column-revernse"
+        ? "column-reverse"
         : "column"
       : reverse
       ? "row-reverse"
