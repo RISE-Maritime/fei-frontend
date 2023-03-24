@@ -84,6 +84,12 @@ declare module "styled-components" {
       lg: string;
       xl: string;
     };
+    zIndex: {
+      dialog: number;
+      drawer: number;
+      popover: number;
+      tooltip: number;
+    };
   }
   // export interface DefaultTheme {
   //   colors: {

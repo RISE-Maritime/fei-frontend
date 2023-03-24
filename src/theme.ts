@@ -244,6 +244,12 @@ const theme: DefaultTheme = {
     lg: "2rem", // 32px
     xl: "3rem", // 48px
   },
+  zIndex: {
+    popover: 2,
+    dialog: 4,
+    drawer: 3,
+    tooltip: 5,
+  },
 };
 
 export default theme;

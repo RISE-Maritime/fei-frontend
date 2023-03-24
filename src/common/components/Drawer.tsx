@@ -25,7 +25,7 @@ const Drawer: React.FC<Props> = ({
 
   return (
     <DialogRoot open={open} onOpenChange={onOpenChange} modal={false}>
-      <DialogTrigger aria-label="Open functions">
+      <DialogTrigger aria-hidden={open} aria-label="Open functions">
         <Icon size="lg" icon={faBars} />
       </DialogTrigger>
       <DialogPortal container={parentRef.current}>
@@ -45,7 +45,6 @@ const DialogRoot = styled(RadixDialog.Root)``;
 
 const DialogTrigger = styled(RadixDialog.Trigger)`
   position: absolute;
-  z-index: 999;  
   display: flex;
   justify-content: center;
   min-width: ${({ theme }) => theme.spacing.xl};
@@ -53,6 +52,11 @@ const DialogTrigger = styled(RadixDialog.Trigger)`
   border: none;
   background-color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
+  z-index: ${({ theme }) => theme.zIndex.drawer};
+
+  &[data-state="open"] {
+    display: none;
+  }
 `;
 
 const DialogPortal = styled(RadixDialog.Portal)``;
@@ -63,7 +67,6 @@ const DialogOverlay = styled(RadixDialog.Overlay)`
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1000;
 `;
 
 const fadeIn = keyframes({
@@ -82,7 +85,6 @@ const DialogContent = styled(RadixDialog.Content)`
   left: 0;
   bottom: 0;
   overflow-y: auto;
-  z-index: 1001;
   width: 350px;
   background-color: ${({ theme }) => theme.colors.white};
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);

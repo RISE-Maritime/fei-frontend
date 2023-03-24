@@ -30,7 +30,6 @@ const TooltipTrigger = styled(RadixTooltip.Trigger)`
 `;
 const TooltipPortal = styled(RadixTooltip.Portal)``;
 const TooltipContent = styled(RadixTooltip.Content)`
-  z-index: 1010;
   border-radius: ${({ theme }) => theme.spacing.xxs};
   padding: ${({ theme }) => theme.spacing.sm};
   font-size: ${({ theme }) => theme.typography.fontSizeSm};

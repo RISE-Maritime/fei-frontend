@@ -74,7 +74,7 @@ const SelectTrigger = styled(Select.Trigger)`
 const SelectValue = styled(Select.Value)``;
 const SelectIcon = styled(Select.Icon)``;
 const SelectPortal = styled(Select.Portal)`
-  z-index: 999;
+  z-index: ${({ theme }) => theme.zIndex.popover};
 `;
 
 const SelectContent = styled(Select.Content)`
@@ -89,13 +89,13 @@ const SelectItem = styled(Select.Item)`
   align-items: center;
   padding: ${({ theme }) => theme.spacing.default};
   font-size: ${({ theme }) => theme.typography.fontSizeSm};
-  color:${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.white};
   user-select: none;
   cursor: pointer;
 
   :hover,
   :focus {
-   color: ${({theme}) => theme.colors.greyLightest};
+    color: ${({ theme }) => theme.colors.greyLightest};
   }
 `;
 

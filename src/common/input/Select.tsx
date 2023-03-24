@@ -73,7 +73,6 @@ const SelectIcon = styled(RadixSelect.Icon)``;
 const SelectPortal = styled(RadixSelect.Portal)``;
 const SelectContent = styled(RadixSelect.Content)`
   background-color: ${({ theme }) => theme.colors.white};
-  z-index: 1001;
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
   width: var(--radix-select-trigger-width);
 `;
