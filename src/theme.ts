@@ -1,5 +1,4 @@
 import { DefaultTheme, TextType } from "styled-components";
-import { Property } from "csstype";
 
 export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 
@@ -62,7 +61,7 @@ const typography = {
   fontSizeDefault: "1rem", // 16px
   fontSizeM: "1.125rem", //18px
   fontSizeL: "1.5rem", //24px
-  lineHeightDefault: "1.5rem",
+  lineHeightDefault: "1.5",
 };
 
 const buttonText: TextType = {
@@ -101,7 +100,7 @@ const theme: DefaultTheme = {
     greyDark: palette.greyDark,
     greyLight: palette.greyLight,
     greyLightest: palette.greyLightest,
-    dividers:palette.greyLight,
+    dividers: palette.greyLight,
     borderGrey: palette.greyLight,
   },
   typography: {
@@ -135,7 +134,7 @@ const theme: DefaultTheme = {
       fontFamily: typography.fontPrimary,
       fontSize: typography.fontSizeXs,
       lineHeight: "1",
-      border:`1px solid ${palette.borderGrey}`,
+      border: `1px solid ${palette.borderGrey}`,
     },
     tabHeaders: {
       ...text,
@@ -154,6 +153,12 @@ const theme: DefaultTheme = {
       colorContrast: palette.white,
       colorPlaceholder: palette.grey,
       border: `1px solid ${palette.borderGrey}`,
+    },
+    explanation: {
+      ...text,
+      color: palette.black,
+      colorContrast: palette.white,
+      fontSize: typography.fontSizeSm,
     },
   },
   headers: {
@@ -238,6 +243,12 @@ const theme: DefaultTheme = {
     md: "1.5rem", // 24px
     lg: "2rem", // 32px
     xl: "3rem", // 48px
+  },
+  zIndex: {
+    popover: 2,
+    dialog: 4,
+    drawer: 3,
+    tooltip: 5,
   },
 };
 

@@ -20,7 +20,7 @@ type Props = {
 const Checkbox: React.FC<Props> = React.forwardRef<HTMLButtonElement, Props>(
   ({ label, ...props }, forwardedRef) => {
     return (
-      <Flex align="center" gap="8px">
+      <Flex align="center" gap="xs">
         <CheckboxRoot aria-label={label} {...props} ref={forwardedRef}>
           <CheckboxIndicator>
             <Icon icon={faCheck} />

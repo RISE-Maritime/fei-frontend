@@ -22,13 +22,13 @@ const Label: React.FC<Props> = ({ label, tooltip, ...props }) => {
   };
 
   return (
-    <Flex column gap="0.5rem">
+    <Flex column gap="xs">
       <RadixLabelRoot htmlFor={id.current} {...props}>
         {label}
         {tooltip && (
           <TooltipWrapper>
             <Tooltip tooltip={tooltip}>
-              <StyledIcon icon={faQuestionCircle} size="xs"/>
+              <StyledIcon icon={faQuestionCircle} size="xs" />
             </Tooltip>
           </TooltipWrapper>
         )}
@@ -51,10 +51,10 @@ const TooltipWrapper = styled.span`
   position: absolute;
   top: -6px;
   right: -1rem;
-`
+`;
 
 const StyledIcon = styled(Icon)`
-  color: ${({theme}) => theme.colors.greyDark};
-`
+  color: ${({ theme }) => theme.colors.greyDark};
+`;
 
 export default Label;

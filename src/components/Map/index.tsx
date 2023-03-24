@@ -22,6 +22,7 @@ import useFilter from "../../features/infrastructure/useFilter"
 import useActiveFunctions from "../Sidemenu/useActiveFunctions"
 import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit"
 import styled from "styled-components/macro"
+import distance from "@turf/distance"
 import { useHeatmapLayer } from "../../features/scenario/hooks/map"
 import HexTooltip from "../../features/scenario/components/HexTooltip"
 import { Entry } from "../../features/scenario/hooks/useScenarioData"
@@ -297,20 +298,10 @@ type Point = {
   lat: number
 }
 
-const EARTH_RADIUS_KM = 3963
-
 function distanceFromCoordinates(p1: Point, p2: Point): number {
-  const lat1 = p1.lat * (Math.PI / 180)
-  const lat2 = p2.lat * (Math.PI / 180)
-  const lng1 = p1.lng * (Math.PI / 180)
-  const lng2 = p2.lng * (Math.PI / 180)
-
-  return (
-    Math.acos(
-      Math.sin(lat1) * Math.sin(lat2) +
-        Math.cos(lat1) * Math.cos(lat2) * Math.cos(lng2 - lng1)
-    ) * EARTH_RADIUS_KM
-  )
+  return distance([p1.lng, p1.lat], [p2.lng, p2.lat], {
+    units: "nauticalmiles",
+  })
 }
 
 /**

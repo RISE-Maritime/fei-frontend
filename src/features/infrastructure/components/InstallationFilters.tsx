@@ -32,7 +32,7 @@ const FilterBox: React.FC<{}> = (props) => {
   const { t } = useTranslation();
   const { isFilterActive, toggleFilters, clearFilters } = useFilter();
   return (
-    <Grid gap="8px" columnsTemplate="1fr 9fr">
+    <Grid gap="xs" columnsTemplate="1fr 9fr">
       <ResetButton type="reset" onClick={clearFilters} variant="text">
         {t("actions.clear")}
       </ResetButton>

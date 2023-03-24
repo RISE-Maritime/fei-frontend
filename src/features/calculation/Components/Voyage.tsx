@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React from "react"
 import styled from "styled-components/macro"
 import { VoyageData, VoyageLeg } from "../types/calculationTypes"
@@ -10,6 +11,20 @@ import VoyageNoData from "./VoyageNoData"
 import { Icon } from "../../../common/components"
 import { faClose, faPlus } from "@fortawesome/free-solid-svg-icons"
 import { IconButton } from "../../../common/buttons"
+=======
+import React from "react";
+import styled from "styled-components/macro";
+import { VoyageData, VoyageLeg } from "../types/calculationTypes";
+import Label from "../../../common/input/Label";
+import { Input } from "../../../common/input";
+import { Flex, Grid } from "../../../common/containers";
+import { useTranslation } from "react-i18next";
+import { Header } from "../../../common/text";
+import VoyageNoData from "./VoyageNoData";
+import { Icon } from "../../../common/components";
+import { faClose, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { IconButton } from "../../../common/buttons";
+>>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
 
 interface Props {
   setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void
@@ -40,8 +55,11 @@ const Voyage: React.FC<Props> = ({
 
   return (
     <>
-      <Grid columnsTemplate="1fr 1fr" gap="1rem">
-        <Label label={t("calculationInput.atBerthLabel")}>
+      <Grid columnsTemplate="1fr 1fr" gap="default">
+        <Label
+          label={t("calculationInput.atBerthLabel")}
+          tooltip={t("calculationInput.atBerthTooltip")}
+        >
           <Input
             placeholder={t("calculationInput.inputHours")}
             onChange={e =>
@@ -55,7 +73,10 @@ const Voyage: React.FC<Props> = ({
             unit={t("calculationInput.unitHours")}
           />
         </Label>
-        <Label label={t("calculationInput.timeAnchoredLabel")}>
+        <Label
+          label={t("calculationInput.timeAnchoredLabel")}
+          tooltip={t("calculationInput.timeAnchoredTooltip")}
+        >
           <Input
             placeholder={t("calculationInput.inputHours")}
             onChange={e =>
@@ -109,7 +130,7 @@ const Voyage: React.FC<Props> = ({
                     })
                   }
                   value={voyage.length ?? ""}
-                  unit="m"
+                  unit="nm"
                 />
                 <VoyageInput
                   type="number"
@@ -153,7 +174,7 @@ const Voyage: React.FC<Props> = ({
           </VoyageGrid>
         )}
         {voyageInformation.length > 0 && !editingVoyage && (
-          <Flex align="center" gap="1rem" justify="space-between">
+          <Flex align="center" gap="default" justify="space-between">
             {!voyageByMap && (
               <IconButton
                 icon={faPlus}
@@ -193,7 +214,7 @@ const VoyageGrid = styled(Grid)`
 
 const Section = styled.div`
   margin-top: ${({ theme }) => theme.spacing.md};
-`
+`;
 
 const Cell = styled.div`
   padding: ${({ theme }) => theme.spacing.xs};
@@ -211,7 +232,7 @@ const CellLabel = styled.p`
   margin-bottom: 0;
   font-weight: 600;
   line-height: 1;
-`
+`;
 
 const VoyageInput = styled(Input)`
   border-radius: 0;
@@ -233,6 +254,10 @@ const VoyageInput = styled(Input)`
 
 const StyledIcon = styled(Icon)`
   margin-left: ${({ theme }) => theme.spacing.xs};
+<<<<<<< HEAD
 `
+=======
+`;
+>>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
 
 export default Voyage
