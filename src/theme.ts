@@ -62,7 +62,7 @@ const typography = {
   fontSizeDefault: "1rem", // 16px
   fontSizeM: "1.125rem", //18px
   fontSizeL: "1.5rem", //24px
-  lineHeightDefault: "1.5rem",
+  lineHeightDefault: "1.5",
 };
 
 const buttonText: TextType = {
@@ -157,7 +157,7 @@ const theme: DefaultTheme = {
     },
     explanation: {
       ...text,
-      color: palette.greyDark,
+      color: palette.black,
       colorContrast: palette.white,
       fontSize: typography.fontSizeSm,
     },
