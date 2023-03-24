@@ -68,11 +68,7 @@ const HelpDialog: React.FC<Props> = props => {
         <TabContentContainer>
           <p>{t("helpDialog.contact.body")}</p>
 
-<<<<<<< HEAD
-          <Grid columnsTemplate="1fr 1fr" gap="1rem">
-=======
           <Grid columnsTemplate="1fr 1fr" gap="default">
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
             <ContactBox>
               <ContactName type="h2">Andreas Bach</ContactName>
               <ContactTitle>{t("helpDialog.contact.director")}</ContactTitle>
@@ -99,11 +95,7 @@ const HelpDialog: React.FC<Props> = props => {
                   <ContactInformationItemLabel>
                     {t("helpDialog.contact.unit")}
                   </ContactInformationItemLabel>
-<<<<<<< HEAD
-                  Maritima transporter & logistik (105702)
-=======
                   {t("helpDialog.contact.unitName")} (105702)
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
                 </ContactInformationItem>
               </ContactInformation>
             </ContactBox>
@@ -136,11 +128,7 @@ const HelpDialog: React.FC<Props> = props => {
                   <ContactInformationItemLabel>
                     {t("helpDialog.contact.unit")}
                   </ContactInformationItemLabel>
-<<<<<<< HEAD
-                  Maritima transporter & logistik (105702)
-=======
                   {t("helpDialog.contact.unitName")} (105702)
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
                 </ContactInformationItem>
               </ContactInformation>
             </ContactBox>
@@ -164,36 +152,24 @@ const ContactBox = styled.div`
   padding: ${({ theme }) => theme.spacing.md};
   background: ${({ theme }) => theme.colors.complementary};
   color: ${({ theme }) => theme.colors.white};
-<<<<<<< HEAD
 `
 
 const ContactName = styled(HeaderComponent)`
   color: ${({ theme }) => theme.colors.white};
 `
-=======
-`;
-
-const ContactName = styled(HeaderComponent)`
-  color: ${({ theme }) => theme.colors.white};
-`;
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
 
 const ContactTitle = styled.p`
   margin-top: ${({ theme }) => theme.spacing.xxs};
   margin-bottom: 0;
   font-weight: ${({ theme }) => theme.typography.fontWeightBold};
-<<<<<<< HEAD
 `
-=======
-`;
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
 
 const ContactInformation = styled.ul`
   list-style: none;
   margin-top: ${({ theme }) => theme.spacing.md};
   margin-bottom: 0;
   padding-left: 0;
-`;
+`
 
 const ContactInformationItem = styled.li`
   display: flex;
@@ -201,15 +177,11 @@ const ContactInformationItem = styled.li`
   &:not(:first-child) {
     margin-top: ${({ theme }) => theme.spacing.xxs};
   }
-`;
+`
 
 const ContactInformationItemLabel = styled.span`
   flex: 0 1 5rem;
   font-weight: ${({ theme }) => theme.typography.fontWeightBold};
-<<<<<<< HEAD
 `
-=======
-`;
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
 
 export default HelpDialog

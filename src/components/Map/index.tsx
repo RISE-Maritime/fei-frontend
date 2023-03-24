@@ -1,5 +1,10 @@
-import React, { useEffect, useRef } from "react"
-import { useCallback, useContext, useMemo, useState } from "react"
+import React, {
+  useEffect,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react"
 import MapGL, {
   GeolocateControl,
   Layer,

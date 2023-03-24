@@ -81,14 +81,9 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       <StyledGrid columnsTemplate="50% 1fr" gap="default">
         <Label label={t("calculationInput.vessel.type")}>
           <Select
-<<<<<<< HEAD
+            side="bottom"
             items={VESSEL_TYPE.flatMap(category =>
               category.types.flatMap(type => ({
-=======
-            side="bottom"
-            items={VESSEL_TYPE.flatMap((category) =>
-              category.types.flatMap((type) => ({
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
                 name: vesselTypeTranslations.get(type) ?? "Translation missing",
                 key: type,
               }))
@@ -169,12 +164,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       <StyledGrid columnsTemplate="50% 1fr" gap="default">
         <Label label={t("calculationInput.propulsion.type")}>
           <Select
-<<<<<<< HEAD
-            items={ENGINE_TYPES.map(type => ({
-=======
             side="bottom"
-            items={ENGINE_TYPES.map((type) => ({
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
+            items={ENGINE_TYPES.map(type => ({
               key: type,
               name: engineTypeTranslations.get(type) ?? "Missing translation",
             }))}
@@ -211,12 +202,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         </Label>
         <Label label={t("calculationInput.propulsion.age")}>
           <Select
-<<<<<<< HEAD
-            items={ENGINE_AGE.map(age => ({
-=======
             side="bottom"
-            items={ENGINE_AGE.map((age) => ({
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
+            items={ENGINE_AGE.map(age => ({
               key: age,
               name: engineAgeTranslations.get(age) ?? "Missing translation",
             }))}
@@ -226,12 +213,8 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         </Label>
         <Label label={t("calculationInput.propulsion.fuelType")}>
           <Select
-<<<<<<< HEAD
-            items={ENGINE_FUEL_TYPES.map(type => ({
-=======
             side="bottom"
-            items={ENGINE_FUEL_TYPES.map((type) => ({
->>>>>>> 98a01127c02fa129bfe8898b7436014c9cfb325f
+            items={ENGINE_FUEL_TYPES.map(type => ({
               key: type,
               name:
                 engineFuelTypeTranslations.get(type) ?? "Missing translation",
