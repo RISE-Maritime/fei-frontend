@@ -1,5 +1,4 @@
 import { DefaultTheme, TextType } from "styled-components";
-import { Property } from "csstype";
 
 export type SizeOptions = "xs" | "sm" | "lg" | "xl";
 

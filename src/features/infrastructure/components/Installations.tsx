@@ -5,7 +5,6 @@ import { useMap } from "react-map-gl";
 import { useRecoilValue } from "recoil";
 import styled from "styled-components/macro";
 import { Flex } from "../../../common/containers";
-import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions";
 import {
   InfrastructureInstallation,
   infrastructureState,
@@ -30,7 +29,6 @@ const Installations: React.FC<Props> = (props) => {
   const { t } = useTranslation();
   const { map } = useMap();
   const { isAnyFilterActive, isFilterActive } = useFilter();
-  const { isIndexActive } = useActiveFunctions();
 
   const infrastructure = Object.values(useRecoilValue(infrastructureState));
 

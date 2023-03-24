@@ -4,7 +4,6 @@ import {
   faAtom,
   faDroplet,
   faBatteryEmpty,
-  faPhone,
   faUpRightFromSquare,
   faClose,
   IconDefinition,
@@ -14,7 +13,6 @@ import {
 import {
   faCalendarCheck,
   faCircleCheck,
-  faEnvelope,
 } from "@fortawesome/free-regular-svg-icons";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../../common/components";
@@ -23,10 +21,10 @@ import { InfrastructureInstallation } from "../../../recoil/atoms";
 import { Flex } from "../../../common/containers";
 
 const ICONS = {
-  "liquid": faDroplet,
-  "compressed": faAtom,
+  liquid: faDroplet,
+  compressed: faAtom,
   "land current": faPlug,
-  "charging": faChargingStation,
+  charging: faChargingStation,
 };
 
 type Value = {
@@ -119,7 +117,10 @@ const Installation: React.FC<Props> = (props) => {
     >
       <Section>
         <Flex>
-          <InstallationIcon icon={ICONS[props.subtype]} $operational={props.operational} />
+          <InstallationIcon
+            icon={ICONS[props.subtype]}
+            $operational={props.operational}
+          />
           <InstallationHeader>
             <Header>{props.name}</Header>
             <HeaderText>
@@ -151,10 +152,10 @@ const Installation: React.FC<Props> = (props) => {
                       <ValueContainer key={`${label}-${value}-${i}`}>
                         <Icon icon={icon} size={iconSize as SizeOptions} />
                         <ValueRow>
-                          <Value>
+                          <ValueDisplay>
                             {label && <Label>{label}: </Label>}
                             {value}
-                          </Value>
+                          </ValueDisplay>
                         </ValueRow>
                       </ValueContainer>
                     ))}
@@ -197,8 +198,9 @@ const CloseIcon = styled(Icon)`
   right: 4px;
 `;
 
-const InstallationIcon = styled(Icon)<{$operational:boolean}>`
-  color: ${({$operational, theme}) => $operational ? theme.colors.primary : theme.colors.grey}
+const InstallationIcon = styled(Icon)<{ $operational: boolean }>`
+  color: ${({ $operational, theme }) =>
+    $operational ? theme.colors.primary : theme.colors.grey};
 `;
 
 const InstallationHeader = styled.div`
@@ -217,7 +219,7 @@ const ValueRow = styled.div`
   margin-left: ${({ theme }) => theme.spacing.sm};
 `;
 
-const Value = styled.p`
+const ValueDisplay = styled.p`
   margin-top: 0;
   margin-bottom: 0;
   font-size: 14px;

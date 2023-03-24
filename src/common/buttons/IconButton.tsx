@@ -10,11 +10,10 @@ type Props = ButtonProps & {
   iconPosition?: "start" | "end";
 };
 
-{/* 
+/* 
   TODO: Make sure the html is valid for buttons with icons.
   It's not allowed to use divs inside buttons.
-*/}
-
+*/
 
 const IconButton: React.FC<Props> = ({
   icon,
@@ -32,9 +31,8 @@ const IconButton: React.FC<Props> = ({
   );
 };
 
-
 const StyledButton = styled(Button)`
   font-size: 0.875rem; // TODO:Should be moved to theme, as small button styling
-`
+`;
 
 export default IconButton;
