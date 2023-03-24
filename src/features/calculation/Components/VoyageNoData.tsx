@@ -17,13 +17,13 @@ const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
   const { editingVoyage } = useContext(CalculationContext);
   return (
     <>
-      <ExplanationContainer column gap="4px">
+      <ExplanationContainer column gap="xxs">
         <Explanation>{t("calculationInput.routeExplanation1")}</Explanation>
         <Explanation>{t("calculationInput.routeExplanation2")}</Explanation>
         <Explanation>{t("calculationInput.routeExplanation3")}</Explanation>
       </ExplanationContainer>
       {!editingVoyage && (
-        <StyledFlex align="center" gap="1rem" justify="space-between">
+        <StyledFlex align="center" gap="default" justify="space-between">
           <IconButton icon={faBars} variant="primary" onClick={onListClick}>
             {t("calculationInput.addInList")}
           </IconButton>

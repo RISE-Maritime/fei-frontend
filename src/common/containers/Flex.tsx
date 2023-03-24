@@ -1,11 +1,12 @@
 import React, { memo } from "react";
 import styled from "styled-components/macro";
 import { Property } from "csstype";
+import theme from "../../theme";
 
 type BaseProps = {
   align?: Property.AlignItems;
   justify?: Property.JustifyContent;
-  gap?: Property.Gap;
+  gap?: keyof typeof theme["spacing"];
   column?: boolean;
   wrap?: boolean;
   onClick?: () => void;
@@ -17,16 +18,18 @@ type Props = BaseProps & {
 };
 
 const Flex = React.forwardRef<HTMLDivElement, Props>(
-  ({ children, wrap, ...props }, forwardedRef) => {
+  ({ children, wrap, gap, ...props }, forwardedRef) => {
     return (
-      <StyledFlex $wrap={wrap} ref={forwardedRef} {...props}>
+      <StyledFlex $gap={gap} $wrap={wrap} ref={forwardedRef} {...props}>
         {children}
       </StyledFlex>
     );
   }
 );
 
-const StyledFlex = styled.div<Omit<BaseProps, "wrap"> & { $wrap?: boolean }>`
+const StyledFlex = styled.div<
+  Omit<BaseProps, "wrap" | "gap"> & { $wrap?: boolean; $gap?: BaseProps["gap"] }
+>`
   display: flex;
   flex-direction: ${({ column, reverse }) =>
     column
@@ -38,7 +41,7 @@ const StyledFlex = styled.div<Omit<BaseProps, "wrap"> & { $wrap?: boolean }>`
       : "row"};
   align-items: ${({ align }) => align ?? ""};
   justify-content: ${({ justify }) => justify ?? ""};
-  gap: ${({ gap }) => gap ?? ""};
+  gap: ${({ $gap, theme }) => ($gap ? theme.spacing[$gap] : "")};
   flex-wrap: ${({ $wrap }) => ($wrap ? "wrap" : "")};
   cursor: ${({ onClick }) => (!!onClick ? "pointer" : "")};
 `;

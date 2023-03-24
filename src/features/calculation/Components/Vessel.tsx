@@ -78,7 +78,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
     <div>
       {/* VESSEL */}
       <Header type="h2">{t("calculationInput.vessel.header")}</Header>
-      <StyledGrid columnsTemplate="50% 1fr" gap="1rem">
+      <StyledGrid columnsTemplate="50% 1fr" gap="default">
         <Label label={t("calculationInput.vessel.type")}>
           <Select
             side="bottom"
@@ -161,7 +161,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
 
       {/* ENGINE */}
       <Header type="h2">{t("calculationInput.propulsion.header")}</Header>
-      <StyledGrid columnsTemplate="50% 1fr" gap="1rem">
+      <StyledGrid columnsTemplate="50% 1fr" gap="default">
         <Label label={t("calculationInput.propulsion.type")}>
           <Select
             side="bottom"

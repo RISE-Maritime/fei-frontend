@@ -23,7 +23,7 @@ const IconButton: React.FC<Props> = ({
 }) => {
   return (
     <StyledButton {...buttonProps}>
-      <Flex gap="8px" align="center" reverse={iconPosition === "end"}>
+      <Flex gap="xs" align="center" reverse={iconPosition === "end"}>
         <Icon icon={icon} />
         {children}
       </Flex>

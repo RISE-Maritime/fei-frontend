@@ -21,11 +21,7 @@ const HelpDialog: React.FC<Props> = (props) => {
     <Dialog
       defaultOpen={!closedHelpDialogBefore}
       trigger={
-        <Icon
-          label={t("actions.help")}
-          size="lg"
-          icon={faQuestionCircle}
-        />
+        <Icon label={t("actions.help")} size="lg" icon={faQuestionCircle} />
       }
       logo={<RiseLogo color="black" size="xl" />}
       onOpenChange={() => localStorage.setItem("help", "y")}
@@ -39,7 +35,9 @@ const HelpDialog: React.FC<Props> = (props) => {
         ]}
       >
         <TabContentContainer>
-          <HeaderComponent type="h2">{t("helpDialog.gettingStarted.title")}</HeaderComponent>
+          <HeaderComponent type="h2">
+            {t("helpDialog.gettingStarted.title")}
+          </HeaderComponent>
           <p>{t("helpDialog.gettingStarted.intro")}</p>
           <ul>
             <li>{t("helpDialog.gettingStarted.introItem1")}</li>
@@ -68,56 +66,73 @@ const HelpDialog: React.FC<Props> = (props) => {
           <p>{t("helpDialog.disclaimer.paragraph6")}</p>
         </TabContentContainer>
         <TabContentContainer>
-        <p>{t("helpDialog.contact.body")}</p>
+          <p>{t("helpDialog.contact.body")}</p>
 
-        <Grid columnsTemplate="1fr 1fr" gap="1rem">
-          <ContactBox>
-          <ContactName type="h2">Andreas Bach</ContactName>
-            <ContactTitle>{t("helpDialog.contact.director")}</ContactTitle>
-            <ContactInformation>
-              <ContactInformationItem>
-                <ContactInformationItemLabel>{t("helpDialog.contact.phone")}</ContactInformationItemLabel>
-                +46 10 516 54 11
-              </ContactInformationItem>
-              <ContactInformationItem>
-                <ContactInformationItemLabel>{t("helpDialog.contact.email")}</ContactInformationItemLabel>
-                andreas.bach@ri.se
-              </ContactInformationItem>
-              <ContactInformationItem>
-                <ContactInformationItemLabel>{t("helpDialog.contact.location")}</ContactInformationItemLabel>
-                Lund
-              </ContactInformationItem>
-              <ContactInformationItem>
-                <ContactInformationItemLabel>{t("helpDialog.contact.unit")}</ContactInformationItemLabel>
-                Maritima transporter & logistik (105702)
-              </ContactInformationItem>
-            </ContactInformation>
-          </ContactBox>
+          <Grid columnsTemplate="1fr 1fr" gap="default">
+            <ContactBox>
+              <ContactName type="h2">Andreas Bach</ContactName>
+              <ContactTitle>{t("helpDialog.contact.director")}</ContactTitle>
+              <ContactInformation>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.phone")}
+                  </ContactInformationItemLabel>
+                  +46 10 516 54 11
+                </ContactInformationItem>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.email")}
+                  </ContactInformationItemLabel>
+                  andreas.bach@ri.se
+                </ContactInformationItem>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.location")}
+                  </ContactInformationItemLabel>
+                  Lund
+                </ContactInformationItem>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.unit")}
+                  </ContactInformationItemLabel>
+                  Maritima transporter & logistik (105702)
+                </ContactInformationItem>
+              </ContactInformation>
+            </ContactBox>
 
-          <ContactBox>
-            <ContactName type="h2">Ellinor Forsström</ContactName>
-            <ContactTitle>{t("helpDialog.contact.projectManager")}</ContactTitle>
-            <ContactInformation>
-              <ContactInformationItem>
-              <ContactInformationItemLabel>{t("helpDialog.contact.phone")}</ContactInformationItemLabel>
-                +46 73 077 08 11
-              </ContactInformationItem>
-              <ContactInformationItem>
-              <ContactInformationItemLabel>{t("helpDialog.contact.email")}</ContactInformationItemLabel>
-                ellinor.forsstrom@ri.se
-              </ContactInformationItem>
-              <ContactInformationItem>
-              <ContactInformationItemLabel>{t("helpDialog.contact.location")}</ContactInformationItemLabel>
-                Lund
-              </ContactInformationItem>
-              <ContactInformationItem>
-              <ContactInformationItemLabel>{t("helpDialog.contact.unit")}</ContactInformationItemLabel>
-                Maritima transporter & logistik (105702)
-              </ContactInformationItem>
-            </ContactInformation>
-          </ContactBox>
-        </Grid>
-
+            <ContactBox>
+              <ContactName type="h2">Ellinor Forsström</ContactName>
+              <ContactTitle>
+                {t("helpDialog.contact.projectManager")}
+              </ContactTitle>
+              <ContactInformation>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.phone")}
+                  </ContactInformationItemLabel>
+                  +46 73 077 08 11
+                </ContactInformationItem>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.email")}
+                  </ContactInformationItemLabel>
+                  ellinor.forsstrom@ri.se
+                </ContactInformationItem>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.location")}
+                  </ContactInformationItemLabel>
+                  Lund
+                </ContactInformationItem>
+                <ContactInformationItem>
+                  <ContactInformationItemLabel>
+                    {t("helpDialog.contact.unit")}
+                  </ContactInformationItemLabel>
+                  Maritima transporter & logistik (105702)
+                </ContactInformationItem>
+              </ContactInformation>
+            </ContactBox>
+          </Grid>
         </TabContentContainer>
       </Tabs>
     </Dialog>
@@ -134,39 +149,39 @@ const TabContentContainer = styled.div`
 `;
 
 const ContactBox = styled.div`
-  padding: ${({theme}) => theme.spacing.md};
-  background: ${({theme}) => theme.colors.complementary};
-  color: ${({theme}) => theme.colors.white};
-`
+  padding: ${({ theme }) => theme.spacing.md};
+  background: ${({ theme }) => theme.colors.complementary};
+  color: ${({ theme }) => theme.colors.white};
+`;
 
 const ContactName = styled(HeaderComponent)`
-  color: ${({theme}) => theme.colors.white};
-`
+  color: ${({ theme }) => theme.colors.white};
+`;
 
 const ContactTitle = styled.p`
-  margin-top: ${({theme}) => theme.spacing.xxs};
+  margin-top: ${({ theme }) => theme.spacing.xxs};
   margin-bottom: 0;
-  font-weight: ${({theme}) => theme.typography.fontWeightBold};
-`
+  font-weight: ${({ theme }) => theme.typography.fontWeightBold};
+`;
 
 const ContactInformation = styled.ul`
   list-style: none;
-  margin-top: ${({theme}) => theme.spacing.md};
+  margin-top: ${({ theme }) => theme.spacing.md};
   margin-bottom: 0;
   padding-left: 0;
-`
+`;
 
 const ContactInformationItem = styled.li`
   display: flex;
 
   &:not(:first-child) {
-    margin-top: ${({theme}) => theme.spacing.xxs};
+    margin-top: ${({ theme }) => theme.spacing.xxs};
   }
-`
+`;
 
 const ContactInformationItemLabel = styled.span`
   flex: 0 1 5rem;
-  font-weight:${({theme}) => theme.typography.fontWeightBold};
-`
+  font-weight: ${({ theme }) => theme.typography.fontWeightBold};
+`;
 
 export default HelpDialog;

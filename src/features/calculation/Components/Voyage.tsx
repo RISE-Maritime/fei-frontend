@@ -40,7 +40,7 @@ const Voyage: React.FC<Props> = ({
 
   return (
     <>
-      <Grid columnsTemplate="1fr 1fr" gap="1rem">
+      <Grid columnsTemplate="1fr 1fr" gap="default">
         <Label
           label={t("calculationInput.atBerthLabel")}
           tooltip={t("calculationInput.atBerthTooltip")}
@@ -159,7 +159,7 @@ const Voyage: React.FC<Props> = ({
           </VoyageGrid>
         )}
         {voyageInformation.length > 0 && !editingVoyage && (
-          <Flex align="center" gap="1rem" justify="space-between">
+          <Flex align="center" gap="default" justify="space-between">
             {!voyageByMap && (
               <IconButton
                 icon={faPlus}
