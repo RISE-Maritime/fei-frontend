@@ -95,7 +95,7 @@ const HelpDialog: React.FC<Props> = (props) => {
                   <ContactInformationItemLabel>
                     {t("helpDialog.contact.unit")}
                   </ContactInformationItemLabel>
-                  Maritima transporter & logistik (105702)
+                  {t("helpDialog.contact.unitName")} (105702)
                 </ContactInformationItem>
               </ContactInformation>
             </ContactBox>
@@ -128,7 +128,7 @@ const HelpDialog: React.FC<Props> = (props) => {
                   <ContactInformationItemLabel>
                     {t("helpDialog.contact.unit")}
                   </ContactInformationItemLabel>
-                  Maritima transporter & logistik (105702)
+                  {t("helpDialog.contact.unitName")} (105702)
                 </ContactInformationItem>
               </ContactInformation>
             </ContactBox>
