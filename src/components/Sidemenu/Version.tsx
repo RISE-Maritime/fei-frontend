@@ -3,7 +3,7 @@ import styled from "styled-components"
 export default function Version() {
   return (
     <Container>
-      <Text>FEIM v0.2.2</Text>
+      <Text>FEIM v0.2.3</Text>
     </Container>
   )
 }
