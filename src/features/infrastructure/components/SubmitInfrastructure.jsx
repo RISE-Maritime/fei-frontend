@@ -5,6 +5,7 @@ import { faClose, faPlusSquare } from "@fortawesome/free-solid-svg-icons";
 import { Icon } from "../../../common/components";
 import { ActionButton } from "../../../common/buttons";
 import './styles.css';
+import { Header } from "../../../common/text"
 
 import { Grid } from "../../../common/containers"
 
@@ -105,7 +106,7 @@ function SubmitInfrastructure() {
         <Dialog.Portal>
             <Dialog.Overlay className="DialogOverlay" />
             <Dialog.Content className="DialogContent">
-                <Dialog.Title className="DialogTitle">{t("infrastructure.submitInfrastructure")}</Dialog.Title>
+                <Dialog.Title className="DialogTitle"><Header type="h2">{t("infrastructure.submitInfrastructure")}</Header></Dialog.Title>
                 <Dialog.Description className="DialogDescription">
                     {t("infrastructure.submitInfrastructureDescription")}
                 </Dialog.Description>
