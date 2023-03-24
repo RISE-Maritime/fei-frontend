@@ -20,7 +20,7 @@ const TYPES = ["hydrogen", "electricity"]
 function SubmitInfrastructure() {
     const { t } = useTranslation();
 
-    const { mutate, isLoading, isError } = useMutation((data) =>
+    const { mutate, isError, status } = useMutation((data) =>
         fetch('/api/infrastructure', {
             method: 'POST',
             body: JSON.stringify(data),
@@ -35,7 +35,6 @@ function SubmitInfrastructure() {
         mutate(state)
     }
 
-
     const [state, setState] = React.useState({
         name: null,
         capacity: null,
@@ -49,6 +48,8 @@ function SubmitInfrastructure() {
         subtype: null
     })
 
+    const [submitDisabled, setSubmitDisabled] = React.useState(true)
+
     const [st, setSt] = React.useState([{ key: "", name: "" }])
 
     const typesTranslation = new Map(
@@ -58,6 +59,13 @@ function SubmitInfrastructure() {
         })
     )
 
+    const buttonText = {
+        idle: "Submit",
+        loading: "Submitting ...",
+        error: "Error!",
+        success: "Success!"
+    }
+
     React.useEffect(() => {
         if (state.type === "hydrogen") {
             setSt([{ key: "compressed", name: t("typesubtype.compressedhydrogen") }, { key: "liquid", name: t("typesubtype.liquidhydrogen") }])
@@ -66,9 +74,26 @@ function SubmitInfrastructure() {
         } else {
             setSt([{ key: "", name: "" }])
         }
+
+        if (Object.values(state).every(value => value !== null)) {
+            setSubmitDisabled(false)
+            console.log("Submit Enabled")
+        } else {
+            setSubmitDisabled(true)
+            console.log("Submit Disabled")
+
+        }
+
     }, [state, t])
 
-    console.log(state)
+    React.useEffect(() => {
+        if (status !== "idle") {
+            setSubmitDisabled(true)
+        }
+    }, [status])
+
+
+
     console.log(isError)
 
     return <Dialog.Root>
@@ -156,8 +181,9 @@ function SubmitInfrastructure() {
 
                 </Grid>
                 <div style={{ display: 'flex', marginTop: 25, justifyContent: 'flex-end' }}>
-                    <ActionButton onClick={handleSubmit}>{isLoading ? "Submitting ..." : "Submit"}</ActionButton>
+                    <ActionButton disabled={submitDisabled} onClick={handleSubmit}>{buttonText[status]}</ActionButton>
                 </div>
+                {isError && isError}
 
                 <Dialog.Close asChild>
                     <button className="IconButton" aria-label="Close">
@@ -169,11 +195,7 @@ function SubmitInfrastructure() {
     </Dialog.Root >
 };
 
-/*
-<ActionButton icon={<Icon icon={faPlusSquare} />} onClick={() => { console.log("click") }} />
-                        {isLoading ? "Submitting ..." : "Submit"}
-                </ActionButton>
-                */
+
 
 export default SubmitInfrastructure
 

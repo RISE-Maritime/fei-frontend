@@ -18,7 +18,7 @@ type Props = {
 
 const Select: React.FC<Props> = ({ items, selectedItem, onChange, disabled = false }) => {
   return (
-    <SelectRoot value={selectedItem ?? undefined} onValueChange={onChange} disabled={disabled}>
+    <SelectRoot value={selectedItem ?? undefined} onValueChange={onChange} disabled={disabled} >
       <SelectTrigger>
         <SelectValue />
         <SelectIcon>
@@ -42,7 +42,8 @@ const Select: React.FC<Props> = ({ items, selectedItem, onChange, disabled = fal
   );
 };
 
-const SelectRoot = styled(RadixSelect.Root)``;
+const SelectRoot = styled(RadixSelect.Root)`
+`;
 const SelectTrigger = styled(RadixSelect.Trigger)`
   display: inline-flex;
   align-items: center;
@@ -51,7 +52,7 @@ const SelectTrigger = styled(RadixSelect.Trigger)`
   font-size: ${({ theme }) => theme.text.input.fontSize};
   border: ${({ theme }) => theme.text.input.border};
   border-radius: ${({ theme }) => theme.spacing.xxs};
-  background-color: transparent;
+  background-color: ${({ theme }) => theme.colors.white};
   line-height: ${({ theme }) => theme.text.input.lineHeight};
   padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.text.input.color};
@@ -63,6 +64,12 @@ const SelectTrigger = styled(RadixSelect.Trigger)`
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+
+  &[data-disabled] {
+    background-color: ${({ theme }) => theme.colors.greyLightest};
+  }
+  
+ 
 `;
 
 const SelectValue = styled(RadixSelect.Value)``;
@@ -74,7 +81,10 @@ const SelectContent = styled(RadixSelect.Content)`
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
 `;
 
-const SelectViewPort = styled(RadixSelect.Viewport)``;
+
+const SelectViewPort = styled(RadixSelect.Viewport)`
+
+`;
 
 const SelectItem = styled(RadixSelect.Item)`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
@@ -94,6 +104,8 @@ const SelectItem = styled(RadixSelect.Item)`
     background-color: ${({ theme }) => theme.colors.greyLightest};
     cursor: pointer;
   }
+
+
 
   :hover {
     background-color: ${({ theme }) => theme.colors.greyLightest};

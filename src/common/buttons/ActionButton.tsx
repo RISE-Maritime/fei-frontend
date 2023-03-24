@@ -8,10 +8,10 @@ type Props = {
   icon: React.ReactNode;
 };
 
-{/* 
+/* 
   TODO: Make sure the html is valid for buttons with icons.
   It's not allowed to use divs inside buttons.
-*/}
+*/
 
 const ActionButton: React.FC<Props> = React.forwardRef<
   HTMLButtonElement,
@@ -31,6 +31,10 @@ const StyledButton = styled(Button)`
   justify-content: space-between;
   gap: ${({ theme }) => theme.spacing.xs};
   padding: ${({ theme }) => `${theme.spacing.xs} ${theme.spacing.sm}`};
+  &[disabled] {
+    background-color: ${({ theme }) => theme.colors.greyLightest};
+    color: ${({ theme }) => theme.colors.greyDark};
+  }
 `;
 
 export default ActionButton;
