@@ -33,7 +33,8 @@ const useCetoWebsocket = (
         double_ended: vesselInformation.double_ended ?? false,
       },
       voyage_profile: {
-        ...voyageData,
+        time_at_berth: 0.0001,
+        time_anchored: 0.0001,
         legs_manoeuvring: voyage
           .filter((leg) => (leg.speed ?? 6) < 5)
           .map((leg) => [leg.length, leg.speed, leg.depth]),
@@ -43,7 +44,7 @@ const useCetoWebsocket = (
       },
     };
     sendMessage(JSON.stringify(json));
-  }, [vesselInformation, voyage, voyageData, sendMessage]);
+  }, [vesselInformation, voyage, sendMessage]);
 
   return {
     lastMessage: lastMessage?.data ? JSON.parse(lastMessage.data) : null,

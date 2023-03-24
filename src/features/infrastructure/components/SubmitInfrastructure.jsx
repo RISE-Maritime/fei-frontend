@@ -78,10 +78,8 @@ function SubmitInfrastructure() {
 
         if (Object.values(state).every(value => value !== null)) {
             setSubmitDisabled(false)
-            console.log("Submit Enabled")
         } else {
             setSubmitDisabled(true)
-            console.log("Submit Disabled")
 
         }
 
@@ -92,10 +90,6 @@ function SubmitInfrastructure() {
             setSubmitDisabled(true)
         }
     }, [status])
-
-
-
-    console.log(isError)
 
     return <Dialog.Root>
         <Dialog.Trigger asChild>
