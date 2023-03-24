@@ -31,7 +31,7 @@ export interface CalculationVessel {
     | "roro"
     | "vehicle"
     | "yacht"
-    | "miscellaneous_fishing"
+    | "miscellaneous-fishing"
     | "service-tug"
     | "offshore"
     | "service-other"

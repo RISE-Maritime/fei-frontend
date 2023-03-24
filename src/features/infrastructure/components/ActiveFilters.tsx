@@ -20,7 +20,7 @@ const ActiveFilters: React.FC<Props> = (props) => {
   ]);
 
   return activeFilters.length > 0 ? (
-    <StyledFlex wrap align="center" gap="8px">
+    <StyledFlex wrap align="center" gap="xs">
       {activeFilters.map((filter) => (
         <RemovableChip key={filter} onClose={() => toggleFilters([filter])}>
           {translations.get(filter)}

@@ -1,88 +1,68 @@
 export const ENGINE_TYPES = [
-  {
-    key: "SSD",
-    short: "Slow-Speed Diesel",
-  },
-  {
-    key: "MSD",
-    short: "Medium-Speed Diesel",
-  },
-  {
-    key: "HSD",
-    short: "High-Speed Diesel",
-  },
-  {
-    key: "LNG-Otto-MS",
-    short: "Four-stroke, medium speed",
-  },
-  {
-    key: "LBSI",
-    short: "LNG engines by Rolls-Royce/Bergen",
-  },
-  {
-    key: "gas_turbine",
-    short: "Gas turbine",
-  },
-  {
-    key: "steam_turbine",
-    short: "Steam turbine",
-  },
+  "SSD",
+  "MSD",
+  "HSD",
+  "LNG-Otto-MS",
+  "LBSI",
+  "gas_turbine",
+  "steam_turbine",
 ];
 
-export const ENGINE_AGE = [
-  {
-    key: "before_1984",
-    short: "Innan 1984",
-  },
-  { key: "1984-2000", short: "Mellan 1984 och 2000" },
-  { key: "after_2000", short: "Efter 2000" },
-];
+export const ENGINE_AGE = ["before_1984", "1984-2000", "after_2000"];
+export const ENGINE_FUEL_TYPES = ["HFO", "MDO", "MeOH", "LNG"];
 
-export const ENGINE_FUEL_TYPES = [
-  { key: "HFO", short: "Heavy Fuel Oil" },
-  { key: "MDO", short: "Marine Diesel Oil" },
-  { key: "MeOH", short: "Methanol" },
-  { key: "LNG", short: "Liquid Natural Gas" },
-];
+export const UNIT_PER_VESSEL_TYPE = {
+  bulk_carrier: "DWT",
+  chemical_tanker: "DWT",
+  container: "DWT",
+  general_cargo: "DWT",
+  liquified_gas_tanker: "CBM",
+  oil_tanker: "DWT",
+  other_liquids_tanker: "DWT",
+  "ferry-pax": "GT",
+  cruise: "GT",
+  "ferry-ropax": "GT",
+  refrigerated_cargo: "DWT",
+  roro: "DWT",
+  vehicle: "NC",
+  yacht: "GT",
+  "miscellaneous-fishing": "GT",
+  "service-tug": "GT",
+  offshore: "GT",
+  "service-other": "GT",
+  "miscellaneous-other": "GT",
+  missing: undefined,
+};
 
 export const VESSEL_TYPE = [
   {
     label: "Cargo carrying transport ships",
     types: [
-      { key: "bulk_carrier", short: "Bulkfartyg", unit: "DWT" },
-      { key: "chemical_tanker", short: "Kemikalietanker", unit: "DWT" },
-      { key: "container", short: "Container", unit: "TEU" },
-      { key: "general_cargo", short: "Allmänt gods", unit: "DWT" },
-      { key: "liquified_gas_tanker", short: "Flytande gas", unit: "CBM" },
-      { key: "oil_tanker", short: "Oljetanker", unit: "DWT" },
-      { key: "other_liquids_tanker", short: "Andra vätskor", unit: "DWT" },
-      { key: "ferry-pax", short: "Passagerarfärja", unit: "GT" },
-      { key: "cruise", short: "Kryssningsfartyg", unit: "GT" },
-      { key: "ferry-ropax", short: "Ro-pax", unit: "GT" },
-      { key: "refrigerated_cargo", short: "Kyllast", unit: "DWT" },
-      { key: "roro", short: "RoRo", unit: "DWT" },
-      { key: "vehicle", short: "Fordon", unit: "NC" },
+      "bulk_carrier",
+      "chemical_tanker",
+      "container",
+      "general_cargo",
+      "liquified_gas_tanker",
+      "oil_tanker",
+      "other_liquids_tanker",
+      "ferry-pax",
+      "cruise",
+      "ferry-ropax",
+      "refrigerated_cargo",
+      "roro",
+      "vehicle",
     ],
   },
   {
     label: "None merchant",
-    types: [
-      { key: "yacht", short: "Yacht", unit: "GT" },
-      { key: "miscellaneous-fishing", short: "Diverse, fiske", unit: "GT" },
-    ],
+    types: ["yacht", "miscellaneous-fishing"],
   },
   {
     label: "Arbetsfartyg",
-    types: [
-      { key: "service-tug", short: "Bogserbåt", unit: "GT" },
-      { key: "offshore", short: "Offshore", unit: "GT" },
-      { key: "service-other", short: "Service, annat", unit: "GT" },
-    ],
+    types: ["service-tug", "offshore", "service-other"],
   },
   {
     label: "Icke sjögående handelsfartyg",
-    types: [
-      { key: "miscellaneous-other", short: "Diverse, annat", unit: "GT" },
-    ],
+    types: ["miscellaneous-other"],
   },
 ];

@@ -8,6 +8,8 @@ import { MapProvider } from "react-map-gl";
 import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
 
 import { useTranslation } from "react-i18next";
+import CalculationResult from "../features/calculation/Components/CalculationResult";
+import useActiveFunctions from "./Sidemenu/useActiveFunctions";
 
 const LazyMap = React.lazy(() => import("./Map"));
 const LazyMenu = React.lazy(() => import("./Sidemenu"));
@@ -18,6 +20,7 @@ const LandingPage = () => {
   const { isError, data, error } = useQuery(["all_infrastructure"], () =>
     fetch("/api/approved_infrastructure").then((res) => res.json())
   );
+  const { isIndexActive } = useActiveFunctions();
 
   const { t } = useTranslation();
 
@@ -51,6 +54,11 @@ const LandingPage = () => {
           <Suspense>
             <LazyMap infrastructure={data} />
           </Suspense>
+          {isIndexActive(2) && (
+            <ResultContainer>
+              <CalculationResult />
+            </ResultContainer>
+          )}
         </Content>
       </CalculationHandler>
     </MapProvider>
@@ -59,6 +67,15 @@ const LandingPage = () => {
 
 const Content = styled.main`
   position: relative;
+`;
+
+const ResultContainer = styled.div`
+  position: absolute;
+  top: 10px;
+  left: 360px;
+  width: 300px;
+  background-color: ${({ theme }) => theme.colors.white};
+  padding: ${({ theme }) => theme.spacing.sm};
 `;
 
 export default LandingPage;

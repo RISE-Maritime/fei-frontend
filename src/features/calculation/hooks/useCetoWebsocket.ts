@@ -10,27 +10,20 @@ import {
 const useCetoWebsocket = (
   vesselInformation: Partial<CalculationVessel>,
   voyage: Array<Partial<VoyageLeg>>,
-  voyageData: Partial<VoyageData>,
-  enabled: boolean
+  voyageData: Partial<VoyageData>
 ) => {
   const { sendMessage, lastMessage } = useWebSocket(
     `${getWsBaseUrl()}/api/ceto_ws`
   );
 
   useEffect(() => {
-    if (
-      Object.values(vesselInformation).some((val) => val == null) ||
-      voyage.length <= 0 ||
-      voyageData.time_anchored == null ||
-      voyageData.time_at_berth == null ||
-      voyage.some((leg) => Object.values(leg).some((val) => val == null))
-    )
-      return;
+    // TODO: Don't ask all the time?... check if we have a completely filled in form
 
     const json = {
       function: "suggest_alternative_energy_systems",
       vessel_data: {
         ...vesselInformation,
+        double_ended: vesselInformation.double_ended ?? false,
       },
       voyage_profile: {
         ...voyageData,
@@ -43,7 +36,7 @@ const useCetoWebsocket = (
       },
     };
     sendMessage(JSON.stringify(json));
-  }, [vesselInformation, voyage, voyageData, sendMessage, enabled]);
+  }, [vesselInformation, voyage, voyageData, sendMessage]);
 
   return {
     lastMessage: lastMessage?.data ? JSON.parse(lastMessage.data) : null,

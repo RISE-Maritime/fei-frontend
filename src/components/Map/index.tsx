@@ -20,6 +20,9 @@ import CalculationPopup from "./CalculationPopup";
 import useInstallationSelection from "../../features/infrastructure/useInstallationSelection";
 import useFilter from "../../features/infrastructure/useFilter";
 import useActiveFunctions from "../Sidemenu/useActiveFunctions";
+import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit";
+import styled from "styled-components/macro";
+import distance from "@turf/distance";
 
 type VoyagePoint = {
   key: string;
@@ -41,6 +44,7 @@ export default function Map() {
     voyageLegs,
     onReplaceVoyageLegs,
     editingVoyage,
+    voyageByMap,
   } = useContext(CalculationContext);
 
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
@@ -53,6 +57,10 @@ export default function Map() {
       });
     }
   }, [selectedInstallation, map]);
+
+  useEffect(() => {
+    if (voyageLegs.length <= 0) setVoyagePoints([]);
+  }, [voyageLegs]);
 
   const pins = useMemo(
     () =>
@@ -144,8 +152,17 @@ export default function Map() {
 
   const voyageMarkers = useMemo(
     () =>
-      voyagePoints.map((point) => (
-        <Marker
+      voyagePoints?.map((point, i) => (
+        <VoyageMarker
+          draggable
+          onDrag={(e) => {
+            setVoyagePoints((old) => {
+              old[i].lat = e.lngLat.lat;
+              old[i].lng = e.lngLat.lng;
+              return [...old];
+            });
+          }}
+          editingVoyage={editingVoyage}
           key={point.key}
           longitude={point.lng}
           latitude={point.lat}
@@ -154,9 +171,9 @@ export default function Map() {
             e.originalEvent.stopPropagation();
             return removeVoyagePoint(point);
           }}
-        ></Marker>
+        ></VoyageMarker>
       )),
-    [voyagePoints, removeVoyagePoint]
+    [voyagePoints, removeVoyagePoint, editingVoyage]
   );
 
   const voyageLines = useMemo(() => {
@@ -203,47 +220,46 @@ export default function Map() {
     });
   }, [voyagePoints, onSetVoyageInformation, voyageLegs]);
 
+  const crossHairCursor = editingVoyage && voyageByMap;
   return (
-    <MapGL
-      id="map"
-      mapLib={maplibregl}
-      mapStyle={VOYAGER as any}
-      initialViewState={{
-        latitude: 57.68477776430862,
-        longitude: 11.846957404275882,
-        zoom: 10,
-        pitch: 0,
-      }}
-      onClick={addVoyagePoint}
-    >
-      <GeolocateControl position="top-right" />
-      {pins}
-      {voyageMarkers}
-      {voyageLines}
-      {voyagePoints.length > 1 && popups}
-    </MapGL>
+    <>
+      <MapGL
+        cursor={crossHairCursor ? "crosshair" : undefined}
+        id="map"
+        mapLib={maplibregl}
+        mapStyle={VOYAGER as any}
+        initialViewState={{
+          latitude: 57.68477776430862,
+          longitude: 11.846957404275882,
+          zoom: 10,
+          pitch: 0,
+        }}
+        onClick={addVoyagePoint}
+      >
+        <GeolocateControl position="top-right" />
+        {pins}
+        {isIndexActive(2) && voyageMarkers}
+        {isIndexActive(2) && voyageLines}
+        {isIndexActive(2) && voyagePoints.length > 1 && popups}
+      </MapGL>
+      {editingVoyage && isIndexActive(2) && <VoyageMapEdit />}
+    </>
   );
 }
+
+const VoyageMarker = styled(Marker)<{ editingVoyage?: boolean }>`
+  ${({ editingVoyage }) => editingVoyage && `cursor: e-resize !important;`}
+`;
 
 type Point = {
   lng: number;
   lat: number;
 };
 
-const EARTH_RADIUS_KM = 3963;
-
 function distanceFromCoordinates(p1: Point, p2: Point): number {
-  const lat1 = p1.lat * (Math.PI / 180);
-  const lat2 = p2.lat * (Math.PI / 180);
-  const lng1 = p1.lng * (Math.PI / 180);
-  const lng2 = p2.lng * (Math.PI / 180);
-
-  return (
-    Math.acos(
-      Math.sin(lat1) * Math.sin(lat2) +
-        Math.cos(lat1) * Math.cos(lat2) * Math.cos(lng2 - lng1)
-    ) * EARTH_RADIUS_KM
-  );
+  return distance([p1.lng, p1.lat], [p2.lng, p2.lat], {
+    units: "nauticalmiles",
+  });
 }
 
 /**

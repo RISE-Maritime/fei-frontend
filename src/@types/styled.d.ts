@@ -7,10 +7,11 @@ declare module "styled-components" {
   interface TextType {
     color: Property.Color;
     colorContrast: Property.Color;
+    colorPlaceholder?: Property.Color;
     backgroundColor?: Property.Background;
     fontFamily: Property.FontFamily;
     fontSize: Property.FontSize;
-    boldFontWeight: Property.FontWeight;
+    fontWeight?: Property.FontWeight;
     lineHeight: Property.LineHeight;
     border?: Property.Border;
   }
@@ -29,15 +30,44 @@ declare module "styled-components" {
     colors: {
       black: Property.Color;
       white: Property.Color;
+      primary: Property.Color;
+      primaryDark: Property.Color;
+      complementary: Property.Color;
+      error: Property.Color;
+      errorDark: Property.Color;
+      grey: Property.Color;
+      greyDark: Property.Color;
+      greyLight: Property.Color;
+      greyLightest: Property.Color;
       navbarBg: Property.Color;
       dividers: Property.Color;
-      primary: Property.Color;
+      borderGrey: Property.Color;
+    };
+    typography: {
+      fontPrimary: string;
+      fontHeading: string;
+      fontWeightBold: string;
+      fontWeightNormal: string;
+      fontSizeXs: string;
+      fontSizeSm: string;
+      fontSizeDefault: string;
+      fontSizeM: string;
+      fontSizeL: string;
+      lineHeightDefault: string;
     };
     text: {
       primary: TextType;
       error: TextType;
       chip: TextType;
       tabHeaders: TextType;
+      label: TextType;
+      input: TextType;
+      explanation: TextType;
+    };
+    headers: {
+      h1: TextType;
+      h2: TextType;
+      h3: TextType;
     };
     buttons: {
       primary: ButtonType;
@@ -46,13 +76,19 @@ declare module "styled-components" {
       text: ButtonType;
     };
     spacing: {
-      xxs: string,
+      xxs: string;
       xs: string;
       sm: string;
       default: string;
       md: string;
       lg: string;
       xl: string;
+    };
+    zIndex: {
+      dialog: number;
+      drawer: number;
+      popover: number;
+      tooltip: number;
     };
   }
   // export interface DefaultTheme {

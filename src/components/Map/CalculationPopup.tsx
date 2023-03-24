@@ -1,4 +1,4 @@
-import styled from "@emotion/styled";
+import styled from "styled-components/macro";
 import { FormLabel, Input } from "@mui/material";
 import React, { memo } from "react";
 import { Popup } from "react-map-gl";
@@ -34,7 +34,7 @@ const CalculationPopup: React.FC<Props> = ({
             }}
             size="small"
             type="number"
-            value={voyageLeg.depth ?? ""}
+            value={voyageLeg?.depth ?? ""}
             placeholder="m"
             onChange={(e) =>
               onSetVoyageInformation(index, {
@@ -58,7 +58,7 @@ const CalculationPopup: React.FC<Props> = ({
             size="small"
             type="number"
             placeholder="kn"
-            value={voyageLeg.speed ?? ""}
+            value={voyageLeg?.speed ?? ""}
             onChange={(e) =>
               onSetVoyageInformation(index, {
                 ...voyageLeg,
@@ -77,7 +77,7 @@ const CalculationPopup: React.FC<Props> = ({
   );
 };
 
-const InputContainer = styled("div")`
+const InputContainer = styled.div`
   display: flex;
   max-width: 100px;
 `;

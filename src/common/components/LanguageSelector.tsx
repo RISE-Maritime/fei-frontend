@@ -58,42 +58,47 @@ const LanguageSelector: React.FC<Props> = ({
 
 const SelectRoot = styled(Select.Root)``;
 const SelectTrigger = styled(Select.Trigger)`
-  border: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  font-size: 1em;
   gap: ${({ theme }) => theme.spacing.xs};
+  border: none;
   background-color: transparent;
+  font-family: ${({ theme }) => theme.typography.fontPrimary};
+  font-size: ${({ theme }) => theme.typography.fontSizeDefault};
   color: inherit;
   cursor: pointer;
 `;
+
 const SelectValue = styled(Select.Value)``;
 const SelectIcon = styled(Select.Icon)``;
 const SelectPortal = styled(Select.Portal)`
-  z-index: 999;
+  z-index: ${({ theme }) => theme.zIndex.popover};
 `;
+
 const SelectContent = styled(Select.Content)`
   overflow: hidden;
   background-color: ${({ theme }) => theme.colors.black};
 `;
+
 const SelectViewPort = styled(Select.Viewport)``;
 const SelectItem = styled(Select.Item)`
   position: relative;
   display: flex;
   align-items: center;
   padding: ${({ theme }) => theme.spacing.default};
-  font-size: 14px;
-  color:${({ theme }) => theme.colors.white};
+  font-size: ${({ theme }) => theme.typography.fontSizeSm};
+  color: ${({ theme }) => theme.colors.white};
   user-select: none;
   cursor: pointer;
 
   :hover,
   :focus {
-   color: #f0f0f0;
+    color: ${({ theme }) => theme.colors.greyLightest};
   }
 `;
+
 const SelectItemText = styled(Select.ItemText)``;
 const SelectItemIndicator = styled(Select.ItemIndicator)`
   margin-left: ${({ theme }) => theme.spacing.xs};
