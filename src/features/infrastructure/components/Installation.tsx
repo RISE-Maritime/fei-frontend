@@ -28,7 +28,6 @@ const ICONS = {
 };
 
 type Value = {
-  separators: boolean;
   values: {
     icon: IconDefinition;
     iconSize: string;
@@ -62,7 +61,6 @@ const Installation: React.FC<Props> = (props) => {
 
   const expandedInfo: Value[] = [
     {
-      separators: true,
       values: [
         {
           icon: faCircleCheck,
@@ -87,7 +85,6 @@ const Installation: React.FC<Props> = (props) => {
       ],
     },
     {
-      separators: false,
       values: [
         {
           icon: faUpRightFromSquare,
@@ -144,7 +141,7 @@ const Installation: React.FC<Props> = (props) => {
           {expandedInfo
             .filter((info) => info.values.some((val) => val.value != null))
             .map((section, i) => (
-              <Section key={i} separators={section.separators}>
+              <Section key={i}>
                 <Flex column>
                   {section.values
                     .filter(({ value }) => value != null)
@@ -184,7 +181,7 @@ const Container = styled.li<{ open: boolean }>`
   `}
 `;
 
-const Section = styled.div<{ separators?: boolean }>`
+const Section = styled.div`
   padding: ${({ theme }) => theme.spacing.sm};
 
   &:not(:first-child) {
