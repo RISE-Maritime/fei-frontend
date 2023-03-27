@@ -59,9 +59,7 @@ export default function Map() {
     null
   )
 
-  const heatmapLayer = useHeatmapLayer({
-    selectedEntry: selectedScenarioHex,
-  })
+  const heatmapLayer = useHeatmapLayer(selectedScenarioHex)
 
   const {
     onAddVoyageLeg,

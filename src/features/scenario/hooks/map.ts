@@ -3,23 +3,18 @@ import { MapboxLayer } from "@deck.gl/mapbox/typed"
 import hexRgb from "hex-rgb"
 import useScenarioData, { Entry } from "./useScenarioData"
 import useSelectScenario from "./useSelectScenario"
-import { useEffect, useMemo, useRef } from "react"
-import { Color, Accessor } from "@deck.gl/core/typed"
+import { useCallback, useEffect, useMemo, useRef } from "react"
+import { Accessor } from "@deck.gl/core/typed"
 
 const MAX_ALPHA = 200
 
-type Props = {
-  selectedEntry: Entry | null
-}
-
-export const useHeatmapLayer = (props?: Props) => {
-  const { selectedEntry } = props || {}
+export const useHeatmapLayer = (selectedEntry: Entry | null | undefined) => {
   const { data } = useScenarioData()
   const { getSelectedScenario } = useSelectScenario()
   const selectedScenario = getSelectedScenario()
 
-  const getFillColor = useMemo<Accessor<Entry, Color>>(
-    () => (d: any) => {
+  const getFillColor = useCallback(
+    (d: any) => {
       const maxValue =
         Math.max(...data.map(entry => entry[selectedScenario] as number)) || 1
 
@@ -33,8 +28,8 @@ export const useHeatmapLayer = (props?: Props) => {
     [data, selectedScenario]
   )
 
-  const getLineWidth = useMemo<Accessor<Entry, number>>(
-    () => (d: any) => {
+  const getLineWidth = useCallback(
+    (d: any) => {
       if (selectedEntry?.hexIds === d.__source.object.hexIds) {
         return 6
       }
