@@ -45,7 +45,6 @@ const useCetoWebsocket = (
     };
     sendMessage(JSON.stringify(json));
   }, [vesselInformation, voyage, sendMessage]);
-
   return {
     lastMessage: lastMessage?.data ? JSON.parse(lastMessage.data) : null,
   };

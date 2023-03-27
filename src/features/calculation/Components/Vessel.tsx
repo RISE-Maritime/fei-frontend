@@ -23,6 +23,7 @@ interface Props {
 const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
   const { t } = useTranslation()
 
+  /*
   const vesselTypeTranslations = new Map(
     Object.entries({
       bulk_carrier: t("calculationInput.vesselType.bulkcarrier"),
@@ -50,6 +51,22 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
       ),
     })
   )
+  */
+
+  const vesselTypeTranslations = new Map(
+    Object.entries({
+      "yacht": t("calculationInput.vesselType.yacht"),
+      "miscellaneous-fishing": t(
+        "calculationInput.vesselType.miscellaneous-fishing"
+      ),
+      "service-other": t("calculationInput.vesselType.service-other"),
+      "miscellaneous-other": t(
+        "calculationInput.vesselType.miscellaneous-other"
+      ),
+    })
+  )
+
+
 
   const engineTypeTranslations = new Map([
     ["SSD", t("calculationInput.engineType.SSD")],
