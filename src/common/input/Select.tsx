@@ -17,11 +17,7 @@ type Props = {
   disabled?: boolean;
 };
 
-<<<<<<< HEAD
-const Select: React.FC<Props> = ({ items, selectedItem, onChange, disabled = false }) => {
-=======
-const Select: React.FC<Props> = ({ items, selectedItem, side, onChange }) => {
->>>>>>> 61cb73f08e055c4ffd6231aeaea6722fa88bb9b5
+const Select: React.FC<Props> = ({ items, selectedItem, side, onChange, disabled = false }) => {
   return (
     <SelectRoot value={selectedItem ?? undefined} onValueChange={onChange} disabled={disabled} >
       <SelectTrigger>
