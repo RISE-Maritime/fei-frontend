@@ -40,7 +40,7 @@ type VoyagePoint = {
 
 type MouseCoordinates = {
   lat: number
-  lon: number
+  lng: number
   x: number
   y: number
 }
@@ -269,7 +269,7 @@ export default function Map() {
         onMouseMove={e =>
           setMouseCoordinates({
             lat: e.lngLat.lat,
-            lon: e.lngLat.lng,
+            lng: e.lngLat.lng,
             x: e.point.x,
             y: e.point.y,
           })
@@ -278,7 +278,7 @@ export default function Map() {
       >
         <HexTooltip
           lat={mouseCoordinates?.lat}
-          lon={mouseCoordinates?.lon}
+          lng={mouseCoordinates?.lng}
           x={mouseCoordinates?.x}
           y={mouseCoordinates?.y}
           setSelectedHex={setSelectedScenarioHex}

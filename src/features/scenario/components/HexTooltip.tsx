@@ -6,22 +6,22 @@ import { useTranslation } from "react-i18next"
 
 type Props = {
   lat: number | undefined
-  lon: number | undefined
+  lng: number | undefined
   x: number | undefined
   y: number | undefined
   setSelectedHex: (entry: Entry | null) => void
 }
 
-export default function HexTooltip({ lat, lon, x, y, setSelectedHex }: Props) {
+export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
   const { data, scenarios } = useScenarioData()
   const { isIndexActive } = useActiveFunctions()
   const { t } = useTranslation()
 
   if (!isIndexActive(1)) return null
 
-  if (!lat || !lon || !x || !y) return null
+  if (!lat || !lng || !x || !y) return null
 
-  const cell = latLngToCell(lat, lon, 5)
+  const cell = latLngToCell(lat, lng, 5)
   const entry = data.find(e => e.hexIds.includes(cell))
 
   if (!entry) {
@@ -50,7 +50,7 @@ const Popup = styled.div`
   padding: 0.5em 1em;
   background-color: ${({ theme }) => theme.colors.greyDark};
   color: ${({ theme }) => theme.colors.white}
-  z-index: 10;
+  z-index: ${({ theme }) => theme.zIndex.popover};
   pointer-events: none
 `
 
