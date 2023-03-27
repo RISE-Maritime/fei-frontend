@@ -74,8 +74,8 @@
       "ferry-ropax": "Ferry Ro-pax",
       "generalcargo": "General cargo",
       "liquifiedgastanker": "Liquified gas tanker",
-      "miscellaneous-fishing": "Miscellaneous, fishing",
-      "miscellaneous-other": "Miscellaneous, other",
+      "miscellaneous-fishing": "Fishing",
+      "miscellaneous-other": "Non-seagoing merchant ship",
       "offshore": "Offshore",
       "oiltanker": "Oil tanker",
       "otherliquidstanker": "Other liquids tanker",
@@ -168,9 +168,19 @@
     }
   },
   "infrastructure": {
+    "name": "Name",
     "capacity": "Capacity",
     "operational": "Operational",
-    "operationalFrom": "Operational from"
+    "public": "Public",
+    "operationalFrom": "Operational from",
+    "operationalFromYear": "Operational from year",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "type": "Type",
+    "subtype": "Subtype",
+    "website": "Website",
+    "submitInfrastructure": "Submit Infrastructure",
+    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."
   },
   "scenario": {
     "scenarios": {

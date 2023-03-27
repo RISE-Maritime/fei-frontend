@@ -31,6 +31,10 @@ const StyledButton = styled(Button)`
   justify-content: space-between;
   gap: ${({ theme }) => theme.spacing.xs};
   padding: ${({ theme }) => `${theme.spacing.xs} ${theme.spacing.sm}`};
+  &[disabled] {
+    background-color: ${({ theme }) => theme.colors.greyLightest};
+    color: ${({ theme }) => theme.colors.greyDark};
+  }
 `;
 
 export default ActionButton;

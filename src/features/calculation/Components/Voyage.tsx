@@ -40,42 +40,6 @@ const Voyage: React.FC<Props> = ({
 
   return (
     <>
-      <Grid columnsTemplate="1fr 1fr" gap="default">
-        <Label
-          label={t("calculationInput.atBerthLabel")}
-          tooltip={t("calculationInput.atBerthTooltip")}
-        >
-          <Input
-            placeholder={t("calculationInput.inputHours")}
-            onChange={e =>
-              setVoyageSummary(
-                "time_at_berth",
-                Math.min(Number.parseFloat(e.target.value), 24 * 365)
-              )
-            }
-            type="number"
-            value={voyageSummary.time_at_berth ?? ""}
-            unit={t("calculationInput.unitHours")}
-          />
-        </Label>
-        <Label
-          label={t("calculationInput.timeAnchoredLabel")}
-          tooltip={t("calculationInput.timeAnchoredTooltip")}
-        >
-          <Input
-            placeholder={t("calculationInput.inputHours")}
-            onChange={e =>
-              setVoyageSummary(
-                "time_anchored",
-                Math.min(Number.parseFloat(e.target.value), 24 * 365)
-              )
-            }
-            type="number"
-            value={voyageSummary.time_anchored ?? ""}
-            unit={t("calculationInput.unitHours")}
-          />
-        </Label>
-      </Grid>
 
       <Section>
         <Header type="h2">{t("calculationInput.routeData")}</Header>
