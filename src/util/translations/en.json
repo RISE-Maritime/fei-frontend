@@ -11,6 +11,7 @@
     "addInList": "Add in list",
     "addOnMap": "Add on map",
     "atBerthLabel": "Time at berth",
+    "atBerthTooltip": "Total number of hours spent at berth",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Post 2000",
@@ -33,7 +34,6 @@
     },
     "information": "Information",
     "inputHours": "Enter hours",
-    "noRoutes": "No distances found",
     "propulsion": {
       "age": "Engine age",
       "count": "No. of engines",
@@ -45,7 +45,11 @@
     },
     "route": "Route",
     "routeData": "Route data",
+    "routeExplanation1": "In these section you fill in your desired route.",
+    "routeExplanation2": "Either you choose to do it independently of the map \"Add in list\" or you draw your desired route on the map by selecting \"Add on map\". Then press \"Done\" to get your result or \"Clear\" to start over.",
+    "routeExplanation3": "If you draw your route on the map, you can simply choose to undo a section by clicking on the point you want to delete.",
     "timeAnchoredLabel": "Time anchored",
+    "timeAnchoredTooltip": "Total number of hours spent anchored",
     "unitHours": "h",
     "vessel": {
       "beam": "Vessel beam",
@@ -123,8 +127,7 @@
   },
   "general": {
     "no": "No",
-    "or": "or",
-    "projectName": "Future energy investments for Swedish coasts",
+    "projectName": "FEIM - Future energy infrastructure: Maritime",
     "yes": "Yes"
   },
   "helpDialog": {
@@ -136,7 +139,8 @@
       "phone": "Phone",
       "projectManager": "Project manager",
       "tabName": "Contact",
-      "unit": "Unit"
+      "unit": "Unit",
+      "unitName": "Maritime Transport and Logistics Systems"
     },
     "disclaimer": {
       "paragraph1": "This tool is created and operated by RISE Research Institute of Sweden. The purpose of the tool is to support maritime shipping's energy transition with a focus on electrification solutions and hydrogen use. This thematic focus does not mean that other alternative fuels are not considered equally important in the future fuel mix, but stems from a demand and a need for knowledge from the industry. It is also not excluded that other alternative fuels with associated infrastructure will be included in the FEIM map in the future.",

@@ -41,7 +41,6 @@ const Voyage: React.FC<Props> = ({
   return (
     <>
 
-
       <Section>
         <Header type="h2">{t("calculationInput.routeData")}</Header>
         {voyageInformation.length <= 0 && (
@@ -80,7 +79,7 @@ const Voyage: React.FC<Props> = ({
                     })
                   }
                   value={voyage.length ?? ""}
-                  unit="m"
+                  unit="nm"
                 />
                 <VoyageInput
                   type="number"
@@ -124,7 +123,7 @@ const Voyage: React.FC<Props> = ({
           </VoyageGrid>
         )}
         {voyageInformation.length > 0 && !editingVoyage && (
-          <Flex align="center" gap="1rem" justify="space-between">
+          <Flex align="center" gap="default" justify="space-between">
             {!voyageByMap && (
               <IconButton
                 icon={faPlus}

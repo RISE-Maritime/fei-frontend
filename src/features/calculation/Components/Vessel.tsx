@@ -95,9 +95,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
     <div>
       {/* VESSEL */}
       <Header type="h2">{t("calculationInput.vessel.header")}</Header>
-      <StyledGrid columnsTemplate="50% 1fr" gap="1rem">
+      <StyledGrid columnsTemplate="50% 1fr" gap="default">
         <Label label={t("calculationInput.vessel.type")}>
           <Select
+            side="bottom"
             items={VESSEL_TYPE.flatMap(category =>
               category.types.flatMap(type => ({
                 name: vesselTypeTranslations.get(type) ?? "Translation missing",
@@ -177,9 +178,10 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
 
       {/* ENGINE */}
       <Header type="h2">{t("calculationInput.propulsion.header")}</Header>
-      <StyledGrid columnsTemplate="50% 1fr" gap="1rem">
+      <StyledGrid columnsTemplate="50% 1fr" gap="default">
         <Label label={t("calculationInput.propulsion.type")}>
           <Select
+            side="bottom"
             items={ENGINE_TYPES.map(type => ({
               key: type,
               name: engineTypeTranslations.get(type) ?? "Missing translation",
@@ -217,6 +219,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         </Label>
         <Label label={t("calculationInput.propulsion.age")}>
           <Select
+            side="bottom"
             items={ENGINE_AGE.map(age => ({
               key: age,
               name: engineAgeTranslations.get(age) ?? "Missing translation",
@@ -227,6 +230,7 @@ const Vessel: React.FC<Props> = ({ data, updateData, enabled }) => {
         </Label>
         <Label label={t("calculationInput.propulsion.fuelType")}>
           <Select
+            side="bottom"
             items={ENGINE_FUEL_TYPES.map(type => ({
               key: type,
               name:

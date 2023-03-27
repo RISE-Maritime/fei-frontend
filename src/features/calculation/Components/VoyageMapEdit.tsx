@@ -15,7 +15,7 @@ const VoyageMapEdit: React.FC<Props> = (props) => {
 
   return (
     <Container>
-      <Flex align="center" gap="16px">
+      <Flex align="center" gap="default">
         <IconButton icon={faClose} variant="cancel" onClick={clearVoyageLegs}>
           {t("actions.clear")}
         </IconButton>

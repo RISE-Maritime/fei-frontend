@@ -24,7 +24,7 @@ const Icon = React.forwardRef<any, Props>(
         {...usedProps}
         ref={!onClick ? forwardedRef : undefined}
         align="center"
-        gap="8px"
+        gap="xs"
       >
         <FontAwesomeIcon {...props} />
         {label && <Label size={props.size}>{label}</Label>}
@@ -56,7 +56,7 @@ const UnstyledButton = styled.button`
   background-color: transparent;
   color: inherit;
   font-size: inherit;
-  font-family: ${({theme}) => theme.typography.fontPrimary};
+  font-family: ${({ theme }) => theme.typography.fontPrimary};
   padding: 0;
   cursor: pointer;
 

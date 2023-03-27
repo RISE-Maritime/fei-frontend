@@ -14,11 +14,11 @@ const Header: React.FC<Props> = (props) => {
 
   return (
     <StyledHeader>
-      <Flex align="center" gap="1.5rem">
+      <Flex align="center" gap="md">
         <RiseLogo />
         <HeaderComponent type="h1">{t("general.projectName")}</HeaderComponent>
       </Flex>
-      <Flex align="center" gap="1.5rem">
+      <Flex align="center" gap="md">
         <HelpDialog />
         <LanguageSelector />
       </Flex>

@@ -17,14 +17,7 @@ const useCetoWebsocket = (
   );
 
   useEffect(() => {
-    // if (
-    //   Object.values(vesselInformation).some((val) => val == null) ||
-    //   voyage.length <= 0 ||
-    //   voyageData.time_anchored == null ||
-    //   voyageData.time_at_berth == null ||
-    //   voyage.some((leg) => Object.values(leg).some((val) => val == null))
-    // )
-    //   return;
+    // TODO: Don't ask all the time?... check if we have a completely filled in form
 
     const json = {
       function: "suggest_alternative_energy_systems",

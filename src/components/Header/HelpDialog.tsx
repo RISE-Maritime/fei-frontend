@@ -68,7 +68,7 @@ const HelpDialog: React.FC<Props> = props => {
         <TabContentContainer>
           <p>{t("helpDialog.contact.body")}</p>
 
-          <Grid columnsTemplate="1fr 1fr" gap="1rem">
+          <Grid columnsTemplate="1fr 1fr" gap="default">
             <ContactBox>
               <ContactName type="h2">Andreas Bach</ContactName>
               <ContactTitle>{t("helpDialog.contact.director")}</ContactTitle>
@@ -95,7 +95,7 @@ const HelpDialog: React.FC<Props> = props => {
                   <ContactInformationItemLabel>
                     {t("helpDialog.contact.unit")}
                   </ContactInformationItemLabel>
-                  Maritima transporter & logistik (105702)
+                  {t("helpDialog.contact.unitName")} (105702)
                 </ContactInformationItem>
               </ContactInformation>
             </ContactBox>
@@ -128,7 +128,7 @@ const HelpDialog: React.FC<Props> = props => {
                   <ContactInformationItemLabel>
                     {t("helpDialog.contact.unit")}
                   </ContactInformationItemLabel>
-                  Maritima transporter & logistik (105702)
+                  {t("helpDialog.contact.unitName")} (105702)
                 </ContactInformationItem>
               </ContactInformation>
             </ContactBox>

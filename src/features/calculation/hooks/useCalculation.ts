@@ -11,11 +11,6 @@ const useCalculation = () => {
   const [vesselInformation, setVesselInformation] = useState<
     Partial<CalculationVessel>
   >({
-    propulsion_engine_type: undefined,
-    propulsion_engine_fuel_type: undefined,
-    propulsion_engine_age: undefined,
-    type: undefined,
-    double_ended: undefined,
     number_of_propulsion_engines: 1,
   });
   const [editingVoyage, setEdititingVoyage] = useState(false);

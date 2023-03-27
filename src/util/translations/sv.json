@@ -11,6 +11,7 @@
     "addInList": "Lägg till i lista",
     "addOnMap": "Lägg till i karta",
     "atBerthLabel": "Vid kaj",
+    "atBerthTooltip": "Totalt antal timmar spenderade vid kaj",
     "engineAge": {
       "1984-2000": "1984-2000",
       "after_2000": "Efter 2000",
@@ -33,7 +34,6 @@
     },
     "information": "Information",
     "inputHours": "Fyll i timmar",
-    "noRoutes": "Inga avstånd angivna",
     "propulsion": {
       "age": "Ålder på motor",
       "count": "Antal motorer",
@@ -45,7 +45,11 @@
     },
     "route": "Rutt",
     "routeData": "Ruttdata",
+    "routeExplanation1": "I dessa fält fyller du i din önskade rutt.",
+    "routeExplanation2": "Antingen väljer du att göra det oberoende av kartan \"Lägg till i lista\" eller så ritar du upp din önskade rutt i kartan genom att välja \"Lägg till i karta\". Tryck sedan \"Klar\" för att få fram ditt resultat eller \"Rensa\" för att börja om.",
+    "routeExplanation3": "Ritar du upp din rutt i kartan kan du enklet välja att ångra en delsträcka genom att klicka på den punkten som du vill ta bort.",
     "timeAnchoredLabel": "Förankrad",
+    "timeAnchoredTooltip": "Totalt antal timmar spenderade förankrad",
     "unitHours": "h",
     "vessel": {
       "beam": "Fartygsbredd",
@@ -84,7 +88,7 @@
     },
     "voyage": {
       "draft": "Djupg.",
-      "length": "Längd",
+      "length": "Avstånd",
       "speed": "Hast."
     }
   },
@@ -123,8 +127,7 @@
   },
   "general": {
     "no": "Nej",
-    "or": "eller",
-    "projectName": "Vätgas- och elinfrastruktur för Sveriges kuster",
+    "projectName": "FEIM - Framtidens energiinfrastruktur: Maritimt",
     "yes": "Ja"
   },
   "helpDialog": {
@@ -136,7 +139,8 @@
       "phone": "Telefon",
       "projectManager": "Projektledare",
       "tabName": "Kontakt",
-      "unit": "Enhet"
+      "unit": "Enhet",
+      "unitName": "Maritima transporter & logistik"
     },
     "disclaimer": {
       "paragraph1": "Detta verktyg är skapat och driftas av RISE Research Institute of Sweden. Syftet med verktyget är att utgöra ett stöd försjöfartens energiomställning med fokus på elektrifieringslösningar och vätgasanvändning. Denna inriktning innebär inte att andra alternativ bränslen inte anses vara lika viktiga i framtidens bränslemix utan kommer av en efterfrågan och ett kunskapsbehov från industrin. Det är heller inte uteslutet att andra alternativa bränslen med tillhörande infrastruktur kommer inkluderas i verktyget i framtiden.",
