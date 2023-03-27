@@ -74,8 +74,8 @@
       "ferry-ropax": "Ro-pax",
       "generalcargo": "Allmänt gods",
       "liquifiedgastanker": "Flytande gas",
-      "miscellaneous-fishing": "Diverse, fiske",
-      "miscellaneous-other": "Diverse, annat",
+      "miscellaneous-fishing": "Fiske",
+      "miscellaneous-other": "Icke-havsgående handelsfartyg",
       "offshore": "Offshore",
       "oiltanker": "Oljetanker",
       "otherliquidstanker": "Andra vätskor",
@@ -168,9 +168,26 @@
     }
   },
   "infrastructure": {
+    "name": "Namn",
     "capacity": "Kapacitet",
     "operational": "I drift",
-    "operationalFrom": "I drift från"
+    "public": "Publik",
+    "operationalFrom": "I drift från",
+    "operationalFromYear": "I drift från år",
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "type": "Typ",
+    "subtype": "Subtyp",
+    "website": "Websida",
+    "submitInfrastructure": "Lämna in infrastruktur",
+    "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
+  },
+  "scenario": {
+    "scenarios": {
+      "accSpeed": "Ackumulerad fart",
+      "emissions": "Utsläpp"
+    },
+    "total": "Totalt"
   },
   "search": {
     "filter": "Filtrera",
@@ -187,7 +204,7 @@
     "chargingelectricity": "Laddstation",
     "compressed": "Komprimerat",
     "compressedhydrogen": "Komprimerat väte",
-    "electricity": "Electricity",
+    "electricity": "Elektricitet",
     "hydrogen": "Väte",
     "landcurrent": "Landström",
     "landcurrentelectricity": "Landström",

@@ -1,15 +1,15 @@
-import { TFunction } from "i18next";
+import { TFunction } from "i18next"
 
 export type Output = Array<{
-  header: string | null;
+  header: string | null
   values: Array<{
-    label: string;
-    value: number;
-    unit?: string;
-    decimals?: number;
-    tooltip?: string;
-  }>;
-}>;
+    label: string
+    value: number
+    unit?: string
+    decimals?: number
+    tooltip?: string
+  }>
+}>
 
 export const getGasHydrogenResult = (
   lastWsMessage: any,
@@ -137,10 +137,10 @@ export const getGasHydrogenResult = (
         },
       ],
     },
-  ];
+  ]
 
-  return outputGasHydrogen;
-};
+  return outputGasHydrogen
+}
 
 export const getBatteryResult = (
   lastWsMessage: any,
@@ -231,7 +231,7 @@ export const getBatteryResult = (
         },
       ],
     },
-  ];
+  ]
 
-  return outputBattery;
-};
+  return outputBattery
+}

@@ -15,6 +15,8 @@ import ActiveFilters from "./ActiveFilters";
 import Installation from "./Installation";
 import InstallationFilters from "./InstallationFilters";
 
+import SubmitInfrastructure from "./SubmitInfrastructure";
+
 type Props = {};
 
 let initiated = false;
@@ -88,6 +90,7 @@ const Installations: React.FC<Props> = (props) => {
             />
           ))}
       </InstallationsContainer>
+      <SubmitInfrastructure />
     </Container>
   );
 };

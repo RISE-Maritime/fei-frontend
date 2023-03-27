@@ -1,14 +1,23 @@
+stages:
+  - build
+
 build:
   stage: build
   image:
-    name: gcr.io/kaniko-project/executor:v1.9.0-debug
-    entrypoint: [""]
+    name: docker:stable
+  services:
+    - name: docker:dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375/
+    DOCKER_TLS_CERTDIR: ""
   script:
-    - /kaniko/executor
-      --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${CI_REGISTRY_IMAGE}:${CI_COMMIT_TAG}"
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-    - changes:
-      - .gitlab-ci.yml 
+    - IMAGE_TAG="$CI_REGISTRY_IMAGE"
+    # Not the best way of finding version but it works :D (förlåt Johan)
+    - CURRENT_VERSION=`cat src/components/Sidemenu/Version.tsx | grep -oE '[0-99]\.[0-99]\.[0-99]'`
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - docker build -t "$IMAGE_TAG:$CURRENT_VERSION" .
+    - docker push "$IMAGE_TAG:$CURRENT_VERSION"
+  only:
+    - main
+    - reference-group-deployment

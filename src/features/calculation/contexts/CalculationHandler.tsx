@@ -5,19 +5,19 @@ import useCetoWebsocket from "../hooks/useCetoWebsocket";
 export const CalculationContext = React.createContext<
   ReturnType<typeof useCalculation> & ReturnType<typeof useCetoWebsocket>
 >({
-  onAddVoyageLeg: () => {},
-  onRemoveVoyageLeg: () => {},
-  onSetVoyageInformation: () => {},
-  onSetVesselInformation: () => {},
+  onAddVoyageLeg: () => { },
+  onRemoveVoyageLeg: () => { },
+  onSetVoyageInformation: () => { },
+  onSetVesselInformation: () => { },
   voyageLegs: [],
   vesselInformation: {},
   lastMessage: null,
   voyageData: {},
-  onSetVoyageData: () => {},
-  onReplaceVoyageLegs: () => {},
-  onSetEdititingVoyage: () => {},
+  onSetVoyageData: () => { },
+  onReplaceVoyageLegs: () => { },
+  onSetEdititingVoyage: () => { },
   editingVoyage: false,
-  clearVoyageLegs: () => {},
+  clearVoyageLegs: () => { },
   voyageByMap: false,
 });
 

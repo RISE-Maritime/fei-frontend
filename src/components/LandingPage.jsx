@@ -1,32 +1,32 @@
-import React, { Suspense, useRef } from "react";
-import styled from "styled-components/macro";
-import { useQuery } from "@tanstack/react-query";
-import "maplibre-gl/dist/maplibre-gl.css";
-import { useSetRecoilState } from "recoil";
-import { infrastructureState } from "../recoil/atoms";
-import { MapProvider } from "react-map-gl";
-import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
+import React, { Suspense, useRef } from "react"
+import styled from "styled-components/macro"
+import { useQuery } from "@tanstack/react-query"
+import "maplibre-gl/dist/maplibre-gl.css"
+import { useSetRecoilState } from "recoil"
+import { infrastructureState } from "../recoil/atoms"
+import { MapProvider } from "react-map-gl"
+import CalculationHandler from "../features/calculation/contexts/CalculationHandler"
 
-import { useTranslation } from "react-i18next";
-import CalculationResult from "../features/calculation/Components/CalculationResult";
-import useActiveFunctions from "./Sidemenu/useActiveFunctions";
+import { useTranslation } from "react-i18next"
+import CalculationResult from "../features/calculation/Components/CalculationResult"
+import useActiveFunctions from "./Sidemenu/useActiveFunctions"
 
-const LazyMap = React.lazy(() => import("./Map"));
-const LazyMenu = React.lazy(() => import("./Sidemenu"));
+const LazyMap = React.lazy(() => import("./Map"))
+const LazyMenu = React.lazy(() => import("./Sidemenu"))
 
 const LandingPage = () => {
-  const containerRef = useRef(null);
-  const setInfrastructure = useSetRecoilState(infrastructureState);
+  const containerRef = useRef(null)
+  const setInfrastructure = useSetRecoilState(infrastructureState)
   const { isError, data, error } = useQuery(["all_infrastructure"], () =>
-    fetch("/api/approved_infrastructure").then((res) => res.json())
-  );
-  const { isIndexActive } = useActiveFunctions();
+    fetch("/api/approved_infrastructure").then(res => res.json())
+  )
+  const { isIndexActive } = useActiveFunctions()
 
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   React.useEffect(() => {
-    document.title = t("general.projectName");
-  }, [t]);
+    document.title = t("general.projectName")
+  }, [t])
 
   React.useEffect(() => {
     // Reduce to save by ID
@@ -36,12 +36,12 @@ const LandingPage = () => {
           (acc, installation) => ({ ...acc, [installation.id]: installation }),
           {}
         )
-      );
+      )
     }
-  }, [data, setInfrastructure]);
+  }, [data, setInfrastructure])
 
   if (isError) {
-    return <h1>Error: {error}</h1>;
+    return <h1>Error: {JSON.stringify(error)}</h1>
   }
 
   return (
@@ -62,12 +62,12 @@ const LandingPage = () => {
         </Content>
       </CalculationHandler>
     </MapProvider>
-  );
-};
+  )
+}
 
 const Content = styled.main`
   position: relative;
-`;
+`
 
 const ResultContainer = styled.div`
   position: absolute;
@@ -76,6 +76,6 @@ const ResultContainer = styled.div`
   width: 300px;
   background-color: ${({ theme }) => theme.colors.white};
   padding: ${({ theme }) => theme.spacing.sm};
-`;
+`
 
-export default LandingPage;
+export default LandingPage

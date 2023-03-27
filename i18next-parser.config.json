@@ -2,5 +2,6 @@
   "sort": true,
   "output": "src/util/translations/$LOCALE.json",
   "locales": ["sv", "en"],
-  "createOldCatalogs": false
+  "createOldCatalogs": false,
+  "keepRemoved": "true"
 }

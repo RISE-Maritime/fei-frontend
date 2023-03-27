@@ -1,20 +1,20 @@
-import { faBars, faLocationDot } from "@fortawesome/free-solid-svg-icons";
-import React, { useContext } from "react";
-import { useTranslation } from "react-i18next";
-import { IconButton } from "../../../common/buttons";
-import { Flex } from "../../../common/containers";
-import styled from "styled-components/macro";
-import { CalculationContext } from "../contexts/CalculationHandler";
-import { Explanation } from "../../../common/text";
+import { faBars, faLocationDot } from "@fortawesome/free-solid-svg-icons"
+import React, { useContext } from "react"
+import { useTranslation } from "react-i18next"
+import { IconButton } from "../../../common/buttons"
+import { Flex } from "../../../common/containers"
+import styled from "styled-components/macro"
+import { CalculationContext } from "../contexts/CalculationHandler"
+import { Explanation } from "../../../common/text"
 
 type Props = {
-  onListClick: () => void;
-  onMapClick: () => void;
-};
+  onListClick: () => void
+  onMapClick: () => void
+}
 
 const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
-  const { t } = useTranslation();
-  const { editingVoyage } = useContext(CalculationContext);
+  const { t } = useTranslation()
+  const { editingVoyage } = useContext(CalculationContext)
   return (
     <>
       <ExplanationContainer column gap="xxs">
@@ -37,15 +37,15 @@ const VoyageNoData: React.FC<Props> = ({ onListClick, onMapClick }) => {
         </StyledFlex>
       )}
     </>
-  );
-};
+  )
+}
 
 const ExplanationContainer = styled(Flex)`
   padding-top: ${({ theme }) => theme.spacing.sm};
-`;
+`
 
 const StyledFlex = styled(Flex)`
   margin-top: ${({ theme }) => theme.spacing.md};
-`;
+`
 
-export default VoyageNoData;
+export default VoyageNoData
