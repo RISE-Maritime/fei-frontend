@@ -245,10 +245,10 @@ const theme: DefaultTheme = {
     xl: "3rem", // 48px
   },
   zIndex: {
-    popover: 2,
+    popover: 5,
     dialog: 4,
     drawer: 3,
-    tooltip: 5,
+    tooltip: 6,
   },
 };
 

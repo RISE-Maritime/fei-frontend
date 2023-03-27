@@ -34,6 +34,7 @@ export const UNIT_PER_VESSEL_TYPE = {
   missing: undefined,
 };
 
+/*
 export const VESSEL_TYPE = [
   {
     label: "Cargo carrying transport ships",
@@ -64,5 +65,13 @@ export const VESSEL_TYPE = [
   {
     label: "Icke sjögående handelsfartyg",
     types: ["miscellaneous-other"],
+  },
+];
+*/
+
+export const VESSEL_TYPE = [
+  {
+    label: "None merchant",
+    types: ["yacht", "service-other", "miscellaneous-fishing", "miscellaneous-other"],
   },
 ];

@@ -88,6 +88,7 @@ const DialogContent = styled(RadixDialog.Content)`
   width: 350px;
   background-color: ${({ theme }) => theme.colors.white};
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
+  z-index: ${({ theme }) => theme.zIndex.drawer};
 
   &[data-state="open"] {
     animation: ${fadeIn} 250ms 0ms cubic-bezier(0.22, 1, 0.36, 1);
