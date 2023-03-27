@@ -10,7 +10,7 @@ export default function useSelectScenario() {
   const isScenarioActive = isIndexActive(1)
 
   const getSelectedScenario = useCallback(
-    () => searchParams.get("scenario") || DEFAULT_SCENARIO,
+    () => searchParams.get("scenario") ?? DEFAULT_SCENARIO,
     [searchParams]
   )
 
