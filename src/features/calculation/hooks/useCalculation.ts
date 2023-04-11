@@ -16,9 +16,18 @@ const useCalculation = () => {
   const [editingVoyage, setEdititingVoyage] = useState(false);
   const [voyageByMap, setVoyageByMap] = useState(false);
 
-  const onAddVoyageLeg = useCallback((length?: number) => {
-    setVoyageLegs((prev) => [...prev, { length }]);
-  }, []);
+  const onAddVoyageLeg = useCallback(
+    (length?: number) => {
+      setVoyageLegs((prev) => {
+        const defaultDepth =
+          prev[prev.length - 1]?.depth ?? vesselInformation.design_draft;
+        const defaultSpeed =
+          prev[prev.length - 1]?.speed ?? vesselInformation.design_speed;
+        return [...prev, { length, depth: defaultDepth, speed: defaultSpeed }];
+      });
+    },
+    [vesselInformation]
+  );
 
   useEffect(() => {
     if (voyageLegs.length <= 0) {
