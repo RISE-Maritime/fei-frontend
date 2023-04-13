@@ -13,7 +13,7 @@ import { Flex } from "../../../common/containers";
 import { Icon, Tooltip } from "../../../common/components";
 import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 
-interface Props { }
+interface Props {}
 
 const CalculationResult: React.FC<Props> = () => {
   const { lastMessage } = useContext(CalculationContext);
@@ -53,6 +53,7 @@ const CalculationResult: React.FC<Props> = () => {
               {output.values.map(
                 ({ label, value, decimals, unit, tooltip }) => (
                   <InfoDisplay
+                    key={label}
                     label={label}
                     value={value}
                     decimals={decimals}
@@ -124,14 +125,14 @@ const InfoDisplay: React.FC<{
   tooltip?: string;
   color?: "success" | "warning";
 }> = ({ label, value, unit, decimals = 3, tooltip }) => {
-  var fValue
-  var small
+  var fValue;
+  var small;
   if (value !== 0.0 && value < 0.1) {
-    fValue = 0.01
-    small = true
+    fValue = 0.01;
+    small = true;
   } else {
-    fValue = value.toFixed(decimals)
-    small = false
+    fValue = value.toFixed(decimals);
+    small = false;
   }
   return (
     <InfoContainer align="center" justify="space-between">
@@ -147,7 +148,7 @@ const InfoDisplay: React.FC<{
       </InfoLabel>
 
       <InfoValue>
-        {small && '>'} {value && fValue} {unit}
+        {small && ">"} {value && fValue} {unit}
       </InfoValue>
     </InfoContainer>
   );
