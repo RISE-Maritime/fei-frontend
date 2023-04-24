@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  CalculationVessel,
-  VoyageData,
-  VoyageLeg,
-} from "../types/calculationTypes";
+import { CalculationVessel, VoyageLeg } from "../types/calculationTypes";
 
 const useCalculation = () => {
-  const [voyageData, setVoyageData] = useState<Partial<VoyageData>>({});
   const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);
   const [vesselInformation, setVesselInformation] = useState<
     Partial<CalculationVessel>
@@ -15,6 +10,16 @@ const useCalculation = () => {
   });
   const [editingVoyage, setEdititingVoyage] = useState(false);
   const [voyageByMap, setVoyageByMap] = useState(false);
+
+  const editAllVoyageLegs = (leg: Partial<VoyageLeg>) => {
+    setVoyageLegs((prev) =>
+      prev.map((oldLeg) => ({
+        depth: leg.depth ?? oldLeg.depth,
+        length: leg.length ?? oldLeg.length,
+        speed: leg.speed ?? oldLeg.speed,
+      }))
+    );
+  };
 
   const onAddVoyageLeg = useCallback(
     (length?: number) => {
@@ -78,13 +83,6 @@ const useCalculation = () => {
     []
   );
 
-  const onSetVoyageData = useCallback(
-    (key: keyof VoyageData, value: number) => {
-      setVoyageData((prev) => ({ ...prev, [key]: value }));
-    },
-    []
-  );
-
   const onSetEdititingVoyage = useCallback(
     (editing: boolean) => {
       if (editing) setVoyageByMap(editing);
@@ -103,15 +101,14 @@ const useCalculation = () => {
     onSetVoyageInformation,
     onRemoveVoyageLeg,
     onSetVesselInformation,
-    onSetVoyageData,
     onReplaceVoyageLegs,
-    voyageData,
     voyageLegs,
     vesselInformation,
     onSetEdititingVoyage,
     editingVoyage,
     clearVoyageLegs,
     voyageByMap,
+    editAllVoyageLegs,
   };
 };
 

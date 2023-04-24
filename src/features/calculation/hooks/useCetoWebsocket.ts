@@ -1,16 +1,11 @@
 import { useEffect } from "react";
 import { useWebSocket } from "react-use-websocket/dist/lib/use-websocket";
 import { getWsBaseUrl } from "../../../util/proxy";
-import {
-  CalculationVessel,
-  VoyageData,
-  VoyageLeg,
-} from "../types/calculationTypes";
+import { CalculationVessel, VoyageLeg } from "../types/calculationTypes";
 
 const useCetoWebsocket = (
   vesselInformation: Partial<CalculationVessel>,
-  voyage: Array<Partial<VoyageLeg>>,
-  voyageData: Partial<VoyageData>
+  voyage: Array<Partial<VoyageLeg>>
 ) => {
   const { sendMessage, lastMessage } = useWebSocket(
     `${getWsBaseUrl()}/api/ceto_ws`
