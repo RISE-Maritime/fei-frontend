@@ -8,6 +8,7 @@ import styled from "styled-components/macro";
 import { Grid } from "../../../common/containers";
 import Checkbox from "../../../common/input/Checkbox";
 import useFilter from "../useFilter";
+import { Select } from "../../../common/input";
 
 type Props = {};
 
@@ -30,9 +31,15 @@ const InstallationFilters: React.FC<Props> = (props) => {
 
 const FilterBox: React.FC<{}> = (props) => {
   const { t } = useTranslation();
-  const { isFilterActive, toggleFilters, clearFilters } = useFilter();
+  const {
+    isFilterActive,
+    toggleFilters,
+    clearFilters,
+    operational,
+    setOperational,
+  } = useFilter();
   return (
-    <Grid gap="xs" columnsTemplate="1fr 9fr">
+    <StyledGrid gap="xs" columnsTemplate="1fr 9fr">
       <ResetButton type="reset" onClick={clearFilters} variant="text">
         {t("actions.clear")}
       </ResetButton>
@@ -94,9 +101,56 @@ const FilterBox: React.FC<{}> = (props) => {
           label={t("typesubtype.landcurrent")}
         />
       </Indented>
-    </Grid>
+      <Category>
+        <Checkbox
+          checked={!!operational}
+          onCheckedChange={(checked) => {
+            console.log(checked);
+            setOperational(!checked ? null : "10yearsago");
+          }}
+          id="filter_on_operational"
+          label={t("search.filterOnOperational")}
+        />
+      </Category>
+      <Indented>
+        <Select
+          disabled={!operational}
+          side="bottom"
+          items={[
+            {
+              name: t("search.10yearsago"),
+              key: "10yearsago",
+            },
+            {
+              name: t("search.5yearsago"),
+              key: "5yearsago",
+            },
+            {
+              name: t("search.now"),
+              key: "now",
+            },
+            {
+              name: t("search.in5years"),
+              key: "in5years",
+            },
+            {
+              name: t("search.in10years"),
+              key: "in10years",
+            },
+          ]}
+          selectedItem={operational}
+          onChange={(key) => {
+            setOperational(key);
+          }}
+        />
+      </Indented>
+    </StyledGrid>
   );
 };
+
+const StyledGrid = styled(Grid)`
+  width: 280px;
+`;
 
 const ResetButton = styled(Button)`
   position: absolute;
