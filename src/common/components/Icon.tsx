@@ -14,6 +14,7 @@ type Props = {
   onClick?: (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   className?: string;
   "aria-label"?: string;
+  disabled?: boolean;
 };
 
 const Icon = React.forwardRef<any, Props>(
@@ -33,7 +34,12 @@ const Icon = React.forwardRef<any, Props>(
 
     if (!!onClick)
       return (
-        <UnstyledButton onClick={onClick} {...props} ref={forwardedRef}>
+        <UnstyledButton
+          disabled={props.disabled}
+          onClick={onClick}
+          {...props}
+          ref={forwardedRef}
+        >
           {component}
         </UnstyledButton>
       );
