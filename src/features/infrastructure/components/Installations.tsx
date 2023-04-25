@@ -1,10 +1,13 @@
+import { faPlusSquare } from "@fortawesome/free-solid-svg-icons";
 import React, { memo, useCallback, useEffect, useState } from "react";
-
 import { useTranslation } from "react-i18next";
 import { useMap } from "react-map-gl";
 import { useRecoilValue } from "recoil";
 import styled from "styled-components/macro";
+import { ActionButton } from "../../../common/buttons";
+import { Icon } from "../../../common/components";
 import { Flex } from "../../../common/containers";
+import SubmissionForm from "../../../components/SubmissionForm/SubmissionForm";
 import {
   InfrastructureInstallation,
   infrastructureState,
@@ -14,8 +17,6 @@ import useInstallationSelection from "../useInstallationSelection";
 import ActiveFilters from "./ActiveFilters";
 import Installation from "./Installation";
 import InstallationFilters from "./InstallationFilters";
-
-import SubmitInfrastructure from "./SubmitInfrastructure";
 
 type Props = {};
 
@@ -90,7 +91,7 @@ const Installations: React.FC<Props> = (props) => {
             />
           ))}
       </InstallationsContainer>
-      <SubmitInfrastructure />
+      <SubmissionForm/>
     </Container>
   );
 };

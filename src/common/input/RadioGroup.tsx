@@ -11,6 +11,7 @@ type Props = {
   items: RadioGroupItemProp[];
   defaultValue?: string;
   value?: string;
+  disabled?: boolean;
   onValueChange?: (newValue: string) => void;
 };
 
@@ -53,6 +54,7 @@ const RadioGroupRoot = styled(RadixRadioGroup.Root)`
   align-items: center;
   gap: ${({ theme }) => theme.spacing.md};
 `;
+
 const RadioGroupItem = styled(RadixRadioGroup.Item)`
   all: unset;
   width: ${({ theme }) => theme.spacing.default};
@@ -60,7 +62,16 @@ const RadioGroupItem = styled(RadixRadioGroup.Item)`
   border-radius: 100%;
   color: ${({ theme }) => theme.colors.primary};
   border: 1px solid ${({ theme }) => theme.colors.primary};
+
+  &[disabled] {
+    cursor: not-allowed;
+
+    + label {
+      cursor: not-allowed;
+    }
+  }
 `;
+
 const RadioGroupIndicator = styled(RadixRadioGroup.Indicator)`
   display: flex;
   align-items: center;
@@ -74,6 +85,7 @@ const RadioGroupLabel = styled.label`
   color: ${({ theme }) => theme.text.label.color};
   background-color: ${({ theme }) => theme.text.label.backgroundColor};
   line-height: ${({ theme }) => theme.text.label.lineHeight};
+  cursor: pointer;
 `;
 
 export default RadioGroup;

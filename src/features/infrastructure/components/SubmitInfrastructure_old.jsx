@@ -1,19 +1,14 @@
 import React from 'react';
 import { useTranslation } from "react-i18next";
-
 import { faClose, faPlusSquare } from "@fortawesome/free-solid-svg-icons";
 import { Icon } from "../../../common/components";
 import { ActionButton } from "../../../common/buttons";
 import './styles.css';
 import { Header } from "../../../common/text"
-
 import { Grid } from "../../../common/containers"
-
 import Label from "../../../common/input/Label"
 import { Input, Select, Checkbox } from "../../../common/input"
-
 import { useMutation } from "@tanstack/react-query";
-
 import * as Dialog from '@radix-ui/react-dialog';
 
 const TYPES = ["hydrogen", "electricity"]
