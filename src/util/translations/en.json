@@ -195,6 +195,8 @@
     "filter": "Filter",
     "filterOnOperational": "Filter on operational state",
     "in10years": "Will be operational in 10 years",
+    "in1years": "Will be operational in 1 year",
+    "in25years": "Will be operational in 25 years",
     "in5years": "Will be operational in 5 years",
     "now": "Operational now",
     "results_one": "{{count}} result",

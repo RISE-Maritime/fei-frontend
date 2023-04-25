@@ -190,11 +190,11 @@
     "total": "Totalt"
   },
   "search": {
-    "10yearsago": "Varit i drift 10 år",
-    "5yearsago": "Varit i drift 5 år",
     "filter": "Filtrera",
     "filterOnOperational": "Filtrera på driftstatus",
     "in10years": "Kommer vara i drift inom 10 år",
+    "in1years": "Kommer vara i drift inom 1 år",
+    "in25years": "Kommer vara i drift inom 25 år",
     "in5years": "Kommer vara i drift inom 5 år",
     "now": "I drift nu",
     "results_one": "{{count}} träff",
