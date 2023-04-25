@@ -27,16 +27,16 @@ const useFilter = () => {
     switch (operational) {
       case null:
         return true;
-      case "10yearsago":
-        return diffYears >= -10;
-      case "5yearsago":
-        return diffYears >= -5;
       case "now":
         return now > date;
+      case "in1years":
+        return diffYears <= 1;
       case "in5years":
         return diffYears <= 5;
       case "in10years":
         return diffYears <= 10;
+      case "in25years":
+        return diffYears <= 25;
       default:
         return true;
     }

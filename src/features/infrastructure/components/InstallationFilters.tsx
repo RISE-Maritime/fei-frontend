@@ -105,8 +105,7 @@ const FilterBox: React.FC<{}> = (props) => {
         <Checkbox
           checked={!!operational}
           onCheckedChange={(checked) => {
-            console.log(checked);
-            setOperational(!checked ? null : "10yearsago");
+            setOperational(!checked ? null : "now");
           }}
           id="filter_on_operational"
           label={t("search.filterOnOperational")}
@@ -118,16 +117,12 @@ const FilterBox: React.FC<{}> = (props) => {
           side="bottom"
           items={[
             {
-              name: t("search.10yearsago"),
-              key: "10yearsago",
-            },
-            {
-              name: t("search.5yearsago"),
-              key: "5yearsago",
-            },
-            {
               name: t("search.now"),
               key: "now",
+            },
+            {
+              name: t("search.in1years"),
+              key: "in1years",
             },
             {
               name: t("search.in5years"),
@@ -136,6 +131,10 @@ const FilterBox: React.FC<{}> = (props) => {
             {
               name: t("search.in10years"),
               key: "in10years",
+            },
+            {
+              name: t("search.in25years"),
+              key: "in25years",
             },
           ]}
           selectedItem={operational}

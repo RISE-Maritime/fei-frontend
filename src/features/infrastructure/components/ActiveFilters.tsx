@@ -26,11 +26,11 @@ const ActiveFilters: React.FC<Props> = (props) => {
   ]);
 
   const operationalTranslations = new Map([
-    ["10yearsago", t("search.10yearsago")],
-    ["5yearsago", t("search.5yearsago")],
     ["now", t("search.now")],
+    ["in1years", t("search.in1years")],
     ["in5years", t("search.in5years")],
     ["in10years", t("search.in10years")],
+    ["in25years", t("search.in25years")],
   ]);
 
   return activeFilters.length > 0 || !!operational ? (
