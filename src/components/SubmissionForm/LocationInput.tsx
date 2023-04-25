@@ -18,11 +18,11 @@ const LocationInput = (props: Props) => {
         <Label label="Longitude">
           <Input
             type="number"
-            value={props.longitude}
+            value={props.longitude ?? ""}
             onChange={(event) =>
               props.onLocationChanged(
                 parseFloat(event.target.value) || undefined,
-                props.longitude
+                props.latitude
               )
             }
           />
@@ -32,7 +32,7 @@ const LocationInput = (props: Props) => {
         <Label label="Latitude">
           <Input
             type="number"
-            value={props.latitude}
+            value={props.latitude ?? ""}
             onChange={(event) =>
               props.onLocationChanged(
                 props.longitude,
