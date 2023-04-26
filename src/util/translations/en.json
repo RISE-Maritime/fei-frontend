@@ -194,8 +194,10 @@
     "website": "Enter URL",
     "websiteHeading": "Website for more information",
     "hydrogenCapacityPerDay": "kgH2/day",
+    "capacityTooltipHydrogen": "Maximal hydrogen capacity per day",
     "capacityTooltipHydrogenVessel": "Total battery capacity",
-    "capacityTooltipLandCurrent": "Total bunker capacity",
+    "capacityTooltipElectricity": "Installed power",
+    "capacityTooltipElectricityVessel": "Total bunker capacity",
     "publicLabel": "Yes, it is open to the public",
     "submitInfrastructure": "Submit infrastructure",
     "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."

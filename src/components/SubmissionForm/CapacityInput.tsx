@@ -23,16 +23,23 @@ const CapacityInput = (props: Props) => {
         : t("infrastructure.hydrogenCapacityPerDay"),
   };
 
-  const tooltip =
-    props.subtype === "land_current"
-      ? t("infrastructure.capacityTooltipLandCurrent")
-      : props.type === "hydrogen" && props.subtype === "vessel"
-      ? t("infrastructure.capacityTooltipHydrogenVessel")
-      : "";
+  const tooltipForType = {
+    electricity:
+      props.subtype === "vessel"
+        ? t("infrastructure.capacityTooltipElectricityVessel")
+        : t("infrastructure.capacityTooltipElectricity"),
+    hydrogen:
+      props.subtype === "vessel"
+        ? t("infrastructure.capacityTooltipHydrogenVessel")
+        : t("infrastructure.capacityTooltipHydrogen"),
+  };
 
   return (
     <Grid gap="lg" columnsTemplate="1fr 1fr">
-      <Label label={t("infrastructure.capacity")} tooltip={tooltip}>
+      <Label
+        label={t("infrastructure.capacity")}
+        tooltip={props.type && tooltipForType[props.type]}
+      >
         <Input
           unit={props.type && labelForType[props.type]}
           type="number"

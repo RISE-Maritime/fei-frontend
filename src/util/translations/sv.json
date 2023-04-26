@@ -194,8 +194,12 @@
     "website": "Skriv in URL",
     "websiteHeading": "Hemsida för mer information",
     "hydrogenCapacityPerDay": "kgH2/dygn",
+
+    "capacityTooltipHydrogen": "Maximal vätgaskpacitet per dygn",
     "capacityTooltipHydrogenVessel": "Total batterikapacitet",
-    "capacityTooltipLandCurrent": "Total bunkerkapacitet",
+    "capacityTooltipElectricity": "Installerad effekt",
+    "capacityTooltipElectricityVessel": "Total bunkerkapacitet",
+
     "publicLabel": "Ja, den är öppen för allmänheten",
     "submitInfrastructure": "Registrera infrastruktur",
     "submitInfrastructureDescription": "Registrera befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
