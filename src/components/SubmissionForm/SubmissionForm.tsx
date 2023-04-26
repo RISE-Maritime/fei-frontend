@@ -80,7 +80,7 @@ const SubmissionForm = () => {
             <SectionHeader>
               <StepIndicator>1</StepIndicator>
               <HeaderComponent type="h3">
-                Till vilken kategori tillhör infrastukturen?
+                {t("infrastructure.typeHeading")}
               </HeaderComponent>
             </SectionHeader>
             <SectionContent>
@@ -95,7 +95,7 @@ const SubmissionForm = () => {
             <SectionHeader>
               <StepIndicator>2</StepIndicator>
               <HeaderComponent type="h3">
-                Välj typ av infrastuktur
+                {t("infrastructure.subtypeHeading")}
               </HeaderComponent>
             </SectionHeader>
             <SectionContent>
@@ -111,7 +111,7 @@ const SubmissionForm = () => {
             <SectionHeader>
               <StepIndicator>3</StepIndicator>
               <HeaderComponent type="h3">
-                Placera ut infrastuktur
+                {t("infrastructure.locationHeading")}
               </HeaderComponent>
             </SectionHeader>
             <SectionContent>
@@ -133,7 +133,7 @@ const SubmissionForm = () => {
             <SectionHeader>
               <StepIndicator>4</StepIndicator>
               <HeaderComponent type="h3">
-                Är det en befintlig eller kommande installation?
+                {t("infrastructure.operationalHeading")}
               </HeaderComponent>
             </SectionHeader>
             <SectionContent>
@@ -157,7 +157,7 @@ const SubmissionForm = () => {
             <SectionHeader>
               <StepIndicator>5</StepIndicator>
               <HeaderComponent type="h3">
-                Vilken kapacitet har infrastrukturen?
+                {t("infrastructure.capacityHeading")}
               </HeaderComponent>
             </SectionHeader>
             <SectionContent>
@@ -174,7 +174,7 @@ const SubmissionForm = () => {
             <SectionHeader>
               <StepIndicator>6</StepIndicator>
               <HeaderComponent type="h3">
-                Är infrastrukturen öppen för allmänheten?
+                {t("infrastructure.publicHeading")}
               </HeaderComponent>
             </SectionHeader>
             <SectionContent>
@@ -191,7 +191,7 @@ const SubmissionForm = () => {
             <SectionHeader>
               <StepIndicator>7</StepIndicator>
               <HeaderComponent type="h3">
-                Hemsida för mer information
+                {t("infrastructure.websiteHeading")}
               </HeaderComponent>
             </SectionHeader>
             <SectionContent>
