@@ -61,14 +61,20 @@ const SelectTrigger = styled(Select.Trigger)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: ${({ theme }) => `${theme.spacing.sm} ${theme.spacing.default}`};
   gap: ${({ theme }) => theme.spacing.xs};
-  border: none;
+  border: 1px solid ${({ theme }) => theme.colors.borderGrey};
   background-color: transparent;
   font-family: ${({ theme }) => theme.typography.fontPrimary};
-  font-size: ${({ theme }) => theme.typography.fontSizeDefault};
-  color: inherit;
+  font-size: ${({ theme }) => theme.typography.fontSizeSm};
+  line-height: 1;
+  color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
+
+  :hover,
+  :focus {
+    background-color: ${({ theme }) => theme.colors.greyDark};
+  }
 `;
 
 const SelectValue = styled(Select.Value)``;
