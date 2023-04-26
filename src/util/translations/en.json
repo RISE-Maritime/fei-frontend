@@ -89,7 +89,8 @@
     "voyage": {
       "draft": "Draft",
       "length": "Distance",
-      "speed": "Speed"
+      "speed": "Speed",
+      "editAll": "Edit all"
     }
   },
   "calculationResult": {

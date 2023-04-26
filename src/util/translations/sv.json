@@ -89,7 +89,8 @@
     "voyage": {
       "draft": "Djupg.",
       "length": "Avstånd",
-      "speed": "Hast."
+      "speed": "Hast.",
+      "editAll": "Redigera alla"
     }
   },
   "calculationResult": {

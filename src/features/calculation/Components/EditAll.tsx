@@ -5,6 +5,7 @@ import { Input } from "../../../common/input";
 import { VoyageLeg } from "../types/calculationTypes";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { Icon } from "../../../common/components";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   voyageByMap: boolean;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 const EditAll: React.FC<Props> = ({ voyageByMap, onSave }) => {
+  const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [data, setData] = useState<Partial<VoyageLeg>>({});
 
@@ -29,7 +31,7 @@ const EditAll: React.FC<Props> = ({ voyageByMap, onSave }) => {
           onClick={() => setEditing((prev) => !prev)}
           variant="primary"
         >
-          Edit all legs
+          {t("calculationInput.voyage.editAll")}
         </EditAllButton>
       )}
       {editing && (
@@ -46,6 +48,7 @@ const EditAll: React.FC<Props> = ({ voyageByMap, onSave }) => {
             }
             value={data.length ?? ""}
             unit="nm"
+            autoFocus={!voyageByMap}
           />
           <VoyageInput
             type="number"
@@ -60,6 +63,7 @@ const EditAll: React.FC<Props> = ({ voyageByMap, onSave }) => {
             }
             value={data.depth ?? ""}
             unit="m"
+            autoFocus={voyageByMap}
           />
           <VoyageInput
             type="number"
@@ -112,6 +116,8 @@ export const TableIcon = styled(Icon)`
 
 const EditAllButton = styled(Button)`
   grid-column: span 3;
+  padding: 8px 4px;
+  font-size: 0.8rem;
 `;
 
 export default EditAll;
