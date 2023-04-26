@@ -18,6 +18,8 @@ export const CalculationContext = React.createContext<
   clearVoyageLegs: () => {},
   voyageByMap: false,
   editAllVoyageLegs: () => {},
+  overrideVesselInformation: () => {},
+  overrideVoyageLegs: () => {},
 });
 
 interface Props {

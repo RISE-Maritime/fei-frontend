@@ -49,6 +49,7 @@ const palette = {
   greyLight: "#c8c8c8",
   greyDark: "#555",
   borderGrey: "#c8c8c8",
+  orange: "#ff7000",
 };
 
 const typography = {
@@ -93,6 +94,7 @@ const theme: DefaultTheme = {
     complementary: palette.complementary,
     error: palette.error,
     errorDark: palette.errorDark,
+    warning: palette.orange,
     black: palette.black,
     white: palette.white,
     navbarBg: palette.black,

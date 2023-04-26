@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import styled from "styled-components/macro";
 import { VoyageLeg } from "../types/calculationTypes";
 import { Flex, Grid } from "../../../common/containers";
@@ -8,6 +8,9 @@ import VoyageNoData from "./VoyageNoData";
 import { faClose, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { IconButton } from "../../../common/buttons";
 import EditAll, { TableIcon, VoyageInput } from "./EditAll";
+import SaveMenu, { LocalSubHeader } from "./SaveMenu";
+import { getFromLocalStorage } from "../utils/calculationLocalStorage";
+import { CalculationNameContext } from "../contexts/CalculationNameHandler";
 
 interface Props {
   setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;
@@ -19,6 +22,7 @@ interface Props {
   setEditingVoyage: (editing: boolean) => void;
   clearVoyageLegs: () => void;
   voyageByMap: boolean;
+  overrideVoyageLegs: (voyageLegs: Array<Partial<VoyageLeg>>) => void;
 }
 
 const Voyage: React.FC<Props> = ({
@@ -31,13 +35,48 @@ const Voyage: React.FC<Props> = ({
   clearVoyageLegs,
   voyageByMap,
   onEditAll,
+  overrideVoyageLegs,
 }) => {
   const { t } = useTranslation();
+  const { savedVoyageName, setSavedVoyageName } = useContext(
+    CalculationNameContext
+  );
+
+  const onOpenVoyage = (name: string) => {
+    const data = getFromLocalStorage("voyage", name);
+    setSavedVoyageName(name);
+    overrideVoyageLegs(data);
+  };
+
+  const onSaveVoyage = (name: string) => {
+    setSavedVoyageName(name);
+  };
+
+  const clearSavedName = (name: string) => {
+    if (name === savedVoyageName) {
+      setSavedVoyageName("");
+    }
+  };
 
   return (
     <>
       <Section>
-        <Header type="h2">{t("calculationInput.routeData")}</Header>
+        <Flex align="center" justify="space-between">
+          <Flex column align="flex-start" gap="xs">
+            <Header type="h2">{t("calculationInput.routeData")}</Header>
+            {savedVoyageName && (
+              <LocalSubHeader>{savedVoyageName}</LocalSubHeader>
+            )}
+          </Flex>
+          <SaveMenu
+            type="voyage"
+            voyageData={voyageInformation}
+            onOpen={onOpenVoyage}
+            onSave={onSaveVoyage}
+            onDelete={clearSavedName}
+            storedName={savedVoyageName}
+          />
+        </Flex>
         {voyageInformation.length <= 0 && (
           <VoyageNoData
             onListClick={() => {

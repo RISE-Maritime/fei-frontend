@@ -73,7 +73,9 @@ const DialogContent = styled(RadixDialog.Content)`
   overflow-y: auto;
 `;
 
-const DialogTitle = styled(HeaderComponent)``;
+const DialogTitle = styled(HeaderComponent)`
+  padding-bottom: ${({ theme }) => theme.spacing.lg};
+`;
 
 const DialogClose = styled(RadixDialog.Close)`
   position: fixed;
