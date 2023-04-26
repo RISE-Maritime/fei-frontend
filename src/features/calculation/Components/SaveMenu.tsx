@@ -44,6 +44,7 @@ const SaveMenu: React.FC<Props> = (props) => {
   const onSave = () => {
     if (!name) {
       alert(t("calculationInput.saveNoName"));
+      return;
     }
 
     saveToLocalStorage(
