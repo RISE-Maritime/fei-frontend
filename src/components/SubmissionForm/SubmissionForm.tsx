@@ -12,6 +12,8 @@ import SubtypeInput from "./SubtypeInput";
 import TypeInput from "./TypeInput";
 import WebsiteInput from "./WebsiteInput";
 import humps from "humps";
+import HeaderComponent from "../../common/text/Header";
+import styled from "styled-components/macro";
 
 export type InfrastructureSubmission = {
   name: string;
@@ -20,7 +22,7 @@ export type InfrastructureSubmission = {
   longitude: number;
   operationalFromYear?: number;
   website?: string;
-  operational: boolean;
+  operational: "operational" | "planned";
   public: boolean;
   type: "hydrogen" | "electricity";
   subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel";
@@ -53,13 +55,6 @@ const SubmissionForm = () => {
     })
   );
 
-  // FOR DEBUGGING, REMOVE ME
-  useEffect(() => {
-    console.log(data);
-  }, [data]);
-
-  console.log(status);
-
   return (
     <Dialog
       onOpenChange={() => {
@@ -76,66 +71,189 @@ const SubmissionForm = () => {
       {status === "success" && <p>Bra jobbat!</p>}
       {(status === "idle" || status === "error") && (
         <>
-          <h1>Skicka in grejer</h1>
-          <TypeInput
-            onTypeSelected={(type) => setData({ ...data, type })}
-            type={data.type}
-          />
-          <SubtypeInput
-            onSubtypeSelected={(subtype) => setData({ ...data, subtype })}
-            type={data.type}
-            subtype={data.subtype}
-          />
-          <LocationInput
-            onLocationChanged={(longitude, latitude) =>
-              setData({
-                ...data,
-                longitude,
-                latitude,
-              })
-            }
-            longitude={data.longitude}
-            latitude={data.latitude}
-          />
-          <OperationalInput
-            operational={data.operational}
-            operationalFromYear={data.operationalFromYear}
-            onInputChanged={(operationalFromYear, operational) =>
-              setData({
-                ...data,
-                operational,
-                operationalFromYear: operationalFromYear ?? undefined,
-              })
-            }
-          />
-          <CapacityInput
-            capacity={data.capacity}
-            type={data.type}
-            subtype={data.subtype}
-            onCapacityChanged={(capacity) => setData({ ...data, capacity })}
-          />
-          <PublicInput
-            public={data.public}
-            onPublicChanged={(isPublic) =>
-              setData({ ...data, public: isPublic })
-            }
-          />
-          <WebsiteInput
-            website={data.website}
-            onWebsiteChanged={(website) => setData({ ...data, website })}
-          />
-          <Button
-            variant="primary"
-            disabled={Object.values(data).some((val) => val === undefined)}
-            onClick={() => mutate(data as InfrastructureSubmission)}
-          >
-            SKICKA
-          </Button>
+          <HeaderComponent type="h2">
+            {t("infrastructure.submitInfrastructure")}
+          </HeaderComponent>
+          <p>{t("infrastructure.submitInfrastructureDescription")}</p>
+
+          <Section>
+            <SectionHeader>
+              <StepIndicator>1</StepIndicator>
+              <HeaderComponent type="h3">
+                Till vilken kategori tillhör infrastukturen?
+              </HeaderComponent>
+            </SectionHeader>
+            <SectionContent>
+              <TypeInput
+                onTypeSelected={(type) => setData({ ...data, type })}
+                type={data.type}
+              />
+            </SectionContent>
+          </Section>
+
+          <Section>
+            <SectionHeader>
+              <StepIndicator>2</StepIndicator>
+              <HeaderComponent type="h3">
+                Välj typ av infrastuktur
+              </HeaderComponent>
+            </SectionHeader>
+            <SectionContent>
+              <SubtypeInput
+                onSubtypeSelected={(subtype) => setData({ ...data, subtype })}
+                type={data.type}
+                subtype={data.subtype}
+              />
+            </SectionContent>
+          </Section>
+
+          <Section>
+            <SectionHeader>
+              <StepIndicator>3</StepIndicator>
+              <HeaderComponent type="h3">
+                Placera ut infrastuktur
+              </HeaderComponent>
+            </SectionHeader>
+            <SectionContent>
+              <LocationInput
+                onLocationChanged={(longitude, latitude) =>
+                  setData({
+                    ...data,
+                    longitude,
+                    latitude,
+                  })
+                }
+                longitude={data.longitude}
+                latitude={data.latitude}
+              />
+            </SectionContent>
+          </Section>
+
+          <Section>
+            <SectionHeader>
+              <StepIndicator>4</StepIndicator>
+              <HeaderComponent type="h3">
+                Är det en befintlig eller kommande installation?
+              </HeaderComponent>
+            </SectionHeader>
+            <SectionContent>
+              <OperationalInput
+                operational={data.operational}
+                operationalFromYear={data.operationalFromYear}
+                onOperationalSelected={(operational) =>
+                  setData({ ...data, operational })
+                }
+                onInputChanged={(operationalFromYear) =>
+                  setData({
+                    ...data,
+                    operationalFromYear: operationalFromYear ?? undefined,
+                  })
+                }
+              />
+            </SectionContent>
+          </Section>
+
+          <Section>
+            <SectionHeader>
+              <StepIndicator>5</StepIndicator>
+              <HeaderComponent type="h3">
+                Vilken kapacitet har infrastrukturen?
+              </HeaderComponent>
+            </SectionHeader>
+            <SectionContent>
+              <CapacityInput
+                capacity={data.capacity}
+                type={data.type}
+                subtype={data.subtype}
+                onCapacityChanged={(capacity) => setData({ ...data, capacity })}
+              />
+            </SectionContent>
+          </Section>
+
+          <Section>
+            <SectionHeader>
+              <StepIndicator>6</StepIndicator>
+              <HeaderComponent type="h3">
+                Är infrastrukturen öppen för allmänheten?
+              </HeaderComponent>
+            </SectionHeader>
+            <SectionContent>
+              <PublicInput
+                public={data.public}
+                onPublicChanged={(isPublic) =>
+                  setData({ ...data, public: isPublic })
+                }
+              />
+            </SectionContent>
+          </Section>
+
+          <Section>
+            <SectionHeader>
+              <StepIndicator>7</StepIndicator>
+              <HeaderComponent type="h3">
+                Hemsida för mer information
+              </HeaderComponent>
+            </SectionHeader>
+            <SectionContent>
+              <WebsiteInput
+                website={data.website}
+                onWebsiteChanged={(website) => setData({ ...data, website })}
+              />
+            </SectionContent>
+          </Section>
+
+          <ButtonWrapper>
+            <Button
+              variant="cancel"
+              onClick={() => mutate(data as InfrastructureSubmission)}
+            >
+              {t("actions.cancel")}
+            </Button>
+            <Button
+              variant="primary"
+              disabled={Object.values(data).some((val) => val === undefined)}
+              onClick={() => mutate(data as InfrastructureSubmission)}
+            >
+              {t("actions.submit")}
+            </Button>
+          </ButtonWrapper>
+
           {isError && <p>Kasst jobbat: {error + ""}</p>}
         </>
       )}
     </Dialog>
   );
 };
+
+const Section = styled.div`
+  margin-top: ${({ theme }) => theme.spacing.md};
+`;
+
+const StepIndicator = styled.div`
+  border-radius: 2rem;
+  width: ${({ theme }) => theme.spacing.lg};
+  height: ${({ theme }) => theme.spacing.lg};
+  margin-right: ${({ theme }) => theme.spacing.default};
+  background-color: ${({ theme }) => theme.colors.primary};
+  line-height: ${({ theme }) => theme.spacing.lg};
+  text-align: center;
+  color: ${({ theme }) => theme.colors.white};
+`;
+
+const SectionHeader = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+const SectionContent = styled.div`
+  margin-top: ${({ theme }) => theme.spacing.default};
+  margin-left: ${({ theme }) => theme.spacing.xl};
+`;
+
+const ButtonWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  margin-top: ${({ theme }) => theme.spacing.lg};
+`;
 
 export default SubmissionForm;

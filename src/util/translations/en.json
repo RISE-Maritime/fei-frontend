@@ -1,7 +1,9 @@
 {
   "actions": {
     "add": "Add",
+    "submit": "Submit",
     "clear": "Clear",
+    "cancel": "Cancel",
     "done": "Done",
     "help": "Help",
     "newRow": "New row",
@@ -174,12 +176,21 @@
     "public": "Public",
     "operationalFrom": "Operational from",
     "operationalFromYear": "Operational from year",
+    "plannedOperationalFromYear": "Planned to be operational from year",
+    "operationalInstallation": "Operational installation",
+    "plannedInstallation": "Planned installation",
     "latitude": "Latitude",
     "longitude": "Longitude",
+    "addOnMap": "Add on map",
     "type": "Type",
     "subtype": "Subtype",
-    "website": "Website",
-    "submitInfrastructure": "Submit Infrastructure",
+    "subtypeHelpDescription": "Please, select category above to see options.",
+    "website": "Enter URL",
+    "hydrogenCapacityPerDay": "kgH2/day",
+    "capacityTooltipHydrogenVessel": "Total battery capacity",
+    "capacityTooltipLandCurrent": "Total bunker capacity",
+    "publicLabel": "Yes, it is open to the public",
+    "submitInfrastructure": "Submit infrastructure",
     "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."
   },
   "scenario": {
@@ -200,6 +211,7 @@
     "scenario": "Scenario analysis"
   },
   "typesubtype": {
+    "vessel": "Vessel",
     "charging": "Charging",
     "chargingelectricity": "Charging station",
     "compressed": "Compressed",

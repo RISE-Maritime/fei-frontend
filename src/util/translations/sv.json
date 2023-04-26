@@ -1,7 +1,9 @@
 {
   "actions": {
     "add": "Lägg till",
+    "submit": "Skicka",
     "clear": "Rensa",
+    "cancel": "Avbryt",
     "done": "Klar",
     "help": "Hjälp",
     "newRow": "Ny rad",
@@ -173,14 +175,23 @@
     "operational": "I drift",
     "public": "Publik",
     "operationalFrom": "I drift från",
-    "operationalFromYear": "I drift från år",
+    "operationalFromYear": "Varit i drift sedan år",
+    "plannedOperationalFromYear": "Planeras tas i drift från år",
+    "operationalInstallation": "Befintlig installation",
+    "plannedInstallation": "Kommande installation",
     "latitude": "Latitud",
     "longitude": "Longitud",
+    "addOnMap": "Lägg till i karta",
     "type": "Typ",
     "subtype": "Subtyp",
-    "website": "Websida",
-    "submitInfrastructure": "Lämna in infrastruktur",
-    "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
+    "subtypeHelpDescription": "Vänligen, välj kategori ovan för att se alternativen.",
+    "website": "Skriv in URL",
+    "hydrogenCapacityPerDay": "kgH2/dygn",
+    "capacityTooltipHydrogenVessel": "Total batterikapacitet",
+    "capacityTooltipLandCurrent": "Total bunkerkapacitet",
+    "publicLabel": "Ja, den är öppen för allmänheten",
+    "submitInfrastructure": "Registrera infrastruktur",
+    "submitInfrastructureDescription": "Registrera befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
   },
   "scenario": {
     "scenarios": {
@@ -204,12 +215,12 @@
     "charging": "Laddstation",
     "chargingelectricity": "Laddstation",
     "compressed": "Komprimerat",
-    "compressedhydrogen": "Komprimerat väte",
+    "compressedhydrogen": "Komprimerad vätgas",
     "electricity": "Elektricitet",
-    "hydrogen": "Väte",
+    "hydrogen": "Vätgas",
     "landcurrent": "Landström",
     "landcurrentelectricity": "Landström",
     "liquid": "Flytande",
-    "liquidhydrogen": "Flytande väte"
+    "liquidhydrogen": "Flytande vätgas"
   }
 }
