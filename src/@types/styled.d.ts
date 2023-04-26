@@ -73,6 +73,7 @@ declare module "styled-components" {
       primary: ButtonType;
       cancel: ButtonType;
       action: ButtonType;
+      actionInverted: ButtonType;
       text: ButtonType;
     };
     spacing: {
