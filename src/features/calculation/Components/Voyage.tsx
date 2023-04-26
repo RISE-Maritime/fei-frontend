@@ -1,22 +1,20 @@
 import React from "react";
 import styled from "styled-components/macro";
-import { VoyageData, VoyageLeg } from "../types/calculationTypes";
-import { Input } from "../../../common/input";
+import { VoyageLeg } from "../types/calculationTypes";
 import { Flex, Grid } from "../../../common/containers";
 import { useTranslation } from "react-i18next";
 import { Header } from "../../../common/text";
 import VoyageNoData from "./VoyageNoData";
-import { Icon } from "../../../common/components";
 import { faClose, faPlus } from "@fortawesome/free-solid-svg-icons";
 import { IconButton } from "../../../common/buttons";
+import EditAll, { TableIcon, VoyageInput } from "./EditAll";
 
 interface Props {
   setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;
+  onEditAll: (leg: Partial<VoyageLeg>) => void;
   addVoyageLeg: () => void;
   removeVoyageLeg: (index: number) => void;
   voyageLegs: Array<Partial<VoyageLeg>>;
-  voyageSummary: Partial<VoyageData>;
-  setVoyageSummary: (field: keyof VoyageData, value: number) => void;
   editingVoyage: boolean;
   setEditingVoyage: (editing: boolean) => void;
   clearVoyageLegs: () => void;
@@ -28,12 +26,11 @@ const Voyage: React.FC<Props> = ({
   setVoyageInformation,
   addVoyageLeg,
   removeVoyageLeg,
-  voyageSummary,
-  setVoyageSummary,
   editingVoyage,
   setEditingVoyage,
   clearVoyageLegs,
   voyageByMap,
+  onEditAll,
 }) => {
   const { t } = useTranslation();
 
@@ -109,7 +106,7 @@ const Voyage: React.FC<Props> = ({
                 />
 
                 {!voyageByMap && (
-                  <StyledIcon
+                  <TableIcon
                     icon={faClose}
                     onClick={() => removeVoyageLeg(i)}
                   />
@@ -118,6 +115,7 @@ const Voyage: React.FC<Props> = ({
                 {voyageByMap && <span></span>}
               </React.Fragment>
             ))}
+            <EditAll onSave={onEditAll} voyageByMap={voyageByMap} />
           </VoyageGrid>
         )}
         {voyageInformation.length > 0 && !editingVoyage && (
@@ -179,28 +177,6 @@ const CellLabel = styled.p`
   margin-bottom: 0;
   font-weight: 600;
   line-height: 1;
-`;
-
-const VoyageInput = styled(Input)`
-  border-radius: 0;
-  outline: none !important;
-  border-top: 0;
-
-  &:not(.input-first) {
-    border-left: 0;
-  }
-
-  &:focus {
-    border-bottom-color: ${({ theme }) => theme.colors.primary};
-  }
-
-  + span {
-    border-radius: 0;
-  }
-`;
-
-const StyledIcon = styled(Icon)`
-  margin-left: ${({ theme }) => theme.spacing.xs};
 `;
 
 export default Voyage;

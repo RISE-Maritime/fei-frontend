@@ -89,7 +89,8 @@
     "voyage": {
       "draft": "Djupg.",
       "length": "Avstånd",
-      "speed": "Hast."
+      "speed": "Hast.",
+      "editAll": "Redigera alla"
     }
   },
   "calculationResult": {
@@ -168,19 +169,19 @@
     }
   },
   "infrastructure": {
-    "name": "Namn",
     "capacity": "Kapacitet",
-    "operational": "I drift",
-    "public": "Publik",
-    "operationalFrom": "I drift från",
-    "operationalFromYear": "I drift från år",
     "latitude": "Latitud",
     "longitude": "Longitud",
-    "type": "Typ",
-    "subtype": "Subtyp",
-    "website": "Websida",
+    "name": "Namn",
+    "operational": "I drift",
+    "operationalFrom": "I drift från",
+    "operationalFromYear": "I drift från år",
+    "public": "Publik",
     "submitInfrastructure": "Lämna in infrastruktur",
-    "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
+    "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna.",
+    "subtype": "Subtyp",
+    "type": "Typ",
+    "website": "Websida"
   },
   "scenario": {
     "scenarios": {
@@ -191,6 +192,12 @@
   },
   "search": {
     "filter": "Filtrera",
+    "filterOnOperational": "Filtrera på driftstatus",
+    "in10years": "Kommer vara i drift inom 10 år",
+    "in1years": "Kommer vara i drift inom 1 år",
+    "in25years": "Kommer vara i drift inom 25 år",
+    "in5years": "Kommer vara i drift inom 5 år",
+    "now": "I drift nu",
     "results_one": "{{count}} träff",
     "results_other": "{{count}} träffar"
   },

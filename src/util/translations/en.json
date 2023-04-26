@@ -89,7 +89,8 @@
     "voyage": {
       "draft": "Draft",
       "length": "Distance",
-      "speed": "Speed"
+      "speed": "Speed",
+      "editAll": "Edit all"
     }
   },
   "calculationResult": {
@@ -168,19 +169,19 @@
     }
   },
   "infrastructure": {
-    "name": "Name",
     "capacity": "Capacity",
-    "operational": "Operational",
-    "public": "Public",
-    "operationalFrom": "Operational from",
-    "operationalFromYear": "Operational from year",
     "latitude": "Latitude",
     "longitude": "Longitude",
-    "type": "Type",
-    "subtype": "Subtype",
-    "website": "Website",
+    "name": "Name",
+    "operational": "Operational",
+    "operationalFrom": "Operational from",
+    "operationalFromYear": "Operational from year",
+    "public": "Public",
     "submitInfrastructure": "Submit Infrastructure",
-    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."
+    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators.",
+    "subtype": "Subtype",
+    "type": "Type",
+    "website": "Website"
   },
   "scenario": {
     "scenarios": {
@@ -190,7 +191,15 @@
     "total": "Total"
   },
   "search": {
+    "10yearsago": "Operational for 10 years",
+    "5yearsago": "Operational for 5 years",
     "filter": "Filter",
+    "filterOnOperational": "Filter on operational state",
+    "in10years": "Will be operational in 10 years",
+    "in1years": "Will be operational in 1 year",
+    "in25years": "Will be operational in 25 years",
+    "in5years": "Will be operational in 5 years",
+    "now": "Operational now",
     "results_one": "{{count}} result",
     "results_other": "{{count}} results"
   },
