@@ -72,9 +72,8 @@ export default function Map() {
     voyageByMap,
   } = useContext(CalculationContext)
 
-  const { onSelectCoordinates, onCancel, isSelectingLocation } = useContext(
-    LocationSelectionContext
-  )
+  const { onSelectCoordinates, cancelSelection, isSelectingLocation } =
+    useContext(LocationSelectionContext)
 
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([])
 
@@ -270,7 +269,7 @@ export default function Map() {
   return (
     <>
       <MapGL
-        cursor={crossHairCursor ? "crosshair" : undefined}
+        cursor={crossHairCursor ? "crosshair" : "auto"}
         id="map"
         mapLib={maplibregl}
         mapStyle={VOYAGER as any}

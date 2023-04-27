@@ -1,9 +1,10 @@
-import React, { useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 
 type LocationSelection = {
   onSelectCoordinates?: (lat?: number, lng?: number) => void
-  onCancel?: () => void
+  cancelSelection?: () => void
   isSelectingLocation: boolean
+  startSelection?: () => void
   selectedLocation?: {
     lat?: number
     lng?: number
@@ -24,20 +25,28 @@ const LocationSelectionHandler = ({
   >({})
   const [isSelecting, setIsSelecting] = useState(false)
 
-  const onCancel = () => {
-    setSelectedLocation({})
+  useEffect(() => {
     setIsSelecting(false)
-  }
+  }, [selectedLocation])
+
+  const contextValue = useMemo(
+    () => ({
+      isSelectingLocation: isSelecting,
+      setIsSelectingLocation: setIsSelecting,
+      selectedLocation,
+      startSelection: () => setIsSelecting(true),
+      cancelSelection: () => {
+        setSelectedLocation({})
+        setIsSelecting(false)
+      },
+      onSelectCoordinates: (lat?: number, lng?: number) =>
+        setSelectedLocation({ lat, lng }),
+    }),
+    [isSelecting, selectedLocation, setSelectedLocation, setIsSelecting]
+  )
 
   return (
-    <LocationSelectionContext.Provider
-      value={{
-        isSelectingLocation: isSelecting,
-        selectedLocation,
-        onCancel,
-        onSelectCoordinates: (lat, lng) => setSelectedLocation({ lat, lng }),
-      }}
-    >
+    <LocationSelectionContext.Provider value={contextValue}>
       {children}
     </LocationSelectionContext.Provider>
   )

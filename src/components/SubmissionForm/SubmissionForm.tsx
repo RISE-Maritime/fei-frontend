@@ -1,36 +1,41 @@
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
-import { useMutation } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { ActionButton, Button } from "../../common/buttons";
-import { Dialog, Icon } from "../../common/components";
-import CapacityInput from "./CapacityInput";
-import LocationInput from "./LocationInput";
-import OperationalInput from "./OperationalInput";
-import PublicInput from "./PublicInput";
-import SubtypeInput from "./SubtypeInput";
-import TypeInput from "./TypeInput";
-import WebsiteInput from "./WebsiteInput";
-import humps from "humps";
-import HeaderComponent from "../../common/text/Header";
-import styled from "styled-components/macro";
+import { faPlus } from "@fortawesome/free-solid-svg-icons"
+import { useMutation } from "@tanstack/react-query"
+import { useContext, useState } from "react"
+import { useTranslation } from "react-i18next"
+import { ActionButton, Button } from "../../common/buttons"
+import { Dialog, Icon } from "../../common/components"
+import CapacityInput from "./CapacityInput"
+import LocationInput from "./LocationInput"
+import OperationalInput from "./OperationalInput"
+import PublicInput from "./PublicInput"
+import SubtypeInput from "./SubtypeInput"
+import TypeInput from "./TypeInput"
+import WebsiteInput from "./WebsiteInput"
+import humps from "humps"
+import HeaderComponent from "../../common/text/Header"
+import styled from "styled-components/macro"
+import { LocationSelectionContext } from "./contexts/LocationSelectionHandler"
 
 export type InfrastructureSubmission = {
-  name: string;
-  capacity: number;
-  latitude: number;
-  longitude: number;
-  operationalFromYear?: number;
-  website?: string;
-  operational: "operational" | "planned";
-  public: boolean;
-  type: "hydrogen" | "electricity";
-  subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel";
-};
+  name: string
+  capacity: number
+  latitude: number
+  longitude: number
+  operationalFromYear?: number
+  website?: string
+  operational: "operational" | "planned"
+  public: boolean
+  type: "hydrogen" | "electricity"
+  subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel"
+}
 
 const SubmissionForm = () => {
-  const { t } = useTranslation();
-  const [data, setData] = useState<Partial<InfrastructureSubmission>>({});
+  const { t } = useTranslation()
+  const [data, setData] = useState<Partial<InfrastructureSubmission>>({})
+  const { isSelectingLocation, cancelSelection } = useContext(
+    LocationSelectionContext
+  )
+  const [open, setOpen] = useState(false)
 
   const {
     mutate,
@@ -45,21 +50,26 @@ const SubmissionForm = () => {
       headers: {
         "Content-Type": "application/json",
       },
-    }).then((res) => {
+    }).then(res => {
       if (res.ok) {
-        setData({});
+        setData({})
       } else {
-        return Promise.reject(res.statusText);
+        return Promise.reject(res.statusText)
       }
-      return res.json();
+      return res.json()
     })
-  );
+  )
 
   return (
     <Dialog
-      onOpenChange={() => {
-        setData({});
-        resetMutation();
+      open={open && !isSelectingLocation}
+      onOpenChange={open => {
+        setData({})
+        resetMutation()
+        if (open) {
+          cancelSelection?.()
+        }
+        setOpen(open)
       }}
       trigger={
         <ActionButton icon={<Icon icon={faPlus} />}>
@@ -85,7 +95,7 @@ const SubmissionForm = () => {
             </SectionHeader>
             <SectionContent>
               <TypeInput
-                onTypeSelected={(type) => setData({ ...data, type })}
+                onTypeSelected={type => setData({ ...data, type })}
                 type={data.type}
               />
             </SectionContent>
@@ -100,7 +110,7 @@ const SubmissionForm = () => {
             </SectionHeader>
             <SectionContent>
               <SubtypeInput
-                onSubtypeSelected={(subtype) => setData({ ...data, subtype })}
+                onSubtypeSelected={subtype => setData({ ...data, subtype })}
                 type={data.type}
                 subtype={data.subtype}
               />
@@ -140,10 +150,10 @@ const SubmissionForm = () => {
               <OperationalInput
                 operational={data.operational}
                 operationalFromYear={data.operationalFromYear}
-                onOperationalSelected={(operational) =>
+                onOperationalSelected={operational =>
                   setData({ ...data, operational })
                 }
-                onInputChanged={(operationalFromYear) =>
+                onInputChanged={operationalFromYear =>
                   setData({
                     ...data,
                     operationalFromYear: operationalFromYear ?? undefined,
@@ -165,7 +175,7 @@ const SubmissionForm = () => {
                 capacity={data.capacity}
                 type={data.type}
                 subtype={data.subtype}
-                onCapacityChanged={(capacity) => setData({ ...data, capacity })}
+                onCapacityChanged={capacity => setData({ ...data, capacity })}
               />
             </SectionContent>
           </Section>
@@ -180,7 +190,7 @@ const SubmissionForm = () => {
             <SectionContent>
               <PublicInput
                 public={data.public}
-                onPublicChanged={(isPublic) =>
+                onPublicChanged={isPublic =>
                   setData({ ...data, public: isPublic })
                 }
               />
@@ -197,7 +207,7 @@ const SubmissionForm = () => {
             <SectionContent>
               <WebsiteInput
                 website={data.website}
-                onWebsiteChanged={(website) => setData({ ...data, website })}
+                onWebsiteChanged={website => setData({ ...data, website })}
               />
             </SectionContent>
           </Section>
@@ -211,7 +221,7 @@ const SubmissionForm = () => {
             </Button>
             <Button
               variant="primary"
-              disabled={Object.values(data).some((val) => val === undefined)}
+              disabled={Object.values(data).some(val => val === undefined)}
               onClick={() => mutate(data as InfrastructureSubmission)}
             >
               {t("actions.submit")}
@@ -222,12 +232,12 @@ const SubmissionForm = () => {
         </>
       )}
     </Dialog>
-  );
-};
+  )
+}
 
 const Section = styled.div`
   margin-top: ${({ theme }) => theme.spacing.md};
-`;
+`
 
 const StepIndicator = styled.div`
   border-radius: 2rem;
@@ -238,22 +248,22 @@ const StepIndicator = styled.div`
   line-height: ${({ theme }) => theme.spacing.lg};
   text-align: center;
   color: ${({ theme }) => theme.colors.white};
-`;
+`
 
 const SectionHeader = styled.div`
   display: flex;
   align-items: center;
-`;
+`
 
 const SectionContent = styled.div`
   margin-top: ${({ theme }) => theme.spacing.default};
   margin-left: ${({ theme }) => theme.spacing.xl};
-`;
+`
 
 const ButtonWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   margin-top: ${({ theme }) => theme.spacing.lg};
-`;
+`
 
-export default SubmissionForm;
+export default SubmissionForm

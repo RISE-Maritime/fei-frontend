@@ -7,12 +7,12 @@ import { LocationSelectionContext } from "./contexts/LocationSelectionHandler"
 
 const MapLocationSelection = () => {
   const { t } = useTranslation()
-  const { onCancel } = useContext(LocationSelectionContext)
+  const { cancelSelection } = useContext(LocationSelectionContext)
 
   return (
     <Container>
-      <IconButton icon={faClose} variant="cancel" onClick={onCancel}>
-        {t("actions.clear")}
+      <IconButton icon={faClose} variant="cancel" onClick={cancelSelection}>
+        {t("actions.cancel")}
       </IconButton>
     </Container>
   )

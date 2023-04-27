@@ -5,6 +5,8 @@ import { IconButton } from "../../common/buttons"
 import { Grid } from "../../common/containers"
 import { Input } from "../../common/input"
 import Label from "../../common/input/Label"
+import { useContext, useEffect } from "react"
+import { LocationSelectionContext } from "./contexts/LocationSelectionHandler"
 
 type Props = {
   longitude?: number
@@ -12,8 +14,15 @@ type Props = {
   onLocationChanged: (longitude?: number, latitude?: number) => void
 }
 
-const LocationInput = (props: Props) => {
+const LocationInput = ({ onLocationChanged, ...props }: Props) => {
   const { t } = useTranslation()
+  const { startSelection, selectedLocation } = useContext(
+    LocationSelectionContext
+  )
+
+  useEffect(() => {
+    onLocationChanged(selectedLocation?.lng, selectedLocation?.lat)
+  }, [selectedLocation, onLocationChanged])
 
   return (
     <StyledGrid gap="lg" columnsTemplate="1fr 1fr 1fr">
@@ -23,7 +32,7 @@ const LocationInput = (props: Props) => {
             type="number"
             value={props.longitude ?? ""}
             onChange={event =>
-              props.onLocationChanged(
+              onLocationChanged(
                 parseFloat(event.target.value) || undefined,
                 props.latitude
               )
@@ -37,7 +46,7 @@ const LocationInput = (props: Props) => {
             type="number"
             value={props.latitude ?? ""}
             onChange={event =>
-              props.onLocationChanged(
+              onLocationChanged(
                 props.longitude,
                 parseFloat(event.target.value) || undefined
               )
@@ -46,7 +55,11 @@ const LocationInput = (props: Props) => {
         </Label>
       </div>
       <div>
-        <IconButton icon={faLocationDot} variant="primary">
+        <IconButton
+          icon={faLocationDot}
+          variant="primary"
+          onClick={startSelection}
+        >
           {t("infrastructure.addOnMap")}
         </IconButton>
       </div>
