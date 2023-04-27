@@ -1,7 +1,9 @@
 {
   "actions": {
     "add": "Lägg till",
+    "submit": "Skicka",
     "clear": "Rensa",
+    "cancel": "Avbryt",
     "done": "Klar",
     "help": "Hjälp",
     "newRow": "Ny rad",
@@ -170,17 +172,37 @@
   "infrastructure": {
     "name": "Namn",
     "capacity": "Kapacitet",
+    "capacityHeading": "Vilken kapacitet har infrastrukturen?",
     "operational": "I drift",
     "public": "Publik",
+    "publicHeading": "Är infrastrukturen öppen för allmänheten?",
+    "operationalHeading": "Är det en befintlig eller kommande installation?",
     "operationalFrom": "I drift från",
-    "operationalFromYear": "I drift från år",
+    "operationalFromYear": "Varit i drift sedan år",
+    "plannedOperationalFromYear": "Planeras tas i drift från år",
+    "operationalInstallation": "Befintlig installation",
+    "plannedInstallation": "Kommande installation",
+    "locationHeading": "Placera ut infrastruktur",
     "latitude": "Latitud",
     "longitude": "Longitud",
+    "addOnMap": "Lägg till i karta",
     "type": "Typ",
+    "typeHeading": "Till vilken kategori tillhör infrastukturen?",
     "subtype": "Subtyp",
-    "website": "Websida",
-    "submitInfrastructure": "Lämna in infrastruktur",
-    "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
+    "subtypeHeading": "Välj typ av infrastuktur",
+    "subtypeHelpDescription": "Vänligen, välj kategori ovan för att se alternativen.",
+    "website": "Skriv in URL",
+    "websiteHeading": "Hemsida för mer information",
+    "hydrogenCapacityPerDay": "kgH2/dygn",
+
+    "capacityTooltipHydrogen": "Maximal vätgaskpacitet per dygn",
+    "capacityTooltipHydrogenVessel": "Total batterikapacitet",
+    "capacityTooltipElectricity": "Installerad effekt",
+    "capacityTooltipElectricityVessel": "Total bunkerkapacitet",
+
+    "publicLabel": "Ja, den är öppen för allmänheten",
+    "submitInfrastructure": "Registrera infrastruktur",
+    "submitInfrastructureDescription": "Registrera befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
   },
   "scenario": {
     "scenarios": {
@@ -204,12 +226,12 @@
     "charging": "Laddstation",
     "chargingelectricity": "Laddstation",
     "compressed": "Komprimerat",
-    "compressedhydrogen": "Komprimerat väte",
+    "compressedhydrogen": "Komprimerad vätgas",
     "electricity": "Elektricitet",
-    "hydrogen": "Väte",
+    "hydrogen": "Vätgas",
     "landcurrent": "Landström",
     "landcurrentelectricity": "Landström",
     "liquid": "Flytande",
-    "liquidhydrogen": "Flytande väte"
+    "liquidhydrogen": "Flytande vätgas"
   }
 }

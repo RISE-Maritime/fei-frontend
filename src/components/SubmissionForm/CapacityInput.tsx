@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "../../common/buttons";
+import { Grid } from "../../common/containers";
 import { Input, RadioGroup } from "../../common/input";
 import Label from "../../common/input/Label";
 import { InfrastructureSubmission } from "./SubmissionForm";
@@ -16,12 +17,29 @@ const CapacityInput = (props: Props) => {
 
   const labelForType = {
     electricity: props.subtype === "vessel" ? "MWh" : "MW",
-    hydrogen: props.subtype === "vessel" ? "kgH2" : "kgH2/dygn TRANSLATERA",
+    hydrogen:
+      props.subtype === "vessel"
+        ? "kgH2"
+        : t("infrastructure.hydrogenCapacityPerDay"),
+  };
+
+  const tooltipForType = {
+    electricity:
+      props.subtype === "vessel"
+        ? t("infrastructure.capacityTooltipElectricityVessel")
+        : t("infrastructure.capacityTooltipElectricity"),
+    hydrogen:
+      props.subtype === "vessel"
+        ? t("infrastructure.capacityTooltipHydrogenVessel")
+        : t("infrastructure.capacityTooltipHydrogen"),
   };
 
   return (
-    <div>
-      <Label label={t("infrastructure.capacity")}>
+    <Grid gap="lg" columnsTemplate="1fr 1fr">
+      <Label
+        label={t("infrastructure.capacity")}
+        tooltip={props.type && tooltipForType[props.type]}
+      >
         <Input
           unit={props.type && labelForType[props.type]}
           type="number"
@@ -31,7 +49,7 @@ const CapacityInput = (props: Props) => {
           }
         />
       </Label>
-    </div>
+    </Grid>
   );
 };
 

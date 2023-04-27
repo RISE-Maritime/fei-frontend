@@ -13,7 +13,7 @@ const PublicInput = (props: Props) => {
   return (
     <Checkbox
       id="public-checkbox"
-      label="Öppen för alläm"
+      label={t("infrastructure.publicLabel")}
       onCheckedChange={(checked) => props.onPublicChanged(!!checked)}
       checked={props.public}
     />

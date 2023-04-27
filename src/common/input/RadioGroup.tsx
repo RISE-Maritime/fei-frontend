@@ -78,7 +78,6 @@ const RadioGroupIndicator = styled(RadixRadioGroup.Indicator)`
   justify-content: center;
 `;
 const RadioGroupLabel = styled.label`
-  text-transform: capitalize;
   font-family: ${({ theme }) => theme.text.label.fontFamily};
   font-size: ${({ theme }) => theme.text.label.fontSize};
   border: ${({ theme }) => theme.text.label.border};

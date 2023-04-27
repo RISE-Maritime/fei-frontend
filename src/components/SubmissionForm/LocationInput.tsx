@@ -1,5 +1,8 @@
+import { faLocationDot } from "@fortawesome/free-solid-svg-icons"
 import { useTranslation } from "react-i18next"
-import { Button } from "../../common/buttons"
+import styled from "styled-components/macro"
+import { IconButton } from "../../common/buttons"
+import { Grid } from "../../common/containers"
 import { Input } from "../../common/input"
 import Label from "../../common/input/Label"
 
@@ -13,9 +16,9 @@ const LocationInput = (props: Props) => {
   const { t } = useTranslation()
 
   return (
-    <div>
+    <StyledGrid gap="lg" columnsTemplate="1fr 1fr 1fr">
       <div>
-        <Label label="Longitude">
+        <Label label={t("infrastructure.longitude")}>
           <Input
             type="number"
             value={props.longitude ?? ""}
@@ -29,7 +32,7 @@ const LocationInput = (props: Props) => {
         </Label>
       </div>
       <div>
-        <Label label="Latitude">
+        <Label label={t("infrastructure.latitude")}>
           <Input
             type="number"
             value={props.latitude ?? ""}
@@ -43,10 +46,16 @@ const LocationInput = (props: Props) => {
         </Label>
       </div>
       <div>
-        <Button variant="primary">Välj i karta</Button>
+        <IconButton icon={faLocationDot} variant="primary">
+          {t("infrastructure.addOnMap")}
+        </IconButton>
       </div>
-    </div>
+    </StyledGrid>
   )
 }
+
+const StyledGrid = styled(Grid)`
+  align-items: flex-end;
+`
 
 export default LocationInput

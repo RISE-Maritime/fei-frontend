@@ -91,7 +91,7 @@ const Installations: React.FC<Props> = (props) => {
             />
           ))}
       </InstallationsContainer>
-      <SubmissionForm/>
+      <SubmissionForm />
     </Container>
   );
 };
@@ -104,6 +104,10 @@ const InstallationsContainer = styled.ul`
   gap: ${({ theme }) => theme.spacing.sm};
   list-style: none;
   list-style-type: none;
+
+  :not(:last-child) {
+    margin-bottom: ${({ theme }) => theme.spacing.default};
+  }
 `;
 
 export default memo(Installations);

@@ -25,7 +25,7 @@ const SubtypeInput = (props: Props) => {
   };
 
   if (!props.type) {
-    return <p>Please select type...</p>;
+    return <p>{t("infrastructure.subtypeHelpDescription")}</p>;
   }
 
   return (
