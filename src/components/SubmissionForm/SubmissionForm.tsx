@@ -15,15 +15,16 @@ import humps from "humps"
 import HeaderComponent from "../../common/text/Header"
 import styled from "styled-components/macro"
 import { LocationSelectionContext } from "./contexts/LocationSelectionHandler"
+import NameInput from "./NameInput"
 
 export type InfrastructureSubmission = {
   name: string
   capacity: number
   latitude: number
   longitude: number
-  operationalFromYear?: number
-  website?: string
-  operational: "operational" | "planned"
+  operationalFromYear: number | null
+  website: string | null
+  operational: boolean
   public: boolean
   type: "hydrogen" | "electricity"
   subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel"
@@ -31,7 +32,10 @@ export type InfrastructureSubmission = {
 
 const SubmissionForm = () => {
   const { t } = useTranslation()
-  const [data, setData] = useState<Partial<InfrastructureSubmission>>({})
+  const [data, setData] = useState<Partial<InfrastructureSubmission>>({
+    operationalFromYear: null,
+    website: null,
+  })
   const { isSelectingLocation, cancelSelection } = useContext(
     LocationSelectionContext
   )
@@ -43,22 +47,23 @@ const SubmissionForm = () => {
     status,
     error,
     reset: resetMutation,
-  } = useMutation((data: InfrastructureSubmission) =>
-    fetch("/api/infrastructure", {
+  } = useMutation((data: InfrastructureSubmission) => {
+    return fetch("/api/infrastructure", {
       method: "POST",
       body: humps.decamelize(JSON.stringify(data)),
       headers: {
         "Content-Type": "application/json",
       },
     }).then(res => {
+      console.log(humps.decamelize(JSON.stringify(data)))
       if (res.ok) {
         setData({})
       } else {
-        return Promise.reject(res.statusText)
+        return Promise.reject(`${res.status} - ${res.statusText}`)
       }
       return res.json()
     })
-  )
+  })
 
   return (
     <Dialog
@@ -77,160 +82,176 @@ const SubmissionForm = () => {
         </ActionButton>
       }
     >
-      {status === "loading" && <p>Laddar....</p>}
-      {status === "success" && <p>Bra jobbat!</p>}
-      {(status === "idle" || status === "error") && (
-        <>
-          <HeaderComponent type="h2">
-            {t("infrastructure.submitInfrastructure")}
-          </HeaderComponent>
-          <p>{t("infrastructure.submitInfrastructureDescription")}</p>
+      <>
+        <HeaderComponent type="h2">
+          {t("infrastructure.submitInfrastructure")}
+        </HeaderComponent>
+        <p>{t("infrastructure.submitInfrastructureDescription")}</p>
+        {status === "success" && (
+          <p>{t("infrastructure.submitInfrastructureSuccess")}</p>
+        )}
+        <Section>
+          <SectionHeader>
+            <StepIndicator>1</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.nameHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <NameInput
+              name={data.name}
+              onNameChanged={name => setData({ ...data, name })}
+            />
+          </SectionContent>
+        </Section>
 
-          <Section>
-            <SectionHeader>
-              <StepIndicator>1</StepIndicator>
-              <HeaderComponent type="h3">
-                {t("infrastructure.typeHeading")}
-              </HeaderComponent>
-            </SectionHeader>
-            <SectionContent>
-              <TypeInput
-                onTypeSelected={type => setData({ ...data, type })}
-                type={data.type}
-              />
-            </SectionContent>
-          </Section>
+        <Section>
+          <SectionHeader>
+            <StepIndicator>1</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.typeHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <TypeInput
+              onTypeSelected={type => setData({ ...data, type })}
+              type={data.type}
+            />
+          </SectionContent>
+        </Section>
 
-          <Section>
-            <SectionHeader>
-              <StepIndicator>2</StepIndicator>
-              <HeaderComponent type="h3">
-                {t("infrastructure.subtypeHeading")}
-              </HeaderComponent>
-            </SectionHeader>
-            <SectionContent>
-              <SubtypeInput
-                onSubtypeSelected={subtype => setData({ ...data, subtype })}
-                type={data.type}
-                subtype={data.subtype}
-              />
-            </SectionContent>
-          </Section>
+        <Section>
+          <SectionHeader>
+            <StepIndicator>2</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.subtypeHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <SubtypeInput
+              onSubtypeSelected={subtype => setData({ ...data, subtype })}
+              type={data.type}
+              subtype={data.subtype}
+            />
+          </SectionContent>
+        </Section>
 
-          <Section>
-            <SectionHeader>
-              <StepIndicator>3</StepIndicator>
-              <HeaderComponent type="h3">
-                {t("infrastructure.locationHeading")}
-              </HeaderComponent>
-            </SectionHeader>
-            <SectionContent>
-              <LocationInput
-                onLocationChanged={(longitude, latitude) =>
-                  setData({
-                    ...data,
-                    longitude,
-                    latitude,
-                  })
-                }
-                longitude={data.longitude}
-                latitude={data.latitude}
-              />
-            </SectionContent>
-          </Section>
+        <Section>
+          <SectionHeader>
+            <StepIndicator>3</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.locationHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <LocationInput
+              onLocationChanged={(longitude, latitude) =>
+                setData({
+                  ...data,
+                  longitude,
+                  latitude,
+                })
+              }
+              longitude={data.longitude}
+              latitude={data.latitude}
+            />
+          </SectionContent>
+        </Section>
 
-          <Section>
-            <SectionHeader>
-              <StepIndicator>4</StepIndicator>
-              <HeaderComponent type="h3">
-                {t("infrastructure.operationalHeading")}
-              </HeaderComponent>
-            </SectionHeader>
-            <SectionContent>
-              <OperationalInput
-                operational={data.operational}
-                operationalFromYear={data.operationalFromYear}
-                onOperationalSelected={operational =>
-                  setData({ ...data, operational })
-                }
-                onInputChanged={operationalFromYear =>
-                  setData({
-                    ...data,
-                    operationalFromYear: operationalFromYear ?? undefined,
-                  })
-                }
-              />
-            </SectionContent>
-          </Section>
+        <Section>
+          <SectionHeader>
+            <StepIndicator>4</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.operationalHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <OperationalInput
+              operational={data.operational}
+              operationalFromYear={data.operationalFromYear ?? undefined}
+              onOperationalSelected={operational =>
+                setData({ ...data, operational })
+              }
+              onInputChanged={operationalFromYear =>
+                setData({
+                  ...data,
+                  operationalFromYear: operationalFromYear ?? undefined,
+                })
+              }
+            />
+          </SectionContent>
+        </Section>
 
-          <Section>
-            <SectionHeader>
-              <StepIndicator>5</StepIndicator>
-              <HeaderComponent type="h3">
-                {t("infrastructure.capacityHeading")}
-              </HeaderComponent>
-            </SectionHeader>
-            <SectionContent>
-              <CapacityInput
-                capacity={data.capacity}
-                type={data.type}
-                subtype={data.subtype}
-                onCapacityChanged={capacity => setData({ ...data, capacity })}
-              />
-            </SectionContent>
-          </Section>
+        <Section>
+          <SectionHeader>
+            <StepIndicator>5</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.capacityHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <CapacityInput
+              capacity={data.capacity}
+              type={data.type}
+              subtype={data.subtype}
+              onCapacityChanged={capacity => setData({ ...data, capacity })}
+            />
+          </SectionContent>
+        </Section>
 
-          <Section>
-            <SectionHeader>
-              <StepIndicator>6</StepIndicator>
-              <HeaderComponent type="h3">
-                {t("infrastructure.publicHeading")}
-              </HeaderComponent>
-            </SectionHeader>
-            <SectionContent>
-              <PublicInput
-                public={data.public}
-                onPublicChanged={isPublic =>
-                  setData({ ...data, public: isPublic })
-                }
-              />
-            </SectionContent>
-          </Section>
+        <Section>
+          <SectionHeader>
+            <StepIndicator>6</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.publicHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <PublicInput
+              public={data.public}
+              onPublicChanged={isPublic =>
+                setData({ ...data, public: isPublic })
+              }
+            />
+          </SectionContent>
+        </Section>
 
-          <Section>
-            <SectionHeader>
-              <StepIndicator>7</StepIndicator>
-              <HeaderComponent type="h3">
-                {t("infrastructure.websiteHeading")}
-              </HeaderComponent>
-            </SectionHeader>
-            <SectionContent>
-              <WebsiteInput
-                website={data.website}
-                onWebsiteChanged={website => setData({ ...data, website })}
-              />
-            </SectionContent>
-          </Section>
+        <Section>
+          <SectionHeader>
+            <StepIndicator>7</StepIndicator>
+            <HeaderComponent type="h3">
+              {t("infrastructure.websiteHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <WebsiteInput
+              website={data.website ?? undefined}
+              onWebsiteChanged={website => setData({ ...data, website })}
+            />
+          </SectionContent>
+        </Section>
 
-          <ButtonWrapper>
-            <Button
-              variant="cancel"
-              onClick={() => mutate(data as InfrastructureSubmission)}
-            >
-              {t("actions.cancel")}
-            </Button>
-            <Button
-              variant="primary"
-              disabled={Object.values(data).some(val => val === undefined)}
-              onClick={() => mutate(data as InfrastructureSubmission)}
-            >
-              {t("actions.submit")}
-            </Button>
-          </ButtonWrapper>
-
-          {isError && <p>Kasst jobbat: {error + ""}</p>}
-        </>
-      )}
+        <ButtonWrapper>
+          <Button
+            variant="cancel"
+            onClick={() => mutate(data as InfrastructureSubmission)}
+          >
+            {t("actions.cancel")}
+          </Button>
+          <Button
+            variant="primary"
+            disabled={Object.values(data).some(val => val === undefined)}
+            onClick={() => mutate(data as InfrastructureSubmission)}
+          >
+            {t("actions.submit")}
+          </Button>
+        </ButtonWrapper>
+        {isError && (
+          <p>
+            {t("general.error")}: {error as string}
+          </p>
+        )}
+      </>
     </Dialog>
   )
 }

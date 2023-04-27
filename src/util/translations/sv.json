@@ -130,7 +130,8 @@
   "general": {
     "no": "Nej",
     "projectName": "FEIM - Framtidens energiinfrastruktur: Maritimt",
-    "yes": "Ja"
+    "yes": "Ja",
+    "error": "Något gick fel"
   },
   "helpDialog": {
     "contact": {
@@ -171,6 +172,7 @@
   },
   "infrastructure": {
     "name": "Namn",
+    "nameHeading": "Vad heter infrastrukturen?",
     "capacity": "Kapacitet",
     "capacityHeading": "Vilken kapacitet har infrastrukturen?",
     "operational": "I drift",
@@ -202,7 +204,8 @@
 
     "publicLabel": "Ja, den är öppen för allmänheten",
     "submitInfrastructure": "Registrera infrastruktur",
-    "submitInfrastructureDescription": "Registrera befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna."
+    "submitInfrastructureDescription": "Registrera befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna.",
+    "submitInfrastructureSuccess": "Tack för ditt bidrag!"
   },
   "scenario": {
     "scenarios": {

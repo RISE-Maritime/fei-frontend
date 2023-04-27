@@ -130,7 +130,8 @@
   "general": {
     "no": "No",
     "projectName": "FEIM - Future energy infrastructure: Maritime",
-    "yes": "Yes"
+    "yes": "Yes",
+    "error": "Something went wrong"
   },
   "helpDialog": {
     "contact": {
