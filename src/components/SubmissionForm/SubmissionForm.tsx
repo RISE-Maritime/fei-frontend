@@ -1,45 +1,45 @@
-import { faPlus } from "@fortawesome/free-solid-svg-icons"
-import { useMutation } from "@tanstack/react-query"
-import { useContext, useState } from "react"
-import { useTranslation } from "react-i18next"
-import { ActionButton, Button } from "../../common/buttons"
-import { Dialog, Icon } from "../../common/components"
-import CapacityInput from "./CapacityInput"
-import LocationInput from "./LocationInput"
-import OperationalInput from "./OperationalInput"
-import PublicInput from "./PublicInput"
-import SubtypeInput from "./SubtypeInput"
-import TypeInput from "./TypeInput"
-import WebsiteInput from "./WebsiteInput"
-import humps from "humps"
-import HeaderComponent from "../../common/text/Header"
-import styled from "styled-components/macro"
-import { LocationSelectionContext } from "./contexts/LocationSelectionHandler"
-import NameInput from "./NameInput"
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { useMutation } from "@tanstack/react-query";
+import { useContext, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ActionButton, Button } from "../../common/buttons";
+import { Dialog, Icon } from "../../common/components";
+import CapacityInput from "./CapacityInput";
+import LocationInput from "./LocationInput";
+import OperationalInput from "./OperationalInput";
+import PublicInput from "./PublicInput";
+import SubtypeInput from "./SubtypeInput";
+import TypeInput from "./TypeInput";
+import WebsiteInput from "./WebsiteInput";
+import humps from "humps";
+import HeaderComponent from "../../common/text/Header";
+import styled from "styled-components/macro";
+import { LocationSelectionContext } from "./contexts/LocationSelectionHandler";
+import NameInput from "./NameInput";
 
 export type InfrastructureSubmission = {
-  name: string
-  capacity: number
-  latitude: number
-  longitude: number
-  operationalFromYear: number | null
-  website: string | null
-  operational: boolean
-  public: boolean
-  type: "hydrogen" | "electricity"
-  subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel"
-}
+  name: string;
+  capacity: number;
+  latitude: number;
+  longitude: number;
+  operationalFromYear: number | null;
+  website: string | null;
+  operational: boolean;
+  public: boolean;
+  type: "hydrogen" | "electricity";
+  subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel";
+};
 
 const SubmissionForm = () => {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
   const [data, setData] = useState<Partial<InfrastructureSubmission>>({
     operationalFromYear: null,
     website: null,
-  })
+  });
   const { isSelectingLocation, cancelSelection } = useContext(
     LocationSelectionContext
-  )
-  const [open, setOpen] = useState(false)
+  );
+  const [open, setOpen] = useState(false);
 
   const {
     mutate,
@@ -54,27 +54,27 @@ const SubmissionForm = () => {
       headers: {
         "Content-Type": "application/json",
       },
-    }).then(res => {
-      console.log(humps.decamelize(JSON.stringify(data)))
+    }).then((res) => {
+      console.log(humps.decamelize(JSON.stringify(data)));
       if (res.ok) {
-        setData({})
+        setData({});
       } else {
-        return Promise.reject(`${res.status} - ${res.statusText}`)
+        return Promise.reject(`${res.status} - ${res.statusText}`);
       }
-      return res.json()
-    })
-  })
+      return res.json();
+    });
+  });
 
   return (
     <Dialog
       open={open && !isSelectingLocation}
-      onOpenChange={open => {
-        setData({})
-        resetMutation()
+      onOpenChange={(open) => {
+        setData({});
+        resetMutation();
         if (open) {
-          cancelSelection?.()
+          cancelSelection?.();
         }
-        setOpen(open)
+        setOpen(open);
       }}
       trigger={
         <ActionButton icon={<Icon icon={faPlus} />}>
@@ -100,22 +100,7 @@ const SubmissionForm = () => {
           <SectionContent>
             <NameInput
               name={data.name}
-              onNameChanged={name => setData({ ...data, name })}
-            />
-          </SectionContent>
-        </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>1</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.typeHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <TypeInput
-              onTypeSelected={type => setData({ ...data, type })}
-              type={data.type}
+              onNameChanged={(name) => setData({ ...data, name })}
             />
           </SectionContent>
         </Section>
@@ -124,12 +109,27 @@ const SubmissionForm = () => {
           <SectionHeader>
             <StepIndicator>2</StepIndicator>
             <HeaderComponent type="h3">
+              {t("infrastructure.typeHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <TypeInput
+              onTypeSelected={(type) => setData({ ...data, type })}
+              type={data.type}
+            />
+          </SectionContent>
+        </Section>
+
+        <Section>
+          <SectionHeader>
+            <StepIndicator>3</StepIndicator>
+            <HeaderComponent type="h3">
               {t("infrastructure.subtypeHeading")}
             </HeaderComponent>
           </SectionHeader>
           <SectionContent>
             <SubtypeInput
-              onSubtypeSelected={subtype => setData({ ...data, subtype })}
+              onSubtypeSelected={(subtype) => setData({ ...data, subtype })}
               type={data.type}
               subtype={data.subtype}
             />
@@ -138,7 +138,7 @@ const SubmissionForm = () => {
 
         <Section>
           <SectionHeader>
-            <StepIndicator>3</StepIndicator>
+            <StepIndicator>4</StepIndicator>
             <HeaderComponent type="h3">
               {t("infrastructure.locationHeading")}
             </HeaderComponent>
@@ -160,7 +160,7 @@ const SubmissionForm = () => {
 
         <Section>
           <SectionHeader>
-            <StepIndicator>4</StepIndicator>
+            <StepIndicator>5</StepIndicator>
             <HeaderComponent type="h3">
               {t("infrastructure.operationalHeading")}
             </HeaderComponent>
@@ -169,10 +169,10 @@ const SubmissionForm = () => {
             <OperationalInput
               operational={data.operational}
               operationalFromYear={data.operationalFromYear ?? undefined}
-              onOperationalSelected={operational =>
+              onOperationalSelected={(operational) =>
                 setData({ ...data, operational })
               }
-              onInputChanged={operationalFromYear =>
+              onInputChanged={(operationalFromYear) =>
                 setData({
                   ...data,
                   operationalFromYear: operationalFromYear ?? undefined,
@@ -184,7 +184,7 @@ const SubmissionForm = () => {
 
         <Section>
           <SectionHeader>
-            <StepIndicator>5</StepIndicator>
+            <StepIndicator>6</StepIndicator>
             <HeaderComponent type="h3">
               {t("infrastructure.capacityHeading")}
             </HeaderComponent>
@@ -194,24 +194,7 @@ const SubmissionForm = () => {
               capacity={data.capacity}
               type={data.type}
               subtype={data.subtype}
-              onCapacityChanged={capacity => setData({ ...data, capacity })}
-            />
-          </SectionContent>
-        </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>6</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.publicHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <PublicInput
-              public={data.public}
-              onPublicChanged={isPublic =>
-                setData({ ...data, public: isPublic })
-              }
+              onCapacityChanged={(capacity) => setData({ ...data, capacity })}
             />
           </SectionContent>
         </Section>
@@ -220,13 +203,30 @@ const SubmissionForm = () => {
           <SectionHeader>
             <StepIndicator>7</StepIndicator>
             <HeaderComponent type="h3">
+              {t("infrastructure.publicHeading")}
+            </HeaderComponent>
+          </SectionHeader>
+          <SectionContent>
+            <PublicInput
+              public={data.public}
+              onPublicChanged={(isPublic) =>
+                setData({ ...data, public: isPublic })
+              }
+            />
+          </SectionContent>
+        </Section>
+
+        <Section>
+          <SectionHeader>
+            <StepIndicator>8</StepIndicator>
+            <HeaderComponent type="h3">
               {t("infrastructure.websiteHeading")}
             </HeaderComponent>
           </SectionHeader>
           <SectionContent>
             <WebsiteInput
               website={data.website ?? undefined}
-              onWebsiteChanged={website => setData({ ...data, website })}
+              onWebsiteChanged={(website) => setData({ ...data, website })}
             />
           </SectionContent>
         </Section>
@@ -240,7 +240,7 @@ const SubmissionForm = () => {
           </Button>
           <Button
             variant="primary"
-            disabled={Object.values(data).some(val => val === undefined)}
+            disabled={Object.values(data).some((val) => val === undefined)}
             onClick={() => mutate(data as InfrastructureSubmission)}
           >
             {t("actions.submit")}
@@ -253,12 +253,12 @@ const SubmissionForm = () => {
         )}
       </>
     </Dialog>
-  )
-}
+  );
+};
 
 const Section = styled.div`
   margin-top: ${({ theme }) => theme.spacing.md};
-`
+`;
 
 const StepIndicator = styled.div`
   border-radius: 2rem;
@@ -269,22 +269,22 @@ const StepIndicator = styled.div`
   line-height: ${({ theme }) => theme.spacing.lg};
   text-align: center;
   color: ${({ theme }) => theme.colors.white};
-`
+`;
 
 const SectionHeader = styled.div`
   display: flex;
   align-items: center;
-`
+`;
 
 const SectionContent = styled.div`
   margin-top: ${({ theme }) => theme.spacing.default};
   margin-left: ${({ theme }) => theme.spacing.xl};
-`
+`;
 
 const ButtonWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   margin-top: ${({ theme }) => theme.spacing.lg};
-`
+`;
 
-export default SubmissionForm
+export default SubmissionForm;
