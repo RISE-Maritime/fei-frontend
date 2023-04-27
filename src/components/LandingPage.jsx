@@ -10,6 +10,7 @@ import CalculationHandler from "../features/calculation/contexts/CalculationHand
 import { useTranslation } from "react-i18next"
 import CalculationResult from "../features/calculation/Components/CalculationResult"
 import useActiveFunctions from "./Sidemenu/useActiveFunctions"
+import LocationSelectionHandler from "./SubmissionForm/contexts/LocationSelectionHandler"
 
 const LazyMap = React.lazy(() => import("./Map"))
 const LazyMenu = React.lazy(() => import("./Sidemenu"))
@@ -47,19 +48,21 @@ const LandingPage = () => {
   return (
     <MapProvider>
       <CalculationHandler>
-        <Content ref={containerRef}>
-          <Suspense>
-            <LazyMenu parentRef={containerRef} />
-          </Suspense>
-          <Suspense>
-            <LazyMap infrastructure={data} />
-          </Suspense>
-          {isIndexActive(2) && (
-            <ResultContainer>
-              <CalculationResult />
-            </ResultContainer>
-          )}
-        </Content>
+        <LocationSelectionHandler>
+          <Content ref={containerRef}>
+            <Suspense>
+              <LazyMenu parentRef={containerRef} />
+            </Suspense>
+            <Suspense>
+              <LazyMap infrastructure={data} />
+            </Suspense>
+            {isIndexActive(2) && (
+              <ResultContainer>
+                <CalculationResult />
+              </ResultContainer>
+            )}
+          </Content>
+        </LocationSelectionHandler>
       </CalculationHandler>
     </MapProvider>
   )

@@ -1,16 +1,16 @@
-import { useTranslation } from "react-i18next";
-import { Button } from "../../common/buttons";
-import { Input } from "../../common/input";
-import Label from "../../common/input/Label";
+import { useTranslation } from "react-i18next"
+import { Button } from "../../common/buttons"
+import { Input } from "../../common/input"
+import Label from "../../common/input/Label"
 
 type Props = {
-  longitude?: number;
-  latitude?: number;
-  onLocationChanged: (longitude?: number, latitude?: number) => void;
-};
+  longitude?: number
+  latitude?: number
+  onLocationChanged: (longitude?: number, latitude?: number) => void
+}
 
 const LocationInput = (props: Props) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation()
 
   return (
     <div>
@@ -19,7 +19,7 @@ const LocationInput = (props: Props) => {
           <Input
             type="number"
             value={props.longitude ?? ""}
-            onChange={(event) =>
+            onChange={event =>
               props.onLocationChanged(
                 parseFloat(event.target.value) || undefined,
                 props.latitude
@@ -33,7 +33,7 @@ const LocationInput = (props: Props) => {
           <Input
             type="number"
             value={props.latitude ?? ""}
-            onChange={(event) =>
+            onChange={event =>
               props.onLocationChanged(
                 props.longitude,
                 parseFloat(event.target.value) || undefined
@@ -46,7 +46,7 @@ const LocationInput = (props: Props) => {
         <Button variant="primary">Välj i karta</Button>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default LocationInput;
+export default LocationInput
