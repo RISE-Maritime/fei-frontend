@@ -1,6 +1,6 @@
 import { faPlus } from "@fortawesome/free-solid-svg-icons"
 import { useMutation } from "@tanstack/react-query"
-import { useContext, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { ActionButton, Button } from "../../common/buttons"
 import { Dialog, Icon } from "../../common/components"
@@ -16,6 +16,7 @@ import HeaderComponent from "../../common/text/Header"
 import styled from "styled-components/macro"
 import { LocationSelectionContext } from "./contexts/LocationSelectionHandler"
 import NameInput from "./NameInput"
+import Section from "./Section"
 
 export type InfrastructureSubmission = {
   name: string
@@ -41,6 +42,10 @@ const SubmissionForm = () => {
   )
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    console.log(data)
+  }, [data])
+
   const {
     mutate,
     isError,
@@ -55,7 +60,6 @@ const SubmissionForm = () => {
         "Content-Type": "application/json",
       },
     }).then(res => {
-      console.log(humps.decamelize(JSON.stringify(data)))
       if (res.ok) {
         setData({})
       } else {
@@ -90,147 +94,73 @@ const SubmissionForm = () => {
         {status === "success" && (
           <p>{t("infrastructure.submitInfrastructureSuccess")}</p>
         )}
-        <Section>
-          <SectionHeader>
-            <StepIndicator>1</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.nameHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <NameInput
-              name={data.name}
-              onNameChanged={name => setData({ ...data, name })}
-            />
-          </SectionContent>
+        <Section step={1} header={t("infrastructure.nameHeading")}>
+          <NameInput
+            name={data.name}
+            onNameChanged={name => setData({ ...data, name })}
+          />
         </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>1</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.typeHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <TypeInput
-              onTypeSelected={type => setData({ ...data, type })}
-              type={data.type}
-            />
-          </SectionContent>
+        <Section step={2} header={t("infrastructure.typeHeading")}>
+          <TypeInput
+            onTypeSelected={type => setData({ ...data, type })}
+            type={data.type}
+          />
         </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>2</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.subtypeHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <SubtypeInput
-              onSubtypeSelected={subtype => setData({ ...data, subtype })}
-              type={data.type}
-              subtype={data.subtype}
-            />
-          </SectionContent>
+        <Section step={3} header={t("infrastructure.subtypeHeading")}>
+          <SubtypeInput
+            onSubtypeSelected={subtype => setData({ ...data, subtype })}
+            type={data.type}
+            subtype={data.subtype}
+          />
         </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>3</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.locationHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <LocationInput
-              onLocationChanged={(longitude, latitude) =>
-                setData({
-                  ...data,
-                  longitude,
-                  latitude,
-                })
-              }
-              longitude={data.longitude}
-              latitude={data.latitude}
-            />
-          </SectionContent>
+        <Section step={4} header={t("infrastructure.locationHeading")}>
+          <LocationInput
+            onLocationChanged={(longitude, latitude) =>
+              setData({
+                ...data,
+                longitude,
+                latitude,
+              })
+            }
+            longitude={data.longitude}
+            latitude={data.latitude}
+          />
         </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>4</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.operationalHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <OperationalInput
-              operational={data.operational}
-              operationalFromYear={data.operationalFromYear ?? undefined}
-              onOperationalSelected={operational =>
-                setData({ ...data, operational })
-              }
-              onInputChanged={operationalFromYear =>
-                setData({
-                  ...data,
-                  operationalFromYear: operationalFromYear ?? undefined,
-                })
-              }
-            />
-          </SectionContent>
+        <Section step={5} header={t("infrastructure.operationalHeading")}>
+          <OperationalInput
+            operational={data.operational}
+            operationalFromYear={data.operationalFromYear ?? undefined}
+            onOperationalSelected={operational =>
+              setData({ ...data, operational })
+            }
+            onInputChanged={operationalFromYear =>
+              setData({
+                ...data,
+                operationalFromYear: operationalFromYear ?? undefined,
+              })
+            }
+          />
         </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>5</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.capacityHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <CapacityInput
-              capacity={data.capacity}
-              type={data.type}
-              subtype={data.subtype}
-              onCapacityChanged={capacity => setData({ ...data, capacity })}
-            />
-          </SectionContent>
+        <Section step={6} header={t("infrastructure.capacityHeading")}>
+          <CapacityInput
+            capacity={data.capacity}
+            type={data.type}
+            subtype={data.subtype}
+            onCapacityChanged={capacity => setData({ ...data, capacity })}
+          />
         </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>6</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.publicHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <PublicInput
-              public={data.public}
-              onPublicChanged={isPublic =>
-                setData({ ...data, public: isPublic })
-              }
-            />
-          </SectionContent>
+        <Section step={7} header={t("infrastructure.publicHeading")}>
+          <PublicInput
+            public={data.public}
+            onPublicChanged={isPublic => setData({ ...data, public: isPublic })}
+          />
         </Section>
-
-        <Section>
-          <SectionHeader>
-            <StepIndicator>7</StepIndicator>
-            <HeaderComponent type="h3">
-              {t("infrastructure.websiteHeading")}
-            </HeaderComponent>
-          </SectionHeader>
-          <SectionContent>
-            <WebsiteInput
-              website={data.website ?? undefined}
-              onWebsiteChanged={website => setData({ ...data, website })}
-            />
-          </SectionContent>
+        <Section step={8} header={t("infrastructure.websiteHeading")}>
+          <WebsiteInput
+            website={data.website ?? undefined}
+            onWebsiteChanged={website => setData({ ...data, website })}
+          />
         </Section>
-
         <ButtonWrapper>
           <Button
             variant="cancel"
@@ -255,31 +185,6 @@ const SubmissionForm = () => {
     </Dialog>
   )
 }
-
-const Section = styled.div`
-  margin-top: ${({ theme }) => theme.spacing.md};
-`
-
-const StepIndicator = styled.div`
-  border-radius: 2rem;
-  width: ${({ theme }) => theme.spacing.lg};
-  height: ${({ theme }) => theme.spacing.lg};
-  margin-right: ${({ theme }) => theme.spacing.default};
-  background-color: ${({ theme }) => theme.colors.primary};
-  line-height: ${({ theme }) => theme.spacing.lg};
-  text-align: center;
-  color: ${({ theme }) => theme.colors.white};
-`
-
-const SectionHeader = styled.div`
-  display: flex;
-  align-items: center;
-`
-
-const SectionContent = styled.div`
-  margin-top: ${({ theme }) => theme.spacing.default};
-  margin-left: ${({ theme }) => theme.spacing.xl};
-`
 
 const ButtonWrapper = styled.div`
   display: flex;
