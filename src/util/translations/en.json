@@ -172,6 +172,7 @@
   },
   "infrastructure": {
     "name": "Name",
+    "nameHeading": "What is the infrastructure called?",
     "capacity": "Capacity",
     "capacityHeading": "What is the capacity of the infrastructure?",
     "operational": "Operational",

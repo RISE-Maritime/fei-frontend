@@ -1,6 +1,6 @@
 import { faPlus } from "@fortawesome/free-solid-svg-icons"
 import { useMutation } from "@tanstack/react-query"
-import { useContext, useEffect, useState } from "react"
+import { useContext, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { ActionButton, Button } from "../../common/buttons"
 import { Dialog, Icon } from "../../common/components"
@@ -41,10 +41,6 @@ const SubmissionForm = () => {
     LocationSelectionContext
   )
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    console.log(data)
-  }, [data])
 
   const {
     mutate,
