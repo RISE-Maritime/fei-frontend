@@ -2,9 +2,12 @@
   "actions": {
     "add": "Add",
     "clear": "Clear",
+    "delete": "Remove",
     "done": "Done",
     "help": "Help",
     "newRow": "New row",
+    "open": "Open",
+    "save": "Save",
     "start": "Start"
   },
   "calculationInput": {
@@ -34,6 +37,7 @@
     },
     "information": "Information",
     "inputHours": "Enter hours",
+    "openExplanation": "No data saved",
     "propulsion": {
       "age": "Engine age",
       "count": "No. of engines",
@@ -48,6 +52,8 @@
     "routeExplanation1": "In these section you fill in your desired route.",
     "routeExplanation2": "Either you choose to do it independently of the map \"Add in list\" or you draw your desired route on the map by selecting \"Add on map\". Then press \"Done\" to get your result or \"Clear\" to start over.",
     "routeExplanation3": "If you draw your route on the map, you can simply choose to undo a section by clicking on the point you want to delete.",
+    "saveNoName": "Please input a name to save",
+    "saveWarning": "Remember to save to store changes you make",
     "timeAnchoredLabel": "Time anchored",
     "timeAnchoredTooltip": "Total number of hours spent anchored",
     "unitHours": "h",

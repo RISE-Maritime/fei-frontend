@@ -2,9 +2,12 @@
   "actions": {
     "add": "Lägg till",
     "clear": "Rensa",
+    "delete": "Ta bort",
     "done": "Klar",
     "help": "Hjälp",
     "newRow": "Ny rad",
+    "open": "Öppna",
+    "save": "Spara",
     "start": "Starta"
   },
   "calculationInput": {
@@ -34,6 +37,7 @@
     },
     "information": "Information",
     "inputHours": "Fyll i timmar",
+    "openExplanation": "Ingen data sparad",
     "propulsion": {
       "age": "Ålder på motor",
       "count": "Antal motorer",
@@ -48,6 +52,8 @@
     "routeExplanation1": "I dessa fält fyller du i din önskade rutt.",
     "routeExplanation2": "Antingen väljer du att göra det oberoende av kartan \"Lägg till i lista\" eller så ritar du upp din önskade rutt i kartan genom att välja \"Lägg till i karta\". Tryck sedan \"Klar\" för att få fram ditt resultat eller \"Rensa\" för att börja om.",
     "routeExplanation3": "Ritar du upp din rutt i kartan kan du enklet välja att ångra en delsträcka genom att klicka på den punkten som du vill ta bort.",
+    "saveNoName": "Vänligen ange ett namn för att spara",
+    "saveWarning": "Kom ihåg att spara, om du vill lagra ändrad information",
     "timeAnchoredLabel": "Förankrad",
     "timeAnchoredTooltip": "Totalt antal timmar spenderade förankrad",
     "unitHours": "h",

@@ -83,6 +83,20 @@ const useCalculation = () => {
     []
   );
 
+  const overrideVesselInformation = useCallback(
+    (vesselInfo: Partial<CalculationVessel>) => {
+      setVesselInformation(vesselInfo);
+    },
+    []
+  );
+
+  const overrideVoyageLegs = useCallback(
+    (voyageLegs: Array<Partial<VoyageLeg>>) => {
+      setVoyageLegs(voyageLegs);
+    },
+    []
+  );
+
   const onSetEdititingVoyage = useCallback(
     (editing: boolean) => {
       if (editing) setVoyageByMap(editing);
@@ -109,6 +123,8 @@ const useCalculation = () => {
     clearVoyageLegs,
     voyageByMap,
     editAllVoyageLegs,
+    overrideVesselInformation,
+    overrideVoyageLegs,
   };
 };
 
