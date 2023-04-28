@@ -1,14 +1,14 @@
-import React from "react";
-import styled from "styled-components/macro";
-import theme from "../../theme";
+import React from "react"
+import styled from "styled-components/macro"
+import theme from "../../theme"
 
 export type ButtonProps = {
-  variant: keyof typeof theme["buttons"];
-  type?: "submit" | "reset" | "button" | undefined;
-  bold?: boolean;
-  children: React.ReactNode;
-  onClick?: () => void;
-};
+  variant: keyof (typeof theme)["buttons"]
+  type?: "submit" | "reset" | "button" | undefined
+  bold?: boolean
+  children: React.ReactNode
+  onClick?: () => void
+}
 
 const Button = styled.button<ButtonProps>`
   background-color: ${({ theme, variant }) =>
@@ -30,6 +30,10 @@ const Button = styled.button<ButtonProps>`
     background-color: ${({ theme, variant }) =>
       theme.buttons[variant].backgroundColorHover};
   }
-`;
 
-export default Button;
+  &[disabled] {
+    background-color: ${({ theme }) => theme.colors.greyLight};
+  }
+`
+
+export default Button

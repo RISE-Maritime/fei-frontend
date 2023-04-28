@@ -23,20 +23,31 @@ export type InfrastructureSubmission = {
   capacity: number
   latitude: number
   longitude: number
-  operationalFromYear: number | null
-  website: string | null
+  operationalFromYear: number
+  website: string
   operational: boolean
   public: boolean
   type: "hydrogen" | "electricity"
   subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel"
 }
 
+const initialState = {
+  name: undefined,
+  operational: false,
+  public: false,
+  capacity: undefined,
+  latitude: undefined,
+  longitude: undefined,
+  operationalFromYear: undefined,
+  website: "",
+  type: undefined,
+  subtype: undefined,
+}
+
 const SubmissionForm = () => {
   const { t } = useTranslation()
-  const [data, setData] = useState<Partial<InfrastructureSubmission>>({
-    operationalFromYear: null,
-    website: null,
-  })
+  const [data, setData] =
+    useState<Partial<InfrastructureSubmission>>(initialState)
   const { isSelectingLocation, cancelSelection } = useContext(
     LocationSelectionContext
   )
@@ -57,7 +68,7 @@ const SubmissionForm = () => {
       },
     }).then(res => {
       if (res.ok) {
-        setData({})
+        setData(initialState)
       } else {
         return Promise.reject(`${res.status} - ${res.statusText}`)
       }
@@ -69,7 +80,7 @@ const SubmissionForm = () => {
     <Dialog
       open={open && !isSelectingLocation}
       onOpenChange={open => {
-        setData({})
+        setData(initialState)
         resetMutation()
         if (open) {
           cancelSelection?.()
@@ -86,96 +97,102 @@ const SubmissionForm = () => {
         <HeaderComponent type="h2">
           {t("infrastructure.submitInfrastructure")}
         </HeaderComponent>
-        <p>{t("infrastructure.submitInfrastructureDescription")}</p>
         {status === "success" && (
           <p>{t("infrastructure.submitInfrastructureSuccess")}</p>
         )}
-        <Section step={1} header={t("infrastructure.nameHeading")}>
-          <NameInput
-            name={data.name}
-            onNameChanged={name => setData({ ...data, name })}
-          />
-        </Section>
-        <Section step={2} header={t("infrastructure.typeHeading")}>
-          <TypeInput
-            onTypeSelected={type => setData({ ...data, type })}
-            type={data.type}
-          />
-        </Section>
-        <Section step={3} header={t("infrastructure.subtypeHeading")}>
-          <SubtypeInput
-            onSubtypeSelected={subtype => setData({ ...data, subtype })}
-            type={data.type}
-            subtype={data.subtype}
-          />
-        </Section>
-        <Section step={4} header={t("infrastructure.locationHeading")}>
-          <LocationInput
-            onLocationChanged={(longitude, latitude) =>
-              setData({
-                ...data,
-                longitude,
-                latitude,
-              })
-            }
-            longitude={data.longitude}
-            latitude={data.latitude}
-          />
-        </Section>
-        <Section step={5} header={t("infrastructure.operationalHeading")}>
-          <OperationalInput
-            operational={data.operational}
-            operationalFromYear={data.operationalFromYear ?? undefined}
-            onOperationalSelected={operational =>
-              setData({ ...data, operational })
-            }
-            onInputChanged={operationalFromYear =>
-              setData({
-                ...data,
-                operationalFromYear: operationalFromYear ?? undefined,
-              })
-            }
-          />
-        </Section>
-        <Section step={6} header={t("infrastructure.capacityHeading")}>
-          <CapacityInput
-            capacity={data.capacity}
-            type={data.type}
-            subtype={data.subtype}
-            onCapacityChanged={capacity => setData({ ...data, capacity })}
-          />
-        </Section>
-        <Section step={7} header={t("infrastructure.publicHeading")}>
-          <PublicInput
-            public={data.public}
-            onPublicChanged={isPublic => setData({ ...data, public: isPublic })}
-          />
-        </Section>
-        <Section step={8} header={t("infrastructure.websiteHeading")}>
-          <WebsiteInput
-            website={data.website ?? undefined}
-            onWebsiteChanged={website => setData({ ...data, website })}
-          />
-        </Section>
-        <ButtonWrapper>
-          <Button
-            variant="cancel"
-            onClick={() => mutate(data as InfrastructureSubmission)}
-          >
-            {t("actions.cancel")}
-          </Button>
-          <Button
-            variant="primary"
-            disabled={Object.values(data).some(val => val === undefined)}
-            onClick={() => mutate(data as InfrastructureSubmission)}
-          >
-            {t("actions.submit")}
-          </Button>
-        </ButtonWrapper>
-        {isError && (
-          <p>
-            {t("general.error")}: {error as string}
-          </p>
+        {status !== "success" && (
+          <>
+            <p>{t("infrastructure.submitInfrastructureDescription")}</p>
+            <Section step={1} header={t("infrastructure.nameHeading")}>
+              <NameInput
+                name={data.name}
+                onNameChanged={name => setData({ ...data, name })}
+              />
+            </Section>
+            <Section step={2} header={t("infrastructure.typeHeading")}>
+              <TypeInput
+                onTypeSelected={type => setData({ ...data, type })}
+                type={data.type}
+              />
+            </Section>
+            <Section step={3} header={t("infrastructure.subtypeHeading")}>
+              <SubtypeInput
+                onSubtypeSelected={subtype => setData({ ...data, subtype })}
+                type={data.type}
+                subtype={data.subtype}
+              />
+            </Section>
+            <Section step={4} header={t("infrastructure.locationHeading")}>
+              <LocationInput
+                onLocationChanged={(longitude, latitude) =>
+                  setData({
+                    ...data,
+                    longitude,
+                    latitude,
+                  })
+                }
+                longitude={data.longitude}
+                latitude={data.latitude}
+              />
+            </Section>
+            <Section step={5} header={t("infrastructure.operationalHeading")}>
+              <OperationalInput
+                operational={data.operational}
+                operationalFromYear={data.operationalFromYear ?? undefined}
+                onOperationalSelected={operational =>
+                  setData({ ...data, operational })
+                }
+                onInputChanged={operationalFromYear =>
+                  setData({
+                    ...data,
+                    operationalFromYear: operationalFromYear ?? undefined,
+                  })
+                }
+              />
+            </Section>
+            <Section step={6} header={t("infrastructure.capacityHeading")}>
+              <CapacityInput
+                capacity={data.capacity}
+                type={data.type}
+                subtype={data.subtype}
+                onCapacityChanged={capacity => setData({ ...data, capacity })}
+              />
+            </Section>
+            <Section step={7} header={t("infrastructure.publicHeading")}>
+              <PublicInput
+                public={data.public}
+                onPublicChanged={isPublic =>
+                  setData({ ...data, public: isPublic })
+                }
+              />
+            </Section>
+            <Section step={8} header={t("infrastructure.websiteHeading")}>
+              <WebsiteInput
+                website={data.website ?? undefined}
+                onWebsiteChanged={website => setData({ ...data, website })}
+              />
+            </Section>
+            <ButtonWrapper>
+              <Button
+                variant="cancel"
+                onClick={() => mutate(data as InfrastructureSubmission)}
+              >
+                {t("actions.cancel")}
+              </Button>
+              <Button
+                variant="primary"
+                disabled={Object.values(data).some(val => val === undefined)}
+                onClick={() => mutate(data as InfrastructureSubmission)}
+              >
+                {t("actions.submit")}
+              </Button>
+            </ButtonWrapper>
+            {isError && (
+              <p>
+                {t("general.error")}: {error as string}
+              </p>
+            )}
+          </>
         )}
       </>
     </Dialog>
