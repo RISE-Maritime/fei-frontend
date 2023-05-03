@@ -4,9 +4,12 @@
     "submit": "Skicka",
     "clear": "Rensa",
     "cancel": "Avbryt",
+    "delete": "Ta bort",
     "done": "Klar",
     "help": "Hjälp",
     "newRow": "Ny rad",
+    "open": "Öppna",
+    "save": "Spara",
     "start": "Starta"
   },
   "calculationInput": {
@@ -36,6 +39,7 @@
     },
     "information": "Information",
     "inputHours": "Fyll i timmar",
+    "openExplanation": "Ingen data sparad",
     "propulsion": {
       "age": "Ålder på motor",
       "count": "Antal motorer",
@@ -50,6 +54,8 @@
     "routeExplanation1": "I dessa fält fyller du i din önskade rutt.",
     "routeExplanation2": "Antingen väljer du att göra det oberoende av kartan \"Lägg till i lista\" eller så ritar du upp din önskade rutt i kartan genom att välja \"Lägg till i karta\". Tryck sedan \"Klar\" för att få fram ditt resultat eller \"Rensa\" för att börja om.",
     "routeExplanation3": "Ritar du upp din rutt i kartan kan du enklet välja att ångra en delsträcka genom att klicka på den punkten som du vill ta bort.",
+    "saveNoName": "Vänligen ange ett namn för att spara",
+    "saveWarning": "Kom ihåg att spara, om du vill lagra ändrad information",
     "timeAnchoredLabel": "Förankrad",
     "timeAnchoredTooltip": "Totalt antal timmar spenderade förankrad",
     "unitHours": "h",
@@ -91,7 +97,8 @@
     "voyage": {
       "draft": "Djupg.",
       "length": "Avstånd",
-      "speed": "Hast."
+      "speed": "Hast.",
+      "editAll": "Redigera alla"
     }
   },
   "calculationResult": {
@@ -180,7 +187,7 @@
     "publicHeading": "Är infrastrukturen öppen för allmänheten?",
     "operationalHeading": "Är det en befintlig eller kommande installation?",
     "operationalFrom": "I drift från",
-    "operationalFromYear": "Varit i drift sedan år",
+    "operationalFromYear": "I drift från år",
     "plannedOperationalFromYear": "Planeras tas i drift från år",
     "operationalInstallation": "Befintlig installation",
     "plannedInstallation": "Kommande installation",
@@ -193,7 +200,7 @@
     "subtype": "Subtyp",
     "subtypeHeading": "Välj typ av infrastuktur",
     "subtypeHelpDescription": "Vänligen, välj kategori ovan för att se alternativen.",
-    "website": "Skriv in URL",
+    "website": "Websida",
     "websiteHeading": "Hemsida för mer information",
     "hydrogenCapacityPerDay": "kgH2/dygn",
     "capacityTooltipHydrogen": "Maximal vätgaskpacitet per dygn",
@@ -201,8 +208,8 @@
     "capacityTooltipElectricity": "Installerad effekt",
     "capacityTooltipElectricityVessel": "Total bunkerkapacitet",
     "publicLabel": "Ja, den är öppen för allmänheten",
-    "submitInfrastructure": "Registrera infrastruktur",
-    "submitInfrastructureDescription": "Registrera befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna.",
+    "submitInfrastructure": "Lämna in infrastruktur",
+    "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna.",
     "submitInfrastructureSuccess": "Tack för ditt bidrag!"
   },
   "scenario": {
@@ -214,6 +221,12 @@
   },
   "search": {
     "filter": "Filtrera",
+    "filterOnOperational": "Filtrera på driftstatus",
+    "in10years": "Kommer vara i drift inom 10 år",
+    "in1years": "Kommer vara i drift inom 1 år",
+    "in25years": "Kommer vara i drift inom 25 år",
+    "in5years": "Kommer vara i drift inom 5 år",
+    "now": "I drift nu",
     "results_one": "{{count}} träff",
     "results_other": "{{count}} träffar"
   },

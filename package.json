@@ -46,7 +46,7 @@
     "nanoid": "^4.0.1",
     "ra-data-json-server": "^4.2.6",
     "react": "^18.2.0",
-    "react-admin": "^4.2.6",
+    "react-admin": "4.2.6",
     "react-dom": "^18.2.0",
     "react-i18next": "^12.1.4",
     "react-map-gl": "^7.0.18",

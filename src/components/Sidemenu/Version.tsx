@@ -3,15 +3,17 @@ import styled from "styled-components";
 export default function Version() {
   return (
     <Container>
-      <Text>FEIM v0.2.7</Text>
+      <Text>FEIM v0.3.0</Text>
     </Container>
   );
 }
 
 const Container = styled.div`
+  padding: ${({ theme }) => theme.spacing.sm};
   position: absolute;
-  left: 0.2em;
-  bottom: 0.2em;
+  right: 0.3em;
+  bottom: 1.3em;
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 const Text = styled.p`

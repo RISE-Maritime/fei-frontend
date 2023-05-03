@@ -18,12 +18,13 @@ const CalculationInput = () => {
     onSetVoyageInformation,
     vesselInformation,
     voyageLegs,
-    voyageData,
-    onSetVoyageData,
     editingVoyage,
     onSetEdititingVoyage,
     clearVoyageLegs,
     voyageByMap,
+    editAllVoyageLegs,
+    overrideVesselInformation,
+    overrideVoyageLegs,
   } = useContext(CalculationContext);
 
   return (
@@ -39,18 +40,19 @@ const CalculationInput = () => {
           enabled={isIndexActive(2)}
           data={vesselInformation}
           updateData={onSetVesselInformation}
+          overrideVesselInformation={overrideVesselInformation}
         />
         <Voyage
+          overrideVoyageLegs={overrideVoyageLegs}
           voyageLegs={voyageLegs}
           addVoyageLeg={onAddVoyageLeg}
           removeVoyageLeg={onRemoveVoyageLeg}
           setVoyageInformation={onSetVoyageInformation}
-          setVoyageSummary={onSetVoyageData}
-          voyageSummary={voyageData}
           editingVoyage={editingVoyage}
           setEditingVoyage={onSetEdititingVoyage}
           clearVoyageLegs={clearVoyageLegs}
           voyageByMap={voyageByMap}
+          onEditAll={editAllVoyageLegs}
         />
       </Tabs>
     </Container>

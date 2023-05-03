@@ -1,27 +1,31 @@
-import React from "react"
-import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons"
-import { useTranslation } from "react-i18next"
-import styled from "styled-components/macro"
-import { Dialog, Icon } from "../../common/components"
-import RiseLogo from "../../common/RiseLogo/RiseLogo"
-import Tabs from "../../common/components/Tabs"
-import { Grid } from "../../common/containers"
-import Button from "../../common/buttons/Button"
-import { DialogClose } from "@radix-ui/react-dialog"
-import HeaderComponent from "../../common/text/Header"
+import React from "react";
+import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
+import { useTranslation } from "react-i18next";
+import styled from "styled-components/macro";
+import { Dialog, Icon } from "../../common/components";
+import RiseLogo from "../../common/RiseLogo/RiseLogo";
+import Tabs from "../../common/components/Tabs";
+import { Grid } from "../../common/containers";
+import Button from "../../common/buttons/Button";
+import { DialogClose } from "@radix-ui/react-dialog";
+import HeaderComponent from "../../common/text/Header";
+import IconButton from "../../common/buttons/IconButton";
+import { faCircleInfo, faInfoCircle } from "@fortawesome/free-solid-svg-icons";
 
-type Props = {}
+type Props = {};
 
-const HelpDialog: React.FC<Props> = props => {
-  const { t } = useTranslation()
+const HelpDialog: React.FC<Props> = (props) => {
+  const { t } = useTranslation();
 
-  const closedHelpDialogBefore = localStorage.getItem("help") != null
+  const closedHelpDialogBefore = localStorage.getItem("help") != null;
 
   return (
     <Dialog
       defaultOpen={!closedHelpDialogBefore}
       trigger={
-        <Icon label={t("actions.help")} size="lg" icon={faQuestionCircle} />
+        <IconButton variant="actionInverted" icon={faCircleInfo}>
+          Information
+        </IconButton>
       }
       logo={<RiseLogo color="black" size="xl" />}
       onOpenChange={() => localStorage.setItem("help", "y")}
@@ -136,40 +140,40 @@ const HelpDialog: React.FC<Props> = props => {
         </TabContentContainer>
       </Tabs>
     </Dialog>
-  )
-}
+  );
+};
 
 const StyledButton = styled(Button)`
   margin-top: ${({ theme }) => theme.spacing.default};
-`
+`;
 
 const TabContentContainer = styled.div`
   margin-top: ${({ theme }) => theme.spacing.md};
   line-height: ${({ theme }) => theme.text.primary.lineHeight};
-`
+`;
 
 const ContactBox = styled.div`
   padding: ${({ theme }) => theme.spacing.md};
   background: ${({ theme }) => theme.colors.complementary};
   color: ${({ theme }) => theme.colors.white};
-`
+`;
 
 const ContactName = styled(HeaderComponent)`
   color: ${({ theme }) => theme.colors.white};
-`
+`;
 
 const ContactTitle = styled.p`
   margin-top: ${({ theme }) => theme.spacing.xxs};
   margin-bottom: 0;
   font-weight: ${({ theme }) => theme.typography.fontWeightBold};
-`
+`;
 
 const ContactInformation = styled.ul`
   list-style: none;
   margin-top: ${({ theme }) => theme.spacing.md};
   margin-bottom: 0;
   padding-left: 0;
-`
+`;
 
 const ContactInformationItem = styled.li`
   display: flex;
@@ -177,11 +181,11 @@ const ContactInformationItem = styled.li`
   &:not(:first-child) {
     margin-top: ${({ theme }) => theme.spacing.xxs};
   }
-`
+`;
 
 const ContactInformationItemLabel = styled.span`
   flex: 0 1 5rem;
   font-weight: ${({ theme }) => theme.typography.fontWeightBold};
-`
+`;
 
-export default HelpDialog
+export default HelpDialog;

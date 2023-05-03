@@ -8,6 +8,8 @@ type Props = {
   side?: "bottom" | "top" | "left" | "right";
   align?: "end" | "start" | "center";
   modal?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 const Popover: React.FC<Props> = ({
@@ -16,9 +18,11 @@ const Popover: React.FC<Props> = ({
   side,
   align,
   modal,
+  open,
+  onOpenChange,
 }) => {
   return (
-    <PopoverRoot modal={modal}>
+    <PopoverRoot modal={modal} open={open} onOpenChange={onOpenChange}>
       <div>
         <PopoverTrigger asChild>{trigger}</PopoverTrigger>
         <PopoverAnchor>

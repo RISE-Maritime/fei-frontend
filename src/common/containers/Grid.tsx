@@ -6,7 +6,7 @@ import theme from "../../theme";
 type BaseProps = {
   columnsTemplate?: Property.GridTemplateColumns;
   rowsTemplate?: Property.GridTemplateRows;
-  gap?: keyof typeof theme["spacing"];
+  gap?: keyof (typeof theme)["spacing"];
 };
 
 type Props = BaseProps & {

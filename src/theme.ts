@@ -49,6 +49,7 @@ const palette = {
   greyLight: "#c8c8c8",
   greyDark: "#555",
   borderGrey: "#c8c8c8",
+  orange: "#ff7000",
 };
 
 const typography = {
@@ -93,6 +94,7 @@ const theme: DefaultTheme = {
     complementary: palette.complementary,
     error: palette.error,
     errorDark: palette.errorDark,
+    warning: palette.orange,
     black: palette.black,
     white: palette.white,
     navbarBg: palette.black,
@@ -210,13 +212,28 @@ const theme: DefaultTheme = {
     action: {
       border: `1px solid ${palette.borderGrey}`,
       boxShadow: "none",
-      backgroundColor: palette.white,
+      backgroundColor: "transparent",
       backgroundColorHover: palette.greyLightest,
       color: palette.black,
       text: {
         ...buttonText,
         color: palette.black,
         colorContrast: palette.white,
+        fontFamily: typography.fontPrimary,
+        fontSize: typography.fontSizeXs,
+      },
+    },
+    /* TODO: Better way? */
+    actionInverted: {
+      border: `1px solid ${palette.borderGrey}`,
+      boxShadow: "none",
+      backgroundColor: "transparent",
+      backgroundColorHover: palette.greyDark,
+      color: palette.white,
+      text: {
+        ...buttonText,
+        color: palette.white,
+        colorContrast: palette.black,
         fontFamily: typography.fontPrimary,
         fontSize: typography.fontSizeXs,
       },
