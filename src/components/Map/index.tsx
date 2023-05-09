@@ -17,6 +17,7 @@ import VOYAGER from "./voyager.json";
 
 import maplibregl from "maplibre-gl"; // ! is important here
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
+
 import InfrastructurePin from "./InfrastructurePin";
 import { useRecoilValue } from "recoil";
 import { infrastructureState } from "../../recoil/atoms";
@@ -31,6 +32,8 @@ import distance from "@turf/distance";
 import { useHeatmapLayer } from "../../features/scenario/hooks/map";
 import HexTooltip from "../../features/scenario/components/HexTooltip";
 import { Entry } from "../../features/scenario/hooks/useScenarioData";
+import { LocationSelectionContext } from "../SubmissionForm/contexts/LocationSelectionHandler";
+import MapLocationSelection from "../SubmissionForm/MapLocationSelection";
 
 type VoyagePoint = {
   key: string;
@@ -70,6 +73,9 @@ export default function Map() {
     editingVoyage,
     voyageByMap,
   } = useContext(CalculationContext);
+
+  const { onSelectCoordinates, cancelSelection, isSelectingLocation } =
+    useContext(LocationSelectionContext);
 
   const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
 
@@ -126,12 +132,14 @@ export default function Map() {
             ))
         : [],
     [
+      isIndexActive,
       infrastructure,
       isAnyFilterActive,
       isFilterActive,
+      operational,
+      filterOperational,
       selectedInstallation?.id,
       selectInstallation,
-      isIndexActive,
     ]
   );
 
@@ -165,7 +173,7 @@ export default function Map() {
     [voyagePoints, onReplaceVoyageLegs]
   );
 
-  const addVoyagePoint = useCallback(
+  const onMapClick = useCallback(
     (e: MapLayerMouseEvent) => {
       if (editingVoyage) {
         const { lng, lat } = e.lngLat;
@@ -183,8 +191,19 @@ export default function Map() {
           { lng, lat, key: `(${lat},${lng})` },
         ]);
       }
+
+      if (isSelectingLocation) {
+        const { lng, lat } = e.lngLat;
+        onSelectCoordinates?.(lat, lng);
+      }
     },
-    [voyagePoints, editingVoyage, onAddVoyageLeg]
+    [
+      voyagePoints,
+      editingVoyage,
+      onAddVoyageLeg,
+      isSelectingLocation,
+      onSelectCoordinates,
+    ]
   );
 
   const voyageMarkers = useMemo(
@@ -257,11 +276,11 @@ export default function Map() {
     });
   }, [voyagePoints, onSetVoyageInformation, voyageLegs]);
 
-  const crossHairCursor = editingVoyage && voyageByMap;
+  const crossHairCursor = (editingVoyage && voyageByMap) || isSelectingLocation;
   return (
     <>
       <MapGL
-        cursor={crossHairCursor ? "crosshair" : undefined}
+        cursor={crossHairCursor ? "crosshair" : "auto"}
         id="map"
         mapLib={maplibregl}
         mapStyle={VOYAGER as any}
@@ -271,7 +290,7 @@ export default function Map() {
           zoom: 10,
           pitch: 0,
         }}
-        onClick={addVoyagePoint}
+        onClick={onMapClick}
         onMouseMove={(e) =>
           setMouseCoordinates({
             lat: e.lngLat.lat,
@@ -295,6 +314,7 @@ export default function Map() {
         {isIndexActive(2) && voyageLines}
         {isIndexActive(2) && voyagePoints.length > 1 && popups}
       </MapGL>
+      {isSelectingLocation && isIndexActive(0) && <MapLocationSelection />}
       {editingVoyage && isIndexActive(2) && <VoyageMapEdit />}
     </>
   );

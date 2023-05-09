@@ -1,12 +1,12 @@
-import React from "react";
-import styled from "styled-components/macro";
-import Button from "./Button";
+import React from "react"
+import styled from "styled-components/macro"
+import Button from "./Button"
 
 type Props = {
-  type?: "submit" | "reset" | "button" | undefined;
-  children: string;
-  icon: React.ReactNode;
-};
+  type?: "submit" | "reset" | "button" | undefined
+  children: string
+  icon: React.ReactNode
+}
 
 /* 
   TODO: Make sure the html is valid for buttons with icons.
@@ -22,8 +22,8 @@ const ActionButton: React.FC<Props> = React.forwardRef<
       {icon}
       {children}
     </StyledButton>
-  );
-});
+  )
+})
 
 const StyledButton = styled(Button)`
   display: flex;
@@ -35,6 +35,6 @@ const StyledButton = styled(Button)`
     background-color: ${({ theme }) => theme.colors.greyLightest};
     color: ${({ theme }) => theme.colors.greyDark};
   }
-`;
+`
 
-export default ActionButton;
+export default ActionButton

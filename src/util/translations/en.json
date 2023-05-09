@@ -1,7 +1,9 @@
 {
   "actions": {
     "add": "Add",
+    "submit": "Submit",
     "clear": "Clear",
+    "cancel": "Cancel",
     "delete": "Remove",
     "done": "Done",
     "help": "Help",
@@ -135,7 +137,8 @@
   "general": {
     "no": "No",
     "projectName": "FEIM - Future energy infrastructure: Maritime",
-    "yes": "Yes"
+    "yes": "Yes",
+    "error": "Something went wrong"
   },
   "helpDialog": {
     "contact": {
@@ -175,19 +178,38 @@
     }
   },
   "infrastructure": {
-    "capacity": "Capacity",
-    "latitude": "Latitude",
-    "longitude": "Longitude",
     "name": "Name",
+    "nameHeading": "What is the infrastructure called?",
+    "capacity": "Capacity",
+    "capacityHeading": "What is the capacity of the infrastructure?",
     "operational": "Operational",
+    "public": "Public",
+    "publicHeading": "Is the infrastructure open to the public?",
+    "operationalHeading": "Is it an existing or upcoming installation?",
     "operationalFrom": "Operational from",
     "operationalFromYear": "Operational from year",
-    "public": "Public",
-    "submitInfrastructure": "Submit Infrastructure",
-    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators.",
-    "subtype": "Subtype",
+    "plannedOperationalFromYear": "Planned to be operational from year",
+    "operationalInstallation": "Existing installation",
+    "plannedInstallation": "Planned installation",
+    "locationHeading": "Place the infrastructure",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "addOnMap": "Add on map",
     "type": "Type",
-    "website": "Website"
+    "typeHeading": "Which category does the infrastructure belong to?",
+    "subtype": "Subtype",
+    "subtypeHeading": "Select the type of infrastructure",
+    "subtypeHelpDescription": "Please, select category above to see options.",
+    "website": "Website",
+    "websiteHeading": "Website for more information",
+    "hydrogenCapacityPerDay": "kgH2/day",
+    "capacityTooltipHydrogen": "Maximal hydrogen capacity per day",
+    "capacityTooltipHydrogenVessel": "Total battery capacity",
+    "capacityTooltipElectricity": "Installed power",
+    "capacityTooltipElectricityVessel": "Total bunker capacity",
+    "publicLabel": "Yes, it is open to the public",
+    "submitInfrastructure": "Submit infrastructure",
+    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."
   },
   "scenario": {
     "scenarios": {
@@ -215,6 +237,7 @@
     "scenario": "Scenario analysis"
   },
   "typesubtype": {
+    "vessel": "Vessel",
     "charging": "Charging",
     "chargingelectricity": "Charging station",
     "compressed": "Compressed",

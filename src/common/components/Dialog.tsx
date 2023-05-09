@@ -64,7 +64,6 @@ const DialogContent = styled(RadixDialog.Content)`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  min-width: 70vw;
   max-width: 80vw;
   max-height: 85vh;
   padding: ${({ theme }) => theme.spacing.lg};

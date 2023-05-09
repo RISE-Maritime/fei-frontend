@@ -6,7 +6,10 @@ import { useSetRecoilState } from "recoil";
 import { infrastructureState } from "../recoil/atoms";
 import { MapProvider } from "react-map-gl";
 import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
-
+import { useTranslation } from "react-i18next";
+import CalculationResult from "../features/calculation/Components/CalculationResult";
+import useActiveFunctions from "./Sidemenu/useActiveFunctions";
+import LocationSelectionHandler from "./SubmissionForm/contexts/LocationSelectionHandler";
 import { useTranslation } from "react-i18next";
 import CalculationResult from "../features/calculation/Components/CalculationResult";
 import useActiveFunctions from "./Sidemenu/useActiveFunctions";
@@ -43,28 +46,30 @@ const LandingPage = () => {
   }, [data, setInfrastructure]);
 
   if (isError) {
-    return <h1>Error: {JSON.stringify(error)}</h1>
+    return <h1>Error: {JSON.stringify(error)}</h1>;
   }
 
   return (
     <MapProvider>
       <CalculationHandler>
-        <CalculationNameHandler>
-          <Content ref={containerRef}>
-            <Suspense>
-              <LazyMenu parentRef={containerRef} />
-            </Suspense>
-            <Suspense>
-              <LazyMap infrastructure={data} />
-            </Suspense>
-            {isIndexActive(2) && (
-              <ResultContainer>
-                <CalculationResult />
-              </ResultContainer>
-            )}
-          </Content>
-          <Version />
-        </CalculationNameHandler>
+        <LocationSelectionHandler>
+          <CalculationNameHandler>
+            <Content ref={containerRef}>
+              <Suspense>
+                <LazyMenu parentRef={containerRef} />
+              </Suspense>
+              <Suspense>
+                <LazyMap infrastructure={data} />
+              </Suspense>
+              {isIndexActive(2) && (
+                <ResultContainer>
+                  <CalculationResult />
+                </ResultContainer>
+              )}
+            </Content>
+            <Version />
+          </CalculationNameHandler>
+        </LocationSelectionHandler>
       </CalculationHandler>
     </MapProvider>
   );
