@@ -6,13 +6,10 @@ import { useSetRecoilState } from "recoil";
 import { infrastructureState } from "../recoil/atoms";
 import { MapProvider } from "react-map-gl";
 import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
-import { useTranslation } from "react-i18next";
 import CalculationResult from "../features/calculation/Components/CalculationResult";
 import useActiveFunctions from "./Sidemenu/useActiveFunctions";
 import LocationSelectionHandler from "./SubmissionForm/contexts/LocationSelectionHandler";
 import { useTranslation } from "react-i18next";
-import CalculationResult from "../features/calculation/Components/CalculationResult";
-import useActiveFunctions from "./Sidemenu/useActiveFunctions";
 import Version from "./Sidemenu/Version";
 import CalculationNameHandler from "../features/calculation/contexts/CalculationNameHandler";
 
