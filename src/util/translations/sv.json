@@ -207,7 +207,8 @@
     "capacityTooltipHydrogenVessel": "Total batterikapacitet",
     "capacityTooltipElectricity": "Installerad effekt",
     "capacityTooltipElectricityVessel": "Total bunkerkapacitet",
-    "publicLabel": "Ja, den är öppen för allmänheten",
+    "isPublicLabel": "Ja",
+    "isNotPublicLabel": "Nej",
     "submitInfrastructure": "Lämna in infrastruktur",
     "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna.",
     "submitInfrastructureSuccess": "Tack för ditt bidrag!"

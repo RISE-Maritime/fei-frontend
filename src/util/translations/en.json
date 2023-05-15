@@ -207,7 +207,8 @@
     "capacityTooltipHydrogenVessel": "Total battery capacity",
     "capacityTooltipElectricity": "Installed power",
     "capacityTooltipElectricityVessel": "Total bunker capacity",
-    "publicLabel": "Yes, it is open to the public",
+    "isPublicLabel": "Yes",
+    "isNotPublicLabel": "No",
     "submitInfrastructure": "Submit infrastructure",
     "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."
   },
