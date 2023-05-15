@@ -28,7 +28,7 @@ export type InfrastructureSubmission = {
   operational: boolean;
   public: boolean;
   type: "hydrogen" | "electricity";
-  subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel";
+  subtype: "compressed" | "liquid" | "land current" | "charging" | "vessel";
 };
 
 const initialState = {

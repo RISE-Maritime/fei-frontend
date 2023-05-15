@@ -14,7 +14,7 @@ const SubtypeInput = (props: Props) => {
   const typeItems = {
     electricity: [
       { key: "vessel", label: t("typesubtype.vessel") },
-      { key: "land_current", label: t("typesubtype.landcurrentelectricity") },
+      { key: "land current", label: t("typesubtype.landcurrentelectricity") },
       { key: "charging", label: t("typesubtype.chargingelectricity") },
     ],
     hydrogen: [
