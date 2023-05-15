@@ -3,6 +3,7 @@ import {
   faPlug as electricityLandCurrent,
   faAtom as pressurizedHydrogen,
   faDroplet as liquidHydrogen,
+  faShip as vessel,
   faBell as iconUnknown,
 } from "@fortawesome/free-solid-svg-icons";
 import styled from "styled-components/macro";
@@ -41,6 +42,9 @@ export default function InfrastructureIcon({ type, subtype, selected }) {
         color="white"
       />
     );
+
+  if (subtype === "vessel")
+    return <StyledIcon selected={selected} icon={vessel} color="white" />;
 
   return <StyledIcon selected={selected} icon={iconUnknown} />;
 }
