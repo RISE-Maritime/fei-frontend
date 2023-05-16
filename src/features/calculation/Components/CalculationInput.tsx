@@ -60,7 +60,7 @@ const CalculationInput = () => {
 };
 
 const Container = styled.div`
-  padding-top: ${({ theme }) => theme.spacing.sm};
+  padding-top: ${({ theme }) => theme.spacing.default};
 `;
 
 export default memo(CalculationInput);
