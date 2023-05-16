@@ -85,7 +85,7 @@ const DialogContent = styled(RadixDialog.Content)`
   left: 0;
   bottom: 0;
   overflow-y: auto;
-  width: 350px;
+  width: 420px;
   background-color: ${({ theme }) => theme.colors.white};
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
   z-index: ${({ theme }) => theme.zIndex.drawer};

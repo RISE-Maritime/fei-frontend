@@ -79,10 +79,11 @@ const Content = styled.main`
 const ResultContainer = styled.div`
   position: absolute;
   top: 10px;
-  left: 360px;
+  left: 420px;
   width: 300px;
   background-color: ${({ theme }) => theme.colors.white};
   padding: ${({ theme }) => theme.spacing.sm};
+  margin-left: ${({ theme }) => theme.spacing.sm};
 `;
 
 export default LandingPage;
