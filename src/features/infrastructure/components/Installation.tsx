@@ -9,6 +9,7 @@ import {
   IconDefinition,
   faPlug,
   faChargingStation,
+  faShip,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faCalendarCheck,
@@ -25,6 +26,7 @@ const ICONS = {
   compressed: faAtom,
   "land current": faPlug,
   charging: faChargingStation,
+  vessel: faShip,
 };
 
 type Value = {
