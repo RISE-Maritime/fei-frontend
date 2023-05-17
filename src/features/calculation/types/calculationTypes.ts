@@ -37,6 +37,8 @@ export interface CalculationVessel {
     | "service-other"
     | "miscellaneous-other";
   size: number;
+  average_fuel_consumption_lpnm: number;
+  propulsion_power_kw: number;
 }
 
 export interface VoyageData {

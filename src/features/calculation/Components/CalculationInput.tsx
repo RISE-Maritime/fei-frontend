@@ -6,6 +6,7 @@ import Tabs from "../../../common/components/Tabs";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components/macro";
 import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions";
+import CalculationParameters from "./CalculationParameters";
 
 const CalculationInput = () => {
   const { t } = useTranslation();
@@ -34,6 +35,7 @@ const CalculationInput = () => {
         headers={[
           t("calculationInput.information"),
           t("calculationInput.route"),
+          "Beräkningsparametrar",
         ]}
       >
         <Vessel
@@ -54,6 +56,7 @@ const CalculationInput = () => {
           voyageByMap={voyageByMap}
           onEditAll={editAllVoyageLegs}
         />
+        <CalculationParameters />
       </Tabs>
     </Container>
   );

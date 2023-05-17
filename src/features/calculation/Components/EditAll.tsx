@@ -115,7 +115,6 @@ export const TableIcon = styled(Icon)`
 `;
 
 const EditAllButton = styled(Button)`
-  grid-column: span 3;
   padding: 8px 4px;
   font-size: 0.8rem;
 `;

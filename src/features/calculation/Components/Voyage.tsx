@@ -13,6 +13,7 @@ import { getFromLocalStorage } from "../utils/calculationLocalStorage";
 import { CalculationNameContext } from "../contexts/CalculationNameHandler";
 
 interface Props {
+  simple?: boolean;
   setVoyageInformation: (index: number, leg: Partial<VoyageLeg>) => void;
   onEditAll: (leg: Partial<VoyageLeg>) => void;
   addVoyageLeg: () => void;
@@ -26,6 +27,7 @@ interface Props {
 }
 
 const Voyage: React.FC<Props> = ({
+  simple,
   voyageLegs: voyageInformation = [],
   setVoyageInformation,
   addVoyageLeg,
@@ -88,16 +90,20 @@ const Voyage: React.FC<Props> = ({
         />
       )}
       {voyageInformation.length > 0 && (
-        <VoyageGrid columnsTemplate="1fr 1fr 1fr 30px">
+        <VoyageGrid columnsTemplate={simple ? "1fr 30px" : "1fr 1fr 1fr 30px"}>
           <Cell>
             <CellLabel>{t("calculationInput.voyage.length")}</CellLabel>
           </Cell>
-          <Cell>
-            <CellLabel>{t("calculationInput.voyage.draft")}</CellLabel>
-          </Cell>
-          <Cell>
-            <CellLabel>{t("calculationInput.voyage.speed")}</CellLabel>
-          </Cell>
+          {!simple && (
+            <Cell>
+              <CellLabel>{t("calculationInput.voyage.draft")}</CellLabel>
+            </Cell>
+          )}
+          {!simple && (
+            <Cell>
+              <CellLabel>{t("calculationInput.voyage.speed")}</CellLabel>
+            </Cell>
+          )}
           <span></span>
           {voyageInformation.map((voyage, i) => (
             <React.Fragment key={i}>
@@ -114,34 +120,38 @@ const Voyage: React.FC<Props> = ({
                 value={voyage.length ?? ""}
                 unit="nm"
               />
-              <VoyageInput
-                type="number"
-                onChange={(e) =>
-                  setVoyageInformation(i, {
-                    ...voyage,
-                    depth: Math.min(
-                      Number.parseFloat(e.target.value ?? "0") ?? 0,
-                      25
-                    ),
-                  })
-                }
-                value={voyage.depth ?? ""}
-                unit="m"
-              />
-              <VoyageInput
-                type="number"
-                onChange={(e) =>
-                  setVoyageInformation(i, {
-                    ...voyage,
-                    speed: Math.min(
-                      Number.parseFloat(e.target.value ?? "0") ?? 0,
-                      50
-                    ),
-                  })
-                }
-                value={voyage.speed ?? ""}
-                unit="kn"
-              />
+              {!simple && (
+                <VoyageInput
+                  type="number"
+                  onChange={(e) =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      depth: Math.min(
+                        Number.parseFloat(e.target.value ?? "0") ?? 0,
+                        25
+                      ),
+                    })
+                  }
+                  value={voyage.depth ?? ""}
+                  unit="m"
+                />
+              )}
+              {!simple && (
+                <VoyageInput
+                  type="number"
+                  onChange={(e) =>
+                    setVoyageInformation(i, {
+                      ...voyage,
+                      speed: Math.min(
+                        Number.parseFloat(e.target.value ?? "0") ?? 0,
+                        50
+                      ),
+                    })
+                  }
+                  value={voyage.speed ?? ""}
+                  unit="kn"
+                />
+              )}
 
               {!voyageByMap && (
                 <TableIcon icon={faClose} onClick={() => removeVoyageLeg(i)} />
@@ -155,6 +165,9 @@ const Voyage: React.FC<Props> = ({
       )}
       {voyageInformation.length > 0 && !editingVoyage && (
         <Flex align="center" gap="default" justify="space-between">
+          <IconButton icon={faClose} variant="cancel" onClick={clearVoyageLegs}>
+            {t("actions.clear")}
+          </IconButton>
           {!voyageByMap && (
             <IconButton
               icon={faPlus}
@@ -173,9 +186,6 @@ const Voyage: React.FC<Props> = ({
               {t("actions.add")}
             </IconButton>
           )}
-          <IconButton icon={faClose} variant="cancel" onClick={clearVoyageLegs}>
-            {t("actions.clear")}
-          </IconButton>
         </Flex>
       )}
     </>
