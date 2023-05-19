@@ -1,25 +1,16 @@
 import { useEffect } from "react";
 import { useWebSocket } from "react-use-websocket/dist/lib/use-websocket";
 import { getWsBaseUrl } from "../../../util/proxy";
-import { CalculationVessel, VoyageLeg } from "../types/calculationTypes";
-
-const DEFAULT_REFERENCE_VALUES = {
-  reference_fuel_cell_volume_m3: 0.73 * 0.9 * 2.2,
-  reference_fuel_cell_weight_kg: 1070,
-  reference_fuel_cell_power_kw: 185,
-  reference_fuel_cell_efficiency_pct: 45,
-  reference_battery_pack_volume_m3: 2.241 * 0.865 * 0.738,
-  reference_battery_pack_weight_kg: 1628,
-  reference_battery_pack_capacity_kwh: 124,
-  reference_battery_pack_depth_of_discharge_pct: 80,
-  reference_hydrogen_gas_tank_volume_m3: 1.033,
-  reference_hydrogen_gas_tank_capacity_kg: 18.4,
-  reference_hydrogen_gas_tank_weight_kg: 272,
-};
+import {
+  CalculationVessel,
+  ReferenceValues,
+  VoyageLeg,
+} from "../types/calculationTypes";
 
 const useCetoWebsocket = (
   vesselInformation: Partial<CalculationVessel>,
   voyage: Array<Partial<VoyageLeg>>,
+  referenceValues?: Partial<ReferenceValues>,
   simple?: boolean
 ) => {
   const { sendMessage, lastMessage } = useWebSocket(
@@ -58,7 +49,7 @@ const useCetoWebsocket = (
             (acc, curr) => (curr.length ?? 0) + acc,
             0
           ),
-          reference_values: DEFAULT_REFERENCE_VALUES,
+          reference_values: referenceValues,
         }
       : {
           function: "suggest_alternative_energy_systems",
@@ -76,7 +67,7 @@ const useCetoWebsocket = (
               .filter((leg) => (leg.speed ?? 4) >= 5)
               .map((leg) => [leg.length, leg.speed, leg.depth]),
           },
-          reference_values: DEFAULT_REFERENCE_VALUES,
+          reference_values: referenceValues,
         };
     sendMessage(JSON.stringify(json));
   }, [
@@ -86,6 +77,7 @@ const useCetoWebsocket = (
     simple,
     simpleDone,
     fullCalculationDone,
+    referenceValues,
   ]);
 
   return {
