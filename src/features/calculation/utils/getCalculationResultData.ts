@@ -1,15 +1,15 @@
-import { TFunction } from "i18next"
+import { TFunction } from "i18next";
 
 export type Output = Array<{
-  header: string | null
+  header: string | null;
   values: Array<{
-    label: string
-    value: number
-    unit?: string
-    decimals?: number
-    tooltip?: string
-  }>
-}>
+    label: string;
+    value: number;
+    unit?: string;
+    decimals?: number;
+    tooltip?: string;
+  }>;
+}>;
 
 export const getGasHydrogenResult = (
   lastWsMessage: any,
@@ -45,32 +45,29 @@ export const getGasHydrogenResult = (
     {
       header: t("calculationResult.electricalEngines"),
       values: [
+        // {
+        //   label: t("calculationResult.engineCount"),
+        //   value:
+        //     lastWsMessage[0].details?.electrical_engines?.number_of_engines,
+        //   unit: "",
+        //   decimals: 0,
+        // },
         {
-          label: t("calculationResult.engineCount"),
-          value:
-            lastWsMessage[0].details?.electrical_engines?.number_of_engines,
-          unit: "",
-          decimals: 0,
-        },
-        {
-          label: t("calculationResult.powerPerEngine"),
-          value:
-            lastWsMessage[0].details?.electrical_engines?.power_per_engine_kW,
+          label: t("calculationResult.power"),
+          value: lastWsMessage[0].details?.electrical_engines?.power_kw,
           unit: "kW",
           decimals: 0,
           tooltip: t("calculationResult.tooltips.powerPerEngine"),
         },
         {
-          label: t("calculationResult.volumePerEngine"),
-          value:
-            lastWsMessage[0].details?.electrical_engines?.volume_per_engine_m3,
+          label: t("calculationResult.volume"),
+          value: lastWsMessage[0].details?.electrical_engines?.volume_m3,
           unit: "m³",
           decimals: 1,
         },
         {
-          label: t("calculationResult.weightPerEngine"),
-          value:
-            lastWsMessage[0].details?.electrical_engines?.weight_per_engine_kg,
+          label: t("calculationResult.weight"),
+          value: lastWsMessage[0].details?.electrical_engines?.weight_kg,
           unit: "kg",
           decimals: 0,
         },
@@ -81,7 +78,7 @@ export const getGasHydrogenResult = (
       values: [
         {
           label: t("calculationResult.power"),
-          value: lastWsMessage[0].details?.fuel_cell_system?.power_kW,
+          value: lastWsMessage[0].details?.fuel_cell_system?.power_kw,
           unit: "kW",
           decimals: 0,
           tooltip: t("calculationResult.tooltips.power"),
@@ -137,10 +134,10 @@ export const getGasHydrogenResult = (
         },
       ],
     },
-  ]
+  ];
 
-  return outputGasHydrogen
-}
+  return outputGasHydrogen;
+};
 
 export const getBatteryResult = (
   lastWsMessage: any,
@@ -176,32 +173,29 @@ export const getBatteryResult = (
     {
       header: t("calculationResult.electricalEngines"),
       values: [
+        // {
+        //   label: t("calculationResult.engineCount"),
+        //   value:
+        //     lastWsMessage[1].details?.electrical_engines?.number_of_engines,
+        //   decimals: 0,
+        //   unit: "st",
+        // },
         {
-          label: t("calculationResult.engineCount"),
-          value:
-            lastWsMessage[1].details?.electrical_engines?.number_of_engines,
-          decimals: 0,
-          unit: "st",
-        },
-        {
-          label: t("calculationResult.powerPerEngine"),
-          value:
-            lastWsMessage[1].details?.electrical_engines?.power_per_engine_kW,
+          label: t("calculationResult.power"),
+          value: lastWsMessage[1].details?.electrical_engines?.power_kw,
           decimals: 0,
           unit: "kW",
           tooltip: t("calculationResult.tooltips.powerPerEngine"),
         },
         {
-          label: t("calculationResult.volumePerEngine"),
-          value:
-            lastWsMessage[1].details?.electrical_engines?.volume_per_engine_m3,
+          label: t("calculationResult.volume"),
+          value: lastWsMessage[1].details?.electrical_engines?.volume_m3,
           decimals: 1,
           unit: "m³",
         },
         {
-          label: t("calculationResult.weightPerEngine"),
-          value:
-            lastWsMessage[1].details?.electrical_engines?.weight_per_engine_kg,
+          label: t("calculationResult.weight"),
+          value: lastWsMessage[1].details?.electrical_engines?.weight_kg,
           decimals: 0,
           unit: "kg",
         },
@@ -212,26 +206,26 @@ export const getBatteryResult = (
       values: [
         {
           label: t("calculationResult.capacity"),
-          value: lastWsMessage[1].details?.battery_system?.capacity_kWh,
+          value: lastWsMessage[1].details?.battery_packs?.capacity_kwh,
           decimals: 0,
           unit: "kWh",
           tooltip: t("calculationResult.tooltips.capacityElectricity"),
         },
         {
           label: t("calculationResult.volume"),
-          value: lastWsMessage[1].details?.battery_system?.volume_m3,
+          value: lastWsMessage[1].details?.battery_packs?.volume_m3,
           decimals: 1,
           unit: "m³",
         },
         {
           label: t("calculationResult.weight"),
-          value: lastWsMessage[1].details?.battery_system?.weight_kg,
+          value: lastWsMessage[1].details?.battery_packs?.weight_kg,
           decimals: 0,
           unit: "kg",
         },
       ],
     },
-  ]
+  ];
 
-  return outputBattery
-}
+  return outputBattery;
+};

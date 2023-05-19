@@ -1,4 +1,4 @@
-import React, { memo, useState } from "react";
+import React, { memo, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components/macro";
 import Button from "../../../common/buttons/Button";
@@ -6,13 +6,12 @@ import { Explanation } from "../../../common/text";
 import Header from "../../../common/text/Header";
 import CalculationInput from "./CalculationInput";
 import SimpleCalculationInput from "./SimpleCalculationInput";
+import { CalculationContext } from "../contexts/CalculationHandler";
 
 const SelectCalculationType = () => {
   const { t } = useTranslation();
 
-  const [inputType, setInputType] = useState<"calculate" | "enter" | null>(
-    null
-  );
+  const { inputType, setInputType } = useContext(CalculationContext);
 
   if (inputType === "calculate") {
     return <CalculationInput />;

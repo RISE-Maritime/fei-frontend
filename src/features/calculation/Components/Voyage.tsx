@@ -108,6 +108,7 @@ const Voyage: React.FC<Props> = ({
           {voyageInformation.map((voyage, i) => (
             <React.Fragment key={i}>
               <VoyageInput
+                autoFocus
                 className="input-first"
                 disabled={voyageByMap}
                 type="number"
@@ -160,7 +161,7 @@ const Voyage: React.FC<Props> = ({
               {voyageByMap && <span></span>}
             </React.Fragment>
           ))}
-          <EditAll onSave={onEditAll} voyageByMap={voyageByMap} />
+          {!simple && <EditAll onSave={onEditAll} voyageByMap={voyageByMap} />}
         </VoyageGrid>
       )}
       {voyageInformation.length > 0 && !editingVoyage && (

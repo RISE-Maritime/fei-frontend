@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
-import { CalculationVessel, VoyageLeg } from "../types/calculationTypes";
+import {
+  CalculationVessel,
+  ReferenceValues,
+  VoyageLeg,
+} from "../types/calculationTypes";
 
-const useCalculation = () => {
+const useCalculation = (
+  defaultReferenceValues: ReferenceValues,
+  referenceValuesLoading: boolean
+) => {
   const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);
   const [vesselInformation, setVesselInformation] = useState<
     Partial<CalculationVessel>
@@ -10,6 +17,16 @@ const useCalculation = () => {
   });
   const [editingVoyage, setEdititingVoyage] = useState(false);
   const [voyageByMap, setVoyageByMap] = useState(false);
+  const [inputType, setInputType] = useState<"calculate" | "enter" | null>(
+    null
+  );
+  const [referenceValues, setReferenceValues] = useState<ReferenceValues>();
+
+  useEffect(() => {
+    if (!referenceValuesLoading) {
+      setReferenceValues(defaultReferenceValues);
+    }
+  }, [referenceValuesLoading, defaultReferenceValues]);
 
   const editAllVoyageLegs = (leg: Partial<VoyageLeg>) => {
     setVoyageLegs((prev) =>
@@ -125,6 +142,9 @@ const useCalculation = () => {
     editAllVoyageLegs,
     overrideVesselInformation,
     overrideVoyageLegs,
+    inputType,
+    setInputType,
+    referenceValues,
   };
 };
 

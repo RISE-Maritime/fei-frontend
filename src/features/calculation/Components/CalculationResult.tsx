@@ -16,17 +16,21 @@ import { faQuestionCircle } from "@fortawesome/free-regular-svg-icons";
 interface Props {}
 
 const CalculationResult: React.FC<Props> = () => {
-  const { lastMessage } = useContext(CalculationContext);
+  const { lastMessage, validMessage } = useContext(CalculationContext);
   const { isIndexActive } = useActiveFunctions();
   const { t } = useTranslation();
 
+  if (!validMessage) return null;
+
   if (lastMessage != null && lastMessage.errors != null) {
     return (
-      <div>
-        {lastMessage.errors.map((error: string, i: number) => (
-          <span key={i}>{error}</span>
-        ))}
-      </div>
+      <ResultContainer>
+        <div>
+          {lastMessage.errors.map((error: string, i: number) => (
+            <span key={i}>{error}</span>
+          ))}
+        </div>
+      </ResultContainer>
     );
   }
 
@@ -37,56 +41,68 @@ const CalculationResult: React.FC<Props> = () => {
   const outputBattery = getBatteryResult(lastMessage, t);
 
   return (
-    <CalculationContainer column>
-      <StyledHeader type="h2">{t("sidemenu.calculation")}</StyledHeader>
-      <Tabs
-        initialTab={0}
-        headers={[
-          t("calculationResult.hydrogen"),
-          t("calculationResult.electricity"),
-        ]}
-      >
-        <Flex column>
-          {outputGasHydrogen.map((output) => (
-            <SectionContainer key={output.header} column>
-              <Header type="h3">{output.header}</Header>
-              {output.values.map(
-                ({ label, value, decimals, unit, tooltip }) => (
-                  <InfoDisplay
-                    key={label}
-                    label={label}
-                    value={value}
-                    decimals={decimals}
-                    unit={unit}
-                    tooltip={tooltip}
-                  />
-                )
-              )}
-            </SectionContainer>
-          ))}
-        </Flex>
-        <Flex column>
-          {outputBattery.map((output) => (
-            <SectionContainer column>
-              <Header type="h3">{output.header}</Header>
-              {output.values.map(
-                ({ label, value, decimals, unit, tooltip }) => (
-                  <InfoDisplay
-                    label={label}
-                    value={value}
-                    decimals={decimals}
-                    unit={unit}
-                    tooltip={tooltip}
-                  />
-                )
-              )}
-            </SectionContainer>
-          ))}
-        </Flex>
-      </Tabs>
-    </CalculationContainer>
+    <ResultContainer>
+      <CalculationContainer column>
+        <StyledHeader type="h2">{t("sidemenu.calculation")}</StyledHeader>
+        <Tabs
+          initialTab={0}
+          headers={[
+            t("calculationResult.hydrogen"),
+            t("calculationResult.electricity"),
+          ]}
+        >
+          <Flex column>
+            {outputGasHydrogen.map((output) => (
+              <SectionContainer key={output.header} column>
+                <Header type="h3">{output.header}</Header>
+                {output.values.map(
+                  ({ label, value, decimals, unit, tooltip }) => (
+                    <InfoDisplay
+                      key={label}
+                      label={label}
+                      value={value}
+                      decimals={decimals}
+                      unit={unit}
+                      tooltip={tooltip}
+                    />
+                  )
+                )}
+              </SectionContainer>
+            ))}
+          </Flex>
+          <Flex column>
+            {outputBattery.map((output) => (
+              <SectionContainer column>
+                <Header type="h3">{output.header}</Header>
+                {output.values.map(
+                  ({ label, value, decimals, unit, tooltip }) => (
+                    <InfoDisplay
+                      label={label}
+                      value={value}
+                      decimals={decimals}
+                      unit={unit}
+                      tooltip={tooltip}
+                    />
+                  )
+                )}
+              </SectionContainer>
+            ))}
+          </Flex>
+        </Tabs>
+      </CalculationContainer>
+    </ResultContainer>
   );
 };
+
+const ResultContainer = styled.div`
+  position: absolute;
+  top: 10px;
+  left: 420px;
+  width: 300px;
+  background-color: ${({ theme }) => theme.colors.white};
+  padding: ${({ theme }) => theme.spacing.sm};
+  margin-left: ${({ theme }) => theme.spacing.sm};
+`;
 
 const CalculationContainer = styled(Flex)`
   padding: ${({ theme }) => theme.spacing.sm};
@@ -131,7 +147,7 @@ const InfoDisplay: React.FC<{
     fValue = 0.01;
     small = true;
   } else {
-    fValue = value.toFixed(decimals);
+    fValue = value?.toFixed(decimals);
     small = false;
   }
   return (
