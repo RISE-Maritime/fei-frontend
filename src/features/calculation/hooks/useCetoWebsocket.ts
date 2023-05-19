@@ -6,6 +6,7 @@ import {
   ReferenceValues,
   VoyageLeg,
 } from "../types/calculationTypes";
+import inputComplete from "../utils/inputComplete";
 
 const useCetoWebsocket = (
   vesselInformation: Partial<CalculationVessel>,
@@ -17,26 +18,15 @@ const useCetoWebsocket = (
     `${getWsBaseUrl()}/api/ceto_ws`
   );
 
-  const simpleDone =
-    simple &&
-    vesselInformation.average_fuel_consumption_lpnm != null &&
-    vesselInformation.propulsion_engine_fuel_type != null &&
-    vesselInformation.propulsion_power_kw &&
-    voyage.length > 0 &&
-    voyage.every((leg) => leg.length != null);
-  const fullCalculationDone =
-    !simple &&
-    !!vesselInformation.beam &&
-    !!vesselInformation.design_draft &&
-    !!vesselInformation.design_speed &&
-    voyage.length > 0 &&
-    voyage.every(
-      (leg) => leg.depth != null && leg.length != null && leg.speed != null
-    );
+  const { simpleDone, fullCalculationDone } = inputComplete(
+    !!simple,
+    vesselInformation,
+    voyage
+  );
 
   useEffect(() => {
     if (!simpleDone && !fullCalculationDone) return;
-    // TODO: Don't ask all the time?... check if we have a completely filled in form
+
     const json = simple
       ? {
           function: "suggest_alternative_energy_systems_simple",

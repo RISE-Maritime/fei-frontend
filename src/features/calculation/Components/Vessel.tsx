@@ -18,12 +18,16 @@ import { getFromLocalStorage } from "../utils/calculationLocalStorage";
 import { CalculationNameContext } from "../contexts/CalculationNameHandler";
 import { Icon } from "../../../common/components";
 import { faExclamationCircle } from "@fortawesome/free-solid-svg-icons";
+import { Button } from "../../../common/buttons";
+import inputComplete from "../utils/inputComplete";
 
 interface Props {
   data: Partial<CalculationVessel>;
   enabled: boolean;
   updateData: (key: keyof CalculationVessel, value: any) => void;
   overrideVesselInformation: (vesselInfo: Partial<CalculationVessel>) => void;
+  setActiveTab: (tabIndex: number) => void;
+  onCancel: () => void;
 }
 
 const Vessel: React.FC<Props> = ({
@@ -31,6 +35,8 @@ const Vessel: React.FC<Props> = ({
   updateData,
   enabled,
   overrideVesselInformation,
+  setActiveTab,
+  onCancel,
 }) => {
   const { t } = useTranslation();
 
@@ -119,6 +125,8 @@ const Vessel: React.FC<Props> = ({
       setSavedVesselName("");
     }
   };
+
+  const { fullCalculationDone } = inputComplete(false, data);
 
   return (
     <div>
@@ -295,6 +303,18 @@ const Vessel: React.FC<Props> = ({
           />
         </Label>
       </StyledGrid>
+      <Flex align="center" justify="space-between">
+        <Button variant="cancel" onClick={onCancel}>
+          {t("actions.cancel")}
+        </Button>
+        <Button
+          disabled={!fullCalculationDone}
+          variant="primary"
+          onClick={() => setActiveTab(1)}
+        >
+          {t("calculationInput.nextTab")}
+        </Button>
+      </Flex>
     </div>
   );
 };

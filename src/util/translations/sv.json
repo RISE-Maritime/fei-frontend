@@ -1,16 +1,16 @@
 {
   "actions": {
     "add": "Lägg till",
-    "submit": "Skicka",
-    "clear": "Rensa",
     "cancel": "Avbryt",
+    "clear": "Rensa",
     "delete": "Ta bort",
     "done": "Klar",
     "help": "Hjälp",
     "newRow": "Ny rad",
     "open": "Öppna",
     "save": "Spara",
-    "start": "Starta"
+    "start": "Starta",
+    "submit": "Skicka"
   },
   "calculationInput": {
     "addInList": "Lägg till i lista",
@@ -39,6 +39,7 @@
     },
     "information": "Information",
     "inputHours": "Fyll i timmar",
+    "nextTab": "Redigera rutt",
     "openExplanation": "Ingen data sparad",
     "propulsion": {
       "age": "Ålder på motor",
@@ -96,9 +97,9 @@
     },
     "voyage": {
       "draft": "Djupg.",
+      "editAll": "Redigera alla",
       "length": "Avstånd",
-      "speed": "Hast.",
-      "editAll": "Redigera alla"
+      "speed": "Hast."
     }
   },
   "calculationResult": {
@@ -135,10 +136,10 @@
     "weightPerEngine": "Vikt per motor"
   },
   "general": {
+    "error": "Något gick fel",
     "no": "Nej",
     "projectName": "FEIM - Framtidens energiinfrastruktur: Maritimt",
-    "yes": "Ja",
-    "error": "Något gick fel"
+    "yes": "Ja"
   },
   "helpDialog": {
     "contact": {
@@ -178,39 +179,39 @@
     }
   },
   "infrastructure": {
-    "name": "Namn",
-    "nameHeading": "Vad heter infrastrukturen?",
+    "addOnMap": "Lägg till i karta",
     "capacity": "Kapacitet",
     "capacityHeading": "Vilken kapacitet har infrastrukturen?",
-    "operational": "I drift",
-    "public": "Publik",
-    "publicHeading": "Är infrastrukturen öppen för allmänheten?",
-    "operationalHeading": "Är det en befintlig eller kommande installation?",
-    "operationalFrom": "I drift från",
-    "operationalFromYear": "I drift från år",
-    "plannedOperationalFromYear": "Planeras tas i drift från år",
-    "operationalInstallation": "Befintlig installation",
-    "plannedInstallation": "Kommande installation",
-    "locationHeading": "Placera ut infrastruktur",
-    "latitude": "Latitud",
-    "longitude": "Longitud",
-    "addOnMap": "Lägg till i karta",
-    "type": "Typ",
-    "typeHeading": "Till vilken kategori tillhör infrastukturen?",
-    "subtype": "Subtyp",
-    "subtypeHeading": "Välj typ av infrastuktur",
-    "subtypeHelpDescription": "Vänligen, välj kategori ovan för att se alternativen.",
-    "website": "Websida",
-    "websiteHeading": "Hemsida för mer information",
-    "hydrogenCapacityPerDay": "kgH2/dygn",
-    "capacityTooltipHydrogen": "Maximal vätgaskpacitet per dygn",
-    "capacityTooltipHydrogenVessel": "Total batterikapacitet",
     "capacityTooltipElectricity": "Installerad effekt",
     "capacityTooltipElectricityVessel": "Total bunkerkapacitet",
+    "capacityTooltipHydrogen": "Maximal vätgaskpacitet per dygn",
+    "capacityTooltipHydrogenVessel": "Total batterikapacitet",
+    "hydrogenCapacityPerDay": "kgH2/dygn",
+    "latitude": "Latitud",
+    "locationHeading": "Placera ut infrastruktur",
+    "longitude": "Longitud",
+    "name": "Namn",
+    "nameHeading": "Vad heter infrastrukturen?",
+    "operational": "I drift",
+    "operationalFrom": "I drift från",
+    "operationalFromYear": "I drift från år",
+    "operationalHeading": "Är det en befintlig eller kommande installation?",
+    "operationalInstallation": "Befintlig installation",
+    "plannedInstallation": "Kommande installation",
+    "plannedOperationalFromYear": "Planeras tas i drift från år",
+    "public": "Publik",
+    "publicHeading": "Är infrastrukturen öppen för allmänheten?",
     "publicLabel": "Ja, den är öppen för allmänheten",
     "submitInfrastructure": "Lämna in infrastruktur",
     "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna.",
-    "submitInfrastructureSuccess": "Tack för ditt bidrag!"
+    "submitInfrastructureSuccess": "Tack för ditt bidrag!",
+    "subtype": "Subtyp",
+    "subtypeHeading": "Välj typ av infrastuktur",
+    "subtypeHelpDescription": "Vänligen, välj kategori ovan för att se alternativen.",
+    "type": "Typ",
+    "typeHeading": "Till vilken kategori tillhör infrastukturen?",
+    "website": "Websida",
+    "websiteHeading": "Hemsida för mer information"
   },
   "scenario": {
     "scenarios": {
@@ -236,7 +237,6 @@
     "scenario": "Scenarioanalys"
   },
   "typesubtype": {
-    "vessel": "Fartyg",
     "charging": "Laddstation",
     "chargingelectricity": "Laddstation",
     "compressed": "Komprimerat",
@@ -246,6 +246,7 @@
     "landcurrent": "Landström",
     "landcurrentelectricity": "Landström",
     "liquid": "Flytande",
-    "liquidhydrogen": "Flytande vätgas"
+    "liquidhydrogen": "Flytande vätgas",
+    "vessel": "Fartyg"
   }
 }

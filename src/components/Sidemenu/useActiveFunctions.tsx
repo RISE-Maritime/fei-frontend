@@ -39,9 +39,29 @@ const useActiveFunctions = () => {
     [activeFunctionIndexes, setSearchParams, isIndexActive]
   );
 
+  const setIndexActive = useCallback(
+    (i: number) => {
+      if (isIndexActive(i)) return;
+
+      const newActive = [
+        i.toString(),
+        ...activeFunctionIndexes.map((num) => num.toString()),
+      ];
+      setSearchParams((prev) => {
+        prev.delete("active");
+        return [
+          ...prev.entries(),
+          ...newActive.map((active): [string, string] => ["active", active]),
+        ];
+      });
+    },
+    [activeFunctionIndexes, isIndexActive, setSearchParams]
+  );
+
   return {
     isIndexActive,
     toggleIndexActive,
+    setIndexActive,
   };
 };
 

@@ -3,14 +3,28 @@ import styled from "styled-components";
 import * as RadixTabs from "@radix-ui/react-tabs";
 
 type Props = {
-  initialTab: number;
+  initialTab?: number;
   headers: string[];
   children: React.ReactNode[];
+  activeTab?: number;
+  setActiveTab?: (tabIndex: number) => void;
 };
 
-const Tabs: React.FC<Props> = ({ children, headers, initialTab }) => {
+const Tabs: React.FC<Props> = ({
+  children,
+  headers,
+  initialTab,
+  activeTab,
+  setActiveTab,
+}) => {
   return (
-    <TabsRoot defaultValue={initialTab.toString()}>
+    <TabsRoot
+      defaultValue={initialTab?.toString()}
+      value={activeTab?.toString()}
+      onValueChange={
+        setActiveTab ? (tab) => setActiveTab(parseInt(tab)) : undefined
+      }
+    >
       <TabsList>
         {headers.map((h, i) => (
           <TabsTrigger key={`${h}-${i}`} value={i.toString()}>

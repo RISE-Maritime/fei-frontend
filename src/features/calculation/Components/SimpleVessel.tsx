@@ -1,21 +1,31 @@
 import React from "react";
 import { ENGINE_FUEL_TYPES } from "../model/vesselInformation";
 import { CalculationVessel } from "../types/calculationTypes";
-import { Grid } from "../../../common/containers";
+import { Flex, Grid } from "../../../common/containers";
 import Label from "../../../common/input/Label";
 import { useTranslation } from "react-i18next";
 import { Input, Select } from "../../../common/input";
 import styled from "styled-components/macro";
 import { Header } from "../../../common/text";
+import { Button } from "../../../common/buttons";
+import inputComplete from "../utils/inputComplete";
 
 interface Props {
   data: Partial<CalculationVessel>;
   enabled: boolean;
   updateData: (key: keyof CalculationVessel, value: any) => void;
   overrideVesselInformation: (vesselInfo: Partial<CalculationVessel>) => void;
+  setActiveTab: (tabIndex: number) => void;
+  onCancel: () => void;
 }
 
-const SimpleVessel: React.FC<Props> = ({ data, updateData, enabled }) => {
+const SimpleVessel: React.FC<Props> = ({
+  data,
+  updateData,
+  enabled,
+  setActiveTab,
+  onCancel,
+}) => {
   const { t } = useTranslation();
 
   const engineFuelTypeTranslations = new Map([
@@ -24,6 +34,8 @@ const SimpleVessel: React.FC<Props> = ({ data, updateData, enabled }) => {
     ["MeOH", t("calculationInput.engineFuelTypes.MeOH")],
     ["LNG", t("calculationInput.engineFuelTypes.LNG")],
   ]);
+
+  const { simpleDone } = inputComplete(true, data);
 
   return (
     <div>
@@ -67,6 +79,18 @@ const SimpleVessel: React.FC<Props> = ({ data, updateData, enabled }) => {
           />
         </Label>
       </StyledGrid>
+      <Flex align="center" justify="space-between">
+        <Button variant="cancel" onClick={onCancel}>
+          {t("actions.cancel")}
+        </Button>
+        <Button
+          variant="primary"
+          onClick={() => setActiveTab(1)}
+          disabled={!simpleDone}
+        >
+          {t("calculationInput.nextTab")}
+        </Button>
+      </Flex>
     </div>
   );
 };

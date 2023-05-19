@@ -1,4 +1,4 @@
-import React, { memo, useContext } from "react";
+import React, { memo, useContext, useState } from "react";
 import Voyage from "./Voyage";
 import SimpleVessel from "./SimpleVessel";
 import { CalculationContext } from "../contexts/CalculationHandler";
@@ -11,6 +11,7 @@ import CalculationParameters from "./CalculationParameters";
 const SimpleCalculationInput = () => {
   const { t } = useTranslation();
   const { isIndexActive } = useActiveFunctions();
+  const [activeTab, setActiveTab] = useState(0);
 
   const {
     onAddVoyageLeg,
@@ -26,12 +27,14 @@ const SimpleCalculationInput = () => {
     editAllVoyageLegs,
     overrideVesselInformation,
     overrideVoyageLegs,
+    setInputType,
   } = useContext(CalculationContext);
 
   return (
     <Container>
       <Tabs
-        initialTab={0}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
         headers={[
           t("calculationInput.information"),
           t("calculationInput.route"),
@@ -43,6 +46,8 @@ const SimpleCalculationInput = () => {
           data={vesselInformation}
           updateData={onSetVesselInformation}
           overrideVesselInformation={overrideVesselInformation}
+          setActiveTab={setActiveTab}
+          onCancel={() => setInputType(null)}
         />
         <Voyage
           simple
