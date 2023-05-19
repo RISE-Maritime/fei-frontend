@@ -4,11 +4,13 @@ import {
   ReferenceValues,
   VoyageLeg,
 } from "../types/calculationTypes";
+import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions";
 
 const useCalculation = (
   defaultReferenceValues: ReferenceValues,
   referenceValuesLoading: boolean
 ) => {
+  const { isIndexActive, toggleIndexActive } = useActiveFunctions();
   const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);
   const [vesselInformation, setVesselInformation] = useState<
     Partial<CalculationVessel>
@@ -22,6 +24,11 @@ const useCalculation = (
   );
   const [referenceValues, setReferenceValues] =
     useState<Partial<ReferenceValues>>();
+
+  useEffect(() => {
+    if (inputType != null) toggleIndexActive(2);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inputType]);
 
   useEffect(() => {
     if (!referenceValuesLoading && !referenceValues) {
@@ -54,8 +61,16 @@ const useCalculation = (
           prev[prev.length - 1]?.speed ?? vesselInformation.design_speed;
         return [...prev, { length, depth: defaultDepth, speed: defaultSpeed }];
       });
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    [vesselInformation]
+    [
+      isIndexActive,
+      toggleIndexActive,
+      vesselInformation.design_draft,
+      vesselInformation.design_speed,
+    ]
   );
 
   useEffect(() => {
@@ -71,17 +86,26 @@ const useCalculation = (
         localRouteLegs[index] = { ...localRouteLegs[index], ...updated };
         return localRouteLegs;
       });
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    []
+    [isIndexActive, toggleIndexActive]
   );
 
-  const onRemoveVoyageLeg = useCallback((index: number) => {
-    setVoyageLegs((prev) => {
-      const localRouteLegs = [...prev];
-      localRouteLegs.splice(index, 1);
-      return localRouteLegs;
-    });
-  }, []);
+  const onRemoveVoyageLeg = useCallback(
+    (index: number) => {
+      setVoyageLegs((prev) => {
+        const localRouteLegs = [...prev];
+        localRouteLegs.splice(index, 1);
+        return localRouteLegs;
+      });
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
+    },
+    [isIndexActive, toggleIndexActive]
+  );
 
   const onReplaceVoyageLegs = useCallback(
     (
@@ -96,44 +120,62 @@ const useCalculation = (
 
         return copy;
       });
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    []
+    [isIndexActive, toggleIndexActive]
   );
 
   const onSetReferenceValue = useCallback(
     (key: keyof ReferenceValues, value: number) => {
       setReferenceValues((prev) => ({ ...prev, [key]: value }));
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    []
+    [isIndexActive, toggleIndexActive]
   );
 
   const onSetVesselInformation = useCallback(
     (key: keyof CalculationVessel, value: any) => {
       setVesselInformation((prev) => ({ ...prev, [key]: value }));
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    []
+    [isIndexActive, toggleIndexActive]
   );
 
   const overrideVesselInformation = useCallback(
     (vesselInfo: Partial<CalculationVessel>) => {
       setVesselInformation(vesselInfo);
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    []
+    [isIndexActive, toggleIndexActive]
   );
 
   const overrideVoyageLegs = useCallback(
     (voyageLegs: Array<Partial<VoyageLeg>>) => {
       setVoyageLegs(voyageLegs);
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    []
+    [isIndexActive, toggleIndexActive]
   );
 
   const onSetEdititingVoyage = useCallback(
     (editing: boolean) => {
       if (editing) setVoyageByMap(editing);
       setEdititingVoyage(editing);
+      if (!isIndexActive(2)) {
+        toggleIndexActive(2);
+      }
     },
-    [setEdititingVoyage]
+    [isIndexActive, toggleIndexActive]
   );
 
   const clearVoyageLegs = useCallback(() => {
