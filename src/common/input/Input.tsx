@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import styled from "styled-components/macro";
 import { Flex } from "../containers";
 
@@ -7,14 +7,10 @@ type Props = React.InputHTMLAttributes<HTMLInputElement> & {
 };
 
 const Input: React.FC<Props> = ({ unit, ...props }) => {
-  const unitRef = React.useRef<HTMLSpanElement>(null);
-
-  // useEffect(() => {}, [unitRef.current])
-
   return (
     <Container align="center" justify="space-between">
-      <StyledInput {...props} paddingRight={unitRef.current?.offsetWidth} />
-      {unit && <Unit ref={unitRef}>{unit}</Unit>}
+      <StyledInput {...props} />
+      {unit && <Unit>{unit}</Unit>}
     </Container>
   );
 };
@@ -38,7 +34,7 @@ const Unit = styled.span`
   border-bottom-right-radius: ${({ theme }) => theme.spacing.xxs};
 `;
 
-const StyledInput = styled.input<Props & { paddingRight?: number }>`
+const StyledInput = styled.input<Props>`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
   border: ${({ theme }) => theme.text.input.border};
@@ -48,8 +44,6 @@ const StyledInput = styled.input<Props & { paddingRight?: number }>`
   color: ${({ theme }) => theme.text.input.color};
   width: 100%;
   border-radius: ${({ theme }) => theme.spacing.xxs};
-  padding-right: ${({ paddingRight }) =>
-    paddingRight != null ? paddingRight + 2 : 0}px;
 
   :focus {
     outline: 1px solid ${({ theme }) => theme.colors.primary};
