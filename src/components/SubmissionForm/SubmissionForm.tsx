@@ -26,7 +26,7 @@ export type InfrastructureSubmission = {
   operationalFromYear: number;
   website: string;
   operational: boolean;
-  public: boolean;
+  public: "yes" | "no";
   type: "hydrogen" | "electricity";
   subtype: "compressed" | "liquid" | "land_current" | "charging" | "vessel";
 };
@@ -34,7 +34,7 @@ export type InfrastructureSubmission = {
 const initialState = {
   name: undefined,
   operational: false,
-  public: false,
+  public: undefined,
   capacity: undefined,
   latitude: undefined,
   longitude: undefined,
@@ -161,7 +161,7 @@ const SubmissionForm = () => {
             <Section step={7} header={t("infrastructure.publicHeading")}>
               <PublicInput
                 public={data.public}
-                onPublicChanged={(isPublic) =>
+                onPublicSelected={(isPublic) =>
                   setData({ ...data, public: isPublic })
                 }
               />

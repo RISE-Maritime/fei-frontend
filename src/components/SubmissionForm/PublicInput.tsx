@@ -3,19 +3,23 @@ import { Checkbox, RadioGroup } from "../../common/input";
 import { InfrastructureSubmission } from "./SubmissionForm";
 
 type Props = {
-  public?: boolean;
-  onPublicChanged: (isPublic: boolean) => void;
+  public?: InfrastructureSubmission["public"];
+  onPublicSelected: (subtype: InfrastructureSubmission["public"]) => void;
 };
 
 const PublicInput = (props: Props) => {
   const { t } = useTranslation();
 
   return (
-    <Checkbox
-      id="public-checkbox"
-      label={t("infrastructure.publicLabel")}
-      onCheckedChange={(checked) => props.onPublicChanged(!!checked)}
-      checked={props.public}
+    <RadioGroup
+      items={[
+        { key: "yes", label: t("infrastructure.isPublicLabel") },
+        { key: "no", label: t("infrastructure.isNotPublicLabel") },
+      ]}
+      onValueChange={(value) =>
+        props.onPublicSelected(value as InfrastructureSubmission["public"])
+      }
+      value={props.public}
     />
   );
 };
