@@ -1,30 +1,25 @@
 import React, { useContext } from "react";
-import { Flex, Grid } from "../../../common/containers";
+import { Grid } from "../../../common/containers";
 import Label from "../../../common/input/Label";
 import { useTranslation } from "react-i18next";
 import { Input } from "../../../common/input";
 import styled from "styled-components/macro";
 import { Explanation, Header } from "../../../common/text";
-import { Icon } from "../../../common/components";
 import { CalculationContext } from "../contexts/CalculationHandler";
+import { ReferenceValues } from "../types/calculationTypes";
 
 interface Props {}
 
-// reference_fuel_cell_volume_m3: number;
-// reference_fuel_cell_weight_kg: number;
-// reference_fuel_cell_power_kw: number;
-// reference_fuel_cell_efficiency_pct: number;
-// reference_battery_pack_volume_m3: number;
-// reference_battery_pack_weight_kg: number;
-// reference_battery_pack_capacity_kwh: number;
-// reference_battery_pack_depth_of_discharge_pct: number;
-// reference_hydrogen_gas_tank_volume_m3: number;
-// reference_hydrogen_gas_tank_capacity_kg: number;
-// reference_hydrogen_gas_tank_weight_kg: number;
-
-const CaclculationParameters: React.FC<Props> = ({}) => {
+const CaclculationParameters: React.FC<Props> = () => {
   const { t } = useTranslation();
-  const { referenceValues } = useContext(CalculationContext);
+  const { referenceValues, onSetReferenceValue } =
+    useContext(CalculationContext);
+
+  const onUpdate =
+    (key: keyof ReferenceValues) =>
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      onSetReferenceValue(key, parseFloat(e.target.value));
+    };
 
   return (
     <div>
@@ -43,7 +38,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="%"
             value={referenceValues?.reference_fuel_cell_efficiency_pct ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_fuel_cell_efficiency_pct")}
           />
         </Label>
         <Label
@@ -54,7 +49,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="kW"
             value={referenceValues?.reference_fuel_cell_power_kw ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_fuel_cell_power_kw")}
           />
         </Label>
         <Label
@@ -65,7 +60,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="m3"
             value={referenceValues?.reference_fuel_cell_volume_m3 ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_fuel_cell_volume_m3")}
           />
         </Label>
         <Label
@@ -76,7 +71,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="kg"
             value={referenceValues?.reference_fuel_cell_weight_kg ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_fuel_cell_weight_kg")}
           />
         </Label>
       </StyledGrid>
@@ -91,7 +86,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="m3"
             value={referenceValues?.reference_battery_pack_volume_m3 ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_battery_pack_volume_m3")}
           />
         </Label>
         <Label
@@ -102,7 +97,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="kwH"
             value={referenceValues?.reference_battery_pack_capacity_kwh ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_battery_pack_capacity_kwh")}
           />
         </Label>
         <Label
@@ -116,7 +111,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
               referenceValues?.reference_battery_pack_depth_of_discharge_pct ??
               ""
             }
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_battery_pack_depth_of_discharge_pct")}
           />
         </Label>
 
@@ -128,7 +123,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="kg"
             value={referenceValues?.reference_battery_pack_weight_kg ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_battery_pack_weight_kg")}
           />
         </Label>
       </StyledGrid>
@@ -143,7 +138,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="m3"
             value={referenceValues?.reference_hydrogen_gas_tank_volume_m3 ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_hydrogen_gas_tank_volume_m3")}
           />
         </Label>
         <Label
@@ -156,7 +151,7 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             value={
               referenceValues?.reference_hydrogen_gas_tank_capacity_kg ?? ""
             }
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_hydrogen_gas_tank_capacity_kg")}
           />
         </Label>
         <Label
@@ -167,51 +162,13 @@ const CaclculationParameters: React.FC<Props> = ({}) => {
             type="number"
             unit="kg"
             value={referenceValues?.reference_hydrogen_gas_tank_weight_kg ?? ""}
-            onChange={(e) => console.log("I am change")}
+            onChange={onUpdate("reference_hydrogen_gas_tank_weight_kg")}
           />
         </Label>
       </StyledGrid>
-
-      {/* <div>
-        <Header type="h3">Batteri</Header>
-        <StyledGrid columnsTemplate="50% 1fr" gap="default">
-          <Label
-            label={t("calculationInput.vessel.size")}
-            tooltip={t("calculationInput.vessel.sizeTooltip")}
-          >
-            <Input
-              unit="missing"
-              //type="number"
-              //value={data.size ?? ""}
-              //onChange={(e) => updateData("size", parseFloat(e.target.value))}
-            />
-          </Label>
-        </StyledGrid>
-      </div>
-
-      <div>
-        <Header type="h3">Bränsleceller</Header>
-        <StyledGrid columnsTemplate="50% 1fr" gap="default">
-          <Label
-            label={t("calculationInput.vessel.size")}
-            tooltip={t("calculationInput.vessel.sizeTooltip")}
-          >
-            <Input
-              unit="missing"
-              //type="number"
-              //value={data.size ?? ""}
-              //onChange={(e) => updateData("size", parseFloat(e.target.value))}
-            />
-          </Label>
-        </StyledGrid>
-      </div> */}
     </div>
   );
 };
-
-const FullWidth = styled.div`
-  grid-column-start: span 2;
-`;
 
 const StyledGrid = styled(Grid)`
   margin-top: ${({ theme }) => theme.spacing.default};
@@ -219,10 +176,6 @@ const StyledGrid = styled(Grid)`
   &:not(:last-child) {
     margin-bottom: ${({ theme }) => theme.spacing.md};
   }
-`;
-
-const WarningIcon = styled(Icon)`
-  color: ${({ theme }) => theme.colors.warning};
 `;
 
 export default CaclculationParameters;

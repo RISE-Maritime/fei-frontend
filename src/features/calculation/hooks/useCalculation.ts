@@ -20,13 +20,20 @@ const useCalculation = (
   const [inputType, setInputType] = useState<"calculate" | "enter" | null>(
     null
   );
-  const [referenceValues, setReferenceValues] = useState<ReferenceValues>();
+  const [referenceValues, setReferenceValues] =
+    useState<Partial<ReferenceValues>>();
 
   useEffect(() => {
-    if (!referenceValuesLoading) {
+    if (!referenceValuesLoading && !referenceValues) {
+      defaultReferenceValues.reference_battery_pack_volume_m3 = parseFloat(
+        defaultReferenceValues.reference_battery_pack_volume_m3.toFixed(8)
+      );
+      defaultReferenceValues.reference_fuel_cell_volume_m3 = parseFloat(
+        defaultReferenceValues.reference_fuel_cell_volume_m3.toFixed(8)
+      );
       setReferenceValues(defaultReferenceValues);
     }
-  }, [referenceValuesLoading, defaultReferenceValues]);
+  }, [referenceValuesLoading, defaultReferenceValues, referenceValues]);
 
   const editAllVoyageLegs = (leg: Partial<VoyageLeg>) => {
     setVoyageLegs((prev) =>
@@ -93,6 +100,13 @@ const useCalculation = (
     []
   );
 
+  const onSetReferenceValue = useCallback(
+    (key: keyof ReferenceValues, value: number) => {
+      setReferenceValues((prev) => ({ ...prev, [key]: value }));
+    },
+    []
+  );
+
   const onSetVesselInformation = useCallback(
     (key: keyof CalculationVessel, value: any) => {
       setVesselInformation((prev) => ({ ...prev, [key]: value }));
@@ -145,6 +159,7 @@ const useCalculation = (
     inputType,
     setInputType,
     referenceValues,
+    onSetReferenceValue,
   };
 };
 

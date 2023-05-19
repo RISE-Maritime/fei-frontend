@@ -25,6 +25,7 @@ export const CalculationContext = React.createContext<
   setInputType: () => {},
   validMessage: true,
   referenceValues: undefined,
+  onSetReferenceValue: () => {},
 });
 
 interface Props {
@@ -41,6 +42,7 @@ const CalculationHandler: React.FC<Props> = ({ children }) => {
   const calcResult = useCetoWebsocket(
     calc.vesselInformation,
     calc.voyageLegs,
+    calc.referenceValues,
     calc.inputType === "enter"
   );
 
