@@ -52,13 +52,13 @@ const CalculationResult: React.FC<Props> = () => {
           ]}
         >
           <Flex column>
-            {outputGasHydrogen.map((output) => (
-              <SectionContainer key={output.header} column>
+            {outputGasHydrogen.map((output, i) => (
+              <SectionContainer key={`${output.header}-${i}`} column>
                 <Header type="h3">{output.header}</Header>
                 {output.values.map(
                   ({ label, value, decimals, unit, tooltip }) => (
                     <InfoDisplay
-                      key={label}
+                      key={label + value + unit}
                       label={label}
                       value={value}
                       decimals={decimals}
@@ -71,12 +71,13 @@ const CalculationResult: React.FC<Props> = () => {
             ))}
           </Flex>
           <Flex column>
-            {outputBattery.map((output) => (
-              <SectionContainer column>
+            {outputBattery.map((output, i) => (
+              <SectionContainer key={`${output.header}-${i}`} column>
                 <Header type="h3">{output.header}</Header>
                 {output.values.map(
                   ({ label, value, decimals, unit, tooltip }) => (
                     <InfoDisplay
+                      key={label + value + unit}
                       label={label}
                       value={value}
                       decimals={decimals}
