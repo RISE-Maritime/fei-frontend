@@ -20,17 +20,16 @@ import {
   maxValue,
   minLength,
   maxLength,
-  useTranslate
+  useTranslate,
 } from "react-admin";
 import { useWatch } from "react-hook-form";
-import { Chip } from '@mui/material';
-
+import { Chip } from "@mui/material";
 
 const types = ["hydrogen", "electricity"];
 
 const subtypes = {
-  hydrogen: ["liquid", "compressed", ""],
-  electricity: ["charging", "land current", ""],
+  hydrogen: ["vessel", "liquid", "compressed", ""],
+  electricity: ["vessel", "charging", "land current", ""],
 };
 
 const toChoices = (items) => items.map((item) => ({ id: item, name: item }));
@@ -69,8 +68,11 @@ const QuickFilter = ({ label }) => {
 };
 
 const postFilters = [
-  <QuickFilter source="not_approved" label="Not Approved" defaultValue={true} />,
-
+  <QuickFilter
+    source="not_approved"
+    label="Not Approved"
+    defaultValue={true}
+  />,
 ];
 
 export const InfrastructureList = (props) => (
@@ -128,7 +130,6 @@ const validateWebsite = regex(
   "Must be a valid URL"
 );
 
-
 export const InfrastructureEdit = () => (
   <Edit title={<InfrastructureName />}>
     <SimpleForm>
@@ -181,7 +182,6 @@ export const InfrastructureCreate = (props) => (
       />
       <SubtypeInput source="subtype" />
       <NullableTextInput source="website" validate={validateWebsite} />
-
     </SimpleForm>
   </Create>
 );

@@ -182,11 +182,6 @@
     "addOnMap": "Add on map",
     "capacity": "Capacity",
     "capacityHeading": "What is the capacity of the infrastructure?",
-    "capacityTooltipElectricity": "Installed power",
-    "capacityTooltipElectricityVessel": "Total bunker capacity",
-    "capacityTooltipHydrogen": "Maximal hydrogen capacity per day",
-    "capacityTooltipHydrogenVessel": "Total battery capacity",
-    "hydrogenCapacityPerDay": "kgH2/day",
     "latitude": "Latitude",
     "locationHeading": "Place the infrastructure",
     "longitude": "Longitude",
@@ -202,8 +197,6 @@
     "public": "Public",
     "publicHeading": "Is the infrastructure open to the public?",
     "publicLabel": "Yes, it is open to the public",
-    "submitInfrastructure": "Submit infrastructure",
-    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators.",
     "submitInfrastructureSuccess": "",
     "subtype": "Subtype",
     "subtypeHeading": "Select the type of infrastructure",
@@ -211,7 +204,16 @@
     "type": "Type",
     "typeHeading": "Which category does the infrastructure belong to?",
     "website": "Website",
-    "websiteHeading": "Website for more information"
+    "websiteHeading": "Website for more information",
+    "hydrogenCapacityPerDay": "kgH2/day",
+    "capacityTooltipHydrogen": "Maximal hydrogen capacity per day",
+    "capacityTooltipHydrogenVessel": "Total battery capacity",
+    "capacityTooltipElectricity": "Installed power",
+    "capacityTooltipElectricityVessel": "Total bunker capacity",
+    "isPublicLabel": "Yes",
+    "isNotPublicLabel": "No",
+    "submitInfrastructure": "Submit infrastructure",
+    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."
   },
   "scenario": {
     "scenarios": {
