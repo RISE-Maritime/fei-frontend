@@ -15,21 +15,21 @@ type Props = ButtonProps & {
   It's not allowed to use divs inside buttons.
 */
 
-const IconButton: React.FC<Props> = ({
-  icon,
-  iconPosition = "start",
-  children,
-  ...buttonProps
-}) => {
-  return (
-    <StyledButton {...buttonProps}>
-      <Flex gap="xs" align="center" reverse={iconPosition === "end"}>
-        <Icon icon={icon} />
-        {children}
-      </Flex>
-    </StyledButton>
-  );
-};
+const IconButton: React.FC<Props> = React.forwardRef<any, Props>(
+  (
+    { icon, iconPosition = "start", children, ...buttonProps },
+    forwardedRef
+  ) => {
+    return (
+      <StyledButton {...buttonProps} ref={forwardedRef}>
+        <Flex gap="xs" align="center" reverse={iconPosition === "end"}>
+          <Icon icon={icon} />
+          {children}
+        </Flex>
+      </StyledButton>
+    );
+  }
+);
 
 const StyledButton = styled(Button)`
   font-size: 0.875rem; // TODO:Should be moved to theme, as small button styling
