@@ -24,7 +24,11 @@ import inputComplete from "../utils/inputComplete";
 interface Props {
   data: Partial<CalculationVessel>;
   enabled: boolean;
-  updateData: (key: keyof CalculationVessel, value: any) => void;
+  updateData: (
+    key: keyof CalculationVessel,
+    value: any,
+    number?: boolean
+  ) => void;
   overrideVesselInformation: (vesselInfo: Partial<CalculationVessel>) => void;
   setActiveTab: (tabIndex: number) => void;
   onCancel: () => void;
@@ -178,7 +182,9 @@ const Vessel: React.FC<Props> = ({
             disabled={!data.type}
             type="number"
             value={data.size ?? ""}
-            onChange={(e) => updateData("size", parseFloat(e.target.value))}
+            onChange={(e) =>
+              updateData("size", parseFloat(e.target.value), true)
+            }
           />
         </Label>
         <Label
@@ -187,7 +193,9 @@ const Vessel: React.FC<Props> = ({
         >
           <Input
             value={data.length ?? ""}
-            onChange={(e) => updateData("length", parseFloat(e.target.value))}
+            onChange={(e) =>
+              updateData("length", parseFloat(e.target.value), true)
+            }
             type="number"
             unit="m"
           />
@@ -195,7 +203,9 @@ const Vessel: React.FC<Props> = ({
         <Label label={t("calculationInput.vessel.beam")}>
           <Input
             value={data.beam ?? ""}
-            onChange={(e) => updateData("beam", parseFloat(e.target.value))}
+            onChange={(e) =>
+              updateData("beam", parseFloat(e.target.value), true)
+            }
             type="number"
             unit="m"
           />
@@ -207,7 +217,7 @@ const Vessel: React.FC<Props> = ({
           <Input
             value={data.design_speed ?? ""}
             onChange={(e) =>
-              updateData("design_speed", parseFloat(e.target.value))
+              updateData("design_speed", parseFloat(e.target.value), true)
             }
             type="number"
             unit="kn"
@@ -222,7 +232,7 @@ const Vessel: React.FC<Props> = ({
             unit="m"
             value={data.design_draft ?? ""}
             onChange={(e) =>
-              updateData("design_draft", parseFloat(e.target.value))
+              updateData("design_draft", parseFloat(e.target.value), true)
             }
           />
         </Label>
@@ -271,7 +281,11 @@ const Vessel: React.FC<Props> = ({
           <Input
             value={data.propulsion_engine_power ?? ""}
             onChange={(e) =>
-              updateData("propulsion_engine_power", parseFloat(e.target.value))
+              updateData(
+                "propulsion_engine_power",
+                parseFloat(e.target.value),
+                true
+              )
             }
             type="number"
             unit="kW"

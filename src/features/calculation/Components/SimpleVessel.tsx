@@ -13,7 +13,11 @@ import inputComplete from "../utils/inputComplete";
 interface Props {
   data: Partial<CalculationVessel>;
   enabled: boolean;
-  updateData: (key: keyof CalculationVessel, value: any) => void;
+  updateData: (
+    key: keyof CalculationVessel,
+    value: any,
+    number?: boolean
+  ) => void;
   overrideVesselInformation: (vesselInfo: Partial<CalculationVessel>) => void;
   setActiveTab: (tabIndex: number) => void;
   onCancel: () => void;
@@ -63,7 +67,8 @@ const SimpleVessel: React.FC<Props> = ({
             onChange={(e) =>
               updateData(
                 "average_fuel_consumption_lpnm",
-                parseFloat(e.target.value)
+                parseFloat(e.target.value),
+                true
               )
             }
           />
@@ -74,7 +79,11 @@ const SimpleVessel: React.FC<Props> = ({
             type="number"
             value={data.propulsion_power_kw ?? ""}
             onChange={(e) =>
-              updateData("propulsion_power_kw", parseFloat(e.target.value))
+              updateData(
+                "propulsion_power_kw",
+                parseFloat(e.target.value),
+                true
+              )
             }
           />
         </Label>

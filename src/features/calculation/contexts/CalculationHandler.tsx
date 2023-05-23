@@ -24,7 +24,7 @@ export const CalculationContext = React.createContext<
   inputType: null,
   setInputType: () => {},
   validMessage: true,
-  referenceValues: undefined,
+  referenceValues: {},
   onSetReferenceValue: () => {},
 });
 

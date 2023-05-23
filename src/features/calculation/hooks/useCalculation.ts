@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useMemo } from "react";
 import {
   CalculationVessel,
   ReferenceValues,
@@ -22,8 +22,9 @@ const useCalculation = (
   const [inputType, setInputType] = useState<"calculate" | "enter" | null>(
     null
   );
-  const [referenceValues, setReferenceValues] =
-    useState<Partial<ReferenceValues>>();
+  const [changedReferenceValues, setReferenceValues] = useState<
+    Partial<ReferenceValues>
+  >({});
 
   useEffect(() => {
     if (inputType != null) setIndexActive(2);
@@ -35,18 +36,6 @@ const useCalculation = (
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inputType]);
-
-  useEffect(() => {
-    if (!referenceValuesLoading && !referenceValues) {
-      defaultReferenceValues.reference_battery_pack_volume_m3 = parseFloat(
-        defaultReferenceValues.reference_battery_pack_volume_m3.toFixed(8)
-      );
-      defaultReferenceValues.reference_fuel_cell_volume_m3 = parseFloat(
-        defaultReferenceValues.reference_fuel_cell_volume_m3.toFixed(8)
-      );
-      setReferenceValues(defaultReferenceValues);
-    }
-  }, [referenceValuesLoading, defaultReferenceValues, referenceValues]);
 
   const editAllVoyageLegs = (leg: Partial<VoyageLeg>) => {
     setVoyageLegs((prev) =>
@@ -89,7 +78,14 @@ const useCalculation = (
     (index: number, updated: Partial<VoyageLeg>) => {
       setVoyageLegs((prev) => {
         const localRouteLegs = [...prev];
-        localRouteLegs[index] = { ...localRouteLegs[index], ...updated };
+        localRouteLegs[index] = {
+          ...localRouteLegs[index],
+          ...{
+            depth: Number.isNaN(updated.depth) ? undefined : updated.depth,
+            length: Number.isNaN(updated.length) ? undefined : updated.length,
+            speed: Number.isNaN(updated.speed) ? undefined : updated.speed,
+          },
+        };
         return localRouteLegs;
       });
       if (!isIndexActive(2)) {
@@ -135,7 +131,10 @@ const useCalculation = (
 
   const onSetReferenceValue = useCallback(
     (key: keyof ReferenceValues, value: number) => {
-      setReferenceValues((prev) => ({ ...prev, [key]: value }));
+      setReferenceValues((prev) => ({
+        ...prev,
+        [key]: Number.isNaN(value) ? undefined : value,
+      }));
       if (!isIndexActive(2)) {
         setIndexActive(2);
       }
@@ -144,7 +143,8 @@ const useCalculation = (
   );
 
   const onSetVesselInformation = useCallback(
-    (key: keyof CalculationVessel, value: any) => {
+    (key: keyof CalculationVessel, value: any, number?: boolean) => {
+      if (number && Number.isNaN(value)) value = null;
       setVesselInformation((prev) => ({ ...prev, [key]: value }));
       if (!isIndexActive(2)) {
         setIndexActive(2);
@@ -188,6 +188,14 @@ const useCalculation = (
     setEdititingVoyage(false);
     setVoyageLegs([]);
   }, []);
+
+  const referenceValues: Partial<ReferenceValues> | undefined = useMemo(
+    () => ({
+      ...defaultReferenceValues,
+      ...changedReferenceValues,
+    }),
+    [changedReferenceValues, defaultReferenceValues]
+  );
 
   return {
     onAddVoyageLeg,
