@@ -15,7 +15,7 @@ const inputComplete = (
     simpleDone =
       simpleDone &&
       voyage.length > 0 &&
-      voyage.every((leg) => leg.length != null);
+      voyage.every((leg) => leg.length != null && !Number.isNaN(leg.length));
   }
 
   let fullCalculationDone =
