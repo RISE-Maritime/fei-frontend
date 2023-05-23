@@ -99,7 +99,7 @@ const ResultContainer = styled.div`
   position: absolute;
   top: 10px;
   left: 420px;
-  width: 300px;
+  width: 320px;
   background-color: ${({ theme }) => theme.colors.white};
   padding: ${({ theme }) => theme.spacing.sm};
   margin-left: ${({ theme }) => theme.spacing.sm};
@@ -115,24 +115,27 @@ const SectionContainer = styled(Flex)`
   padding-bottom: ${({ theme }) => theme.spacing.sm};
 `;
 
-const StyledHeader = styled(Header)``;
+const StyledHeader = styled(Header)`
+  margin-bottom: ${({ theme }) => "-" + theme.spacing.sm};
+`;
+
+const InfoContainer = styled(Flex)`
+  position: relative;
+  padding-top: ${({ theme }) => theme.spacing.xs};
+  padding-bottom: ${({ theme }) => theme.spacing.xs};
+  border-bottom: 1px solid ${({ theme }) => theme.colors.borderGrey};
+`;
 
 const InfoLabel = styled.span`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
   font-size: ${({ theme }) => theme.text.input.fontSize};
   background-color: ${({ theme }) => theme.text.input.backgroundColor};
   line-height: ${({ theme }) => theme.text.input.lineHeight};
-  padding: ${({ theme }) => theme.spacing.xs};
   color: ${({ theme }) => theme.colors.greyDark};
   position: relative;
 `;
 
 const InfoValue = styled.span``;
-
-const InfoContainer = styled(Flex)`
-  border-bottom: 1px solid ${({ theme }) => theme.colors.borderGrey};
-  position: relative;
-`;
 
 const InfoDisplay: React.FC<{
   label: string;
@@ -173,8 +176,8 @@ const InfoDisplay: React.FC<{
 
 const TooltipWrapper = styled.span`
   position: absolute;
-  top: 4px;
-  right: -0.5rem;
+  top: ${({ theme }) => "-" + theme.spacing.xxs};
+  right: ${({ theme }) => "-" + theme.spacing.default};
 `;
 
 const StyledIcon = styled(Icon)`
