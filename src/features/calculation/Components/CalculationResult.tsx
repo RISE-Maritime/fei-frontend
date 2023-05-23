@@ -116,7 +116,7 @@ const SectionContainer = styled(Flex)`
 `;
 
 const StyledHeader = styled(Header)`
-  margin-bottom: ${({ theme }) => "-" + theme.spacing.sm};
+  margin-bottom: ${({ theme }) => theme.spacing.sm};
 `;
 
 const InfoContainer = styled(Flex)`
