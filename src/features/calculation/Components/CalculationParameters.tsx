@@ -23,16 +23,15 @@ const CaclculationParameters: React.FC<Props> = () => {
 
   return (
     <div>
-      <div style={{ paddingBottom: "16px" }}>
-        <Header type="h2">Alternativ drivlina</Header>
-        <Explanation>Ändra beräkningsparameterar lorem ipsum</Explanation>
+      <div style={{ paddingBottom: "1rem" }}>
+        <Header type="h2">{t("calculationParameters.heading")}</Header>
+        <Explanation>{t("calculationParameters.explanation")}</Explanation>
       </div>
 
-      <Header type="h2">Fuel cell</Header>
+      <Header type="h2">{t("calculationParameters.fuelCell.heading")}</Header>
       <StyledGrid columnsTemplate="50% 1fr" gap="default">
         <Label
-          label="Fuel cell efficiency"
-          tooltip={t("calculationInput.vessel.draftTooltip")}
+          label={t("calculationParameters.fuelCell.fuelCellEfficiencyLabel")}
         >
           <Input
             type="number"
@@ -41,10 +40,7 @@ const CaclculationParameters: React.FC<Props> = () => {
             onChange={onUpdate("reference_fuel_cell_efficiency_pct")}
           />
         </Label>
-        <Label
-          label={t("calculationResult.power")}
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.fuelCell.installedPowerLabel")}>
           <Input
             type="number"
             unit="kW"
@@ -52,10 +48,7 @@ const CaclculationParameters: React.FC<Props> = () => {
             onChange={onUpdate("reference_fuel_cell_power_kw")}
           />
         </Label>
-        <Label
-          label={t("calculationResult.volume")}
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.volumeLabel")}>
           <Input
             type="number"
             unit="m3"
@@ -63,10 +56,7 @@ const CaclculationParameters: React.FC<Props> = () => {
             onChange={onUpdate("reference_fuel_cell_volume_m3")}
           />
         </Label>
-        <Label
-          label={t("calculationResult.weight")}
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.weightLabel")}>
           <Input
             type="number"
             unit="kg"
@@ -76,12 +66,11 @@ const CaclculationParameters: React.FC<Props> = () => {
         </Label>
       </StyledGrid>
 
-      <Header type="h2">Battery pack</Header>
+      <Header type="h2">
+        {t("calculationParameters.batterySystem.heading")}
+      </Header>
       <StyledGrid columnsTemplate="50% 1fr" gap="default">
-        <Label
-          label={t("calculationResult.volume")}
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.volumeLabel")}>
           <Input
             type="number"
             unit="m3"
@@ -89,10 +78,7 @@ const CaclculationParameters: React.FC<Props> = () => {
             onChange={onUpdate("reference_battery_pack_volume_m3")}
           />
         </Label>
-        <Label
-          label="Capacity"
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.capacityLabel")}>
           <Input
             type="number"
             unit="kwH"
@@ -101,8 +87,7 @@ const CaclculationParameters: React.FC<Props> = () => {
           />
         </Label>
         <Label
-          label="Depth of discharge"
-          tooltip={t("calculationInput.vessel.draftTooltip")}
+          label={t("calculationParameters.batterySystem.depthOfDischargeLabel")}
         >
           <Input
             type="number"
@@ -115,10 +100,7 @@ const CaclculationParameters: React.FC<Props> = () => {
           />
         </Label>
 
-        <Label
-          label={t("calculationResult.weight")}
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.weightLabel")}>
           <Input
             type="number"
             unit="kg"
@@ -128,12 +110,11 @@ const CaclculationParameters: React.FC<Props> = () => {
         </Label>
       </StyledGrid>
 
-      <Header type="h2">Hydrogen gas tank</Header>
+      <Header type="h2">
+        {t("calculationParameters.hydrogenStorageTank.heading")}
+      </Header>
       <StyledGrid columnsTemplate="50% 1fr" gap="default">
-        <Label
-          label={t("calculationResult.volume")}
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.volumeLabel")}>
           <Input
             type="number"
             unit="m3"
@@ -141,10 +122,7 @@ const CaclculationParameters: React.FC<Props> = () => {
             onChange={onUpdate("reference_hydrogen_gas_tank_volume_m3")}
           />
         </Label>
-        <Label
-          label="Capacity"
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.capacityLabel")}>
           <Input
             type="number"
             unit="kg"
@@ -154,10 +132,7 @@ const CaclculationParameters: React.FC<Props> = () => {
             onChange={onUpdate("reference_hydrogen_gas_tank_capacity_kg")}
           />
         </Label>
-        <Label
-          label="Weight"
-          tooltip={t("calculationInput.vessel.draftTooltip")}
-        >
+        <Label label={t("calculationParameters.weightLabel")}>
           <Input
             type="number"
             unit="kg"

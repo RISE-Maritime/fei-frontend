@@ -38,7 +38,7 @@ const SimpleCalculationInput = () => {
         headers={[
           t("calculationInput.information"),
           t("calculationInput.route"),
-          "Beräkningsparametrar",
+          t("calculationInput.newDriveTrain"),
         ]}
       >
         <SimpleVessel

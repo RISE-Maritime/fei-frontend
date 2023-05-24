@@ -24,25 +24,29 @@ const SelectCalculationType = () => {
   return (
     <Container>
       <Row>
-        <Header type="h3">Beräkna/Calculate energianvändning</Header>
+        <Header type="h3">
+          {t("selectCalculationType.calculationInputHeading")}
+        </Header>
         <div>
           <Explanation>
-            Använd för att räkna ut din energianvändning...
+            {t("selectCalculationType.calculationInputExplanation")}
           </Explanation>
         </div>
         <Button variant="primary" onClick={() => setInputType("calculate")}>
-          Beräkna
+          {t("selectCalculationType.calculationInputButtonText")}
         </Button>
       </Row>
       <Row>
-        <Header type="h3">Ange/Enter energianvändning</Header>
+        <Header type="h3">
+          {t("selectCalculationType.simpleCalculationInputHeading")}
+        </Header>
         <div>
           <Explanation>
-            Använd för att ange din befintliga energianvändning...
+            {t("selectCalculationType.simpleCalculationInputExplanation")}
           </Explanation>
         </div>
         <Button variant="primary" onClick={() => setInputType("enter")}>
-          Ange
+          {t("selectCalculationType.simpleCalculationInputButtonText")}
         </Button>
       </Row>
     </Container>

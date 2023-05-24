@@ -12,7 +12,16 @@
     "start": "Start",
     "submit": "Submit"
   },
+  "selectCalculationType": {
+    "calculationInputHeading": "Calculate energy demand",
+    "calculationInputExplanation": "Use this function to calculate your energy use to estimate the dimensions and capacity of an alternative powertrain.",
+    "calculationInputButtonText": "Calculate",
+    "simpleCalculationInputHeading": "Insert existing energy demand",
+    "simpleCalculationInputExplanation": "If the energy consumption is already known, enter it here (m3/nm).",
+    "simpleCalculationInputButtonText": "Insert"
+  },
   "calculationInput": {
+    "newDriveTrain": "Input new drive-train",
     "addInList": "Add in list",
     "addOnMap": "Add on map",
     "atBerthLabel": "Time at berth",
@@ -44,7 +53,7 @@
     "propulsion": {
       "age": "Engine age",
       "count": "No. of engines",
-      "fuelType": "Engine type",
+      "fuelType": "Fuel type",
       "header": "Main Engine Information",
       "power": "Engine power",
       "powerTooltip": "This power corresponds to the installed power per engine (main engine only).",
@@ -102,6 +111,33 @@
       "speed": "Speed"
     }
   },
+  "simpleVessel": {
+    "heading": "Insert existing energy demand",
+    "fuelTypeLabel": "Fuel type",
+    "averageFuelConsumptionLabel": "Average fuel consumption",
+    "installedEnginePowerLabel": "Installed engine power"
+  },
+
+  "calculationParameters": {
+    "heading": "Alternative drive-train",
+    "explanation": "In this section, the parameters that are the basis for the calculations of the alternative powertrain is shown (either for battery or hydrogen). If you wish to change any of the parameters, do so under the respective fields.",
+    "weightLabel": "Weight",
+    "capacityLabel": "Capacity",
+    "volumeLabel": "Volume",
+    "fuelCell": {
+      "heading": "Fuel cell system",
+      "fuelCellEfficiencyLabel": "Fuel cell efficiency",
+      "installedPowerLabel": "Installed power"
+    },
+    "batterySystem": {
+      "heading": "Battery system",
+      "depthOfDischargeLabel": "TBD:Depth of discharge"
+    },
+    "hydrogenStorageTank": {
+      "heading": "Hydrogen storage tanks"
+    }
+  },
+
   "calculationResult": {
     "batterySystem": "Battery system",
     "capacity": "Capacity",

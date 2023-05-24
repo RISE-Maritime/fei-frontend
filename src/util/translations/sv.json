@@ -12,7 +12,16 @@
     "start": "Starta",
     "submit": "Skicka"
   },
+  "selectCalculationType": {
+    "calculationInputHeading": "Beräkna energianvändning",
+    "calculationInputExplanation": "Använd denna funktion för att beräkna din energianvändning för att uppskatta dimensioner och kapacitet för en alternativ drivlina.",
+    "calculationInputButtonText": "Beräkna",
+    "simpleCalculationInputHeading": "Ange energianvändning",
+    "simpleCalculationInputExplanation": "Är energianvändningen redan känd ange den här (m3/nm).",
+    "simpleCalculationInputButtonText": "Ange"
+  },
   "calculationInput": {
+    "newDriveTrain": "Indata ny drivlina",
     "addInList": "Lägg till i lista",
     "addOnMap": "Lägg till i karta",
     "atBerthLabel": "Vid kaj",
@@ -100,6 +109,31 @@
       "editAll": "Redigera alla",
       "length": "Avstånd",
       "speed": "Hast."
+    }
+  },
+  "simpleVessel": {
+    "heading": "Ange energianvändning",
+    "fuelTypeLabel": "Bränsletyp",
+    "averageFuelConsumptionLabel": "Genomsnittlig bränsleförbrukning",
+    "installedEnginePowerLabel": "Installerad effekt"
+  },
+  "calculationParameters": {
+    "heading": "Alternativ drivlina",
+    "explanation": "Nedan visas de parametrar som ligger till grund för beräkningarna av den alternativa drivlinan (antingen för batteridrift eller vätgas). Önskar du ändra någon av parametrarna gör du det under respektive fält.",
+    "weightLabel": "Vikt",
+    "capacityLabel": "Kapacitet",
+    "volumeLabel": "Volym",
+    "fuelCell": {
+      "heading": "Bränslecellsystem",
+      "fuelCellEfficiencyLabel": "Bränslecellens verkningsgrad",
+      "installedPowerLabel": "Installerad effekt"
+    },
+    "batterySystem": {
+      "heading": "Batterisystem",
+      "depthOfDischargeLabel": "TBD:Depth of discharge"
+    },
+    "hydrogenStorageTank": {
+      "heading": "Vätgastankar"
     }
   },
   "calculationResult": {

@@ -43,9 +43,9 @@ const SimpleVessel: React.FC<Props> = ({
 
   return (
     <div>
-      <Header type="h2">Ange energianvändning</Header>
+      <Header type="h2">{t("simpleVessel.heading")}</Header>
       <StyledGrid columnsTemplate="1fr" gap="default">
-        <Label label={t("calculationInput.propulsion.fuelType")}>
+        <Label label={t("simpleVessel.fuelTypeLabel")}>
           <Select
             side="bottom"
             items={ENGINE_FUEL_TYPES.map((type) => ({
@@ -59,7 +59,7 @@ const SimpleVessel: React.FC<Props> = ({
             }
           />
         </Label>
-        <Label label="Genomsnittlig bränsleförbrukning">
+        <Label label={t("simpleVessel.averageFuelConsumptionLabel")}>
           <Input
             unit={"m3/nm"}
             type="number"
@@ -73,7 +73,7 @@ const SimpleVessel: React.FC<Props> = ({
             }
           />
         </Label>
-        <Label label="Installerad effekt">
+        <Label label={t("simpleVessel.installedEnginePowerLabel")}>
           <Input
             unit={"kW"}
             type="number"
