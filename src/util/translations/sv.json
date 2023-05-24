@@ -125,7 +125,7 @@
     "volumeLabel": "Volym",
     "fuelCell": {
       "heading": "Bränslecellsystem",
-      "fuelCellEfficiencyLabel": "Bränslecellens verkningsgrad",
+      "fuelCellEfficiencyLabel": "Verkningsgrad",
       "installedPowerLabel": "Installerad effekt"
     },
     "batterySystem": {
