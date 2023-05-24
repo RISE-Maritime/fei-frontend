@@ -124,10 +124,10 @@ export const getGasHydrogenResult = (
       ],
     },
     {
-      header: t("calculationResult.hydrogen"),
+      header: t("calculationResult.hydrogenHeading"),
       values: [
         {
-          label: "Vikt",
+          label: t("calculationResult.weight"),
           value: lastWsMessage[0].details?.hydrogen?.weight_kg,
           unit: "kg",
           decimals: 0,
