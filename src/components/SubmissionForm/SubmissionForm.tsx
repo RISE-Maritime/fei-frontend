@@ -2,8 +2,8 @@ import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { useMutation } from "@tanstack/react-query";
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActionButton, Button } from "../../common/buttons";
-import { Dialog, Icon } from "../../common/components";
+import { Button, IconButton } from "../../common/buttons";
+import { Dialog } from "../../common/components";
 import CapacityInput from "./CapacityInput";
 import LocationInput from "./LocationInput";
 import OperationalInput from "./OperationalInput";
@@ -88,9 +88,11 @@ const SubmissionForm = () => {
         setOpen(open);
       }}
       trigger={
-        <ActionButton icon={<Icon icon={faPlus} />}>
-          {t("infrastructure.submitInfrastructure")}
-        </ActionButton>
+        <IconButton
+          variant="primary"
+          children={t("infrastructure.submitInfrastructure")}
+          icon={faPlus}
+        />
       }
     >
       <>
