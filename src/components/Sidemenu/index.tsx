@@ -7,7 +7,7 @@ import Drawer from "../../common/components/Drawer";
 import Installations from "../../features/infrastructure/components/Installations";
 import Scenario from "../../features/scenario/components/Scenario";
 import useActiveFunctions from "./useActiveFunctions";
-import CalculationInput from "../../features/calculation/Components/CalculationInput";
+import SelectCalculationType from "../../features/calculation/Components/SelectCalculationType";
 
 type Props = {
   parentRef: React.RefObject<any>;
@@ -25,7 +25,7 @@ const Sidemenu: React.FC<Props> = ({ parentRef }) => {
           React.ReactNode
         ],
         [t("sidemenu.scenario"), <Scenario />] as [string, React.ReactNode],
-        [t("sidemenu.calculation"), <CalculationInput />] as [
+        [t("sidemenu.calculation"), <SelectCalculationType />] as [
           string,
           React.ReactNode
         ],

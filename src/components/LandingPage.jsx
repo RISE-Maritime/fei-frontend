@@ -58,11 +58,7 @@ const LandingPage = () => {
               <Suspense>
                 <LazyMap infrastructure={data} />
               </Suspense>
-              {isIndexActive(2) && (
-                <ResultContainer>
-                  <CalculationResult />
-                </ResultContainer>
-              )}
+              {isIndexActive(2) && <CalculationResult />}
             </Content>
             <Version />
           </CalculationNameHandler>
@@ -74,15 +70,6 @@ const LandingPage = () => {
 
 const Content = styled.main`
   position: relative;
-`;
-
-const ResultContainer = styled.div`
-  position: absolute;
-  top: 10px;
-  left: 360px;
-  width: 300px;
-  background-color: ${({ theme }) => theme.colors.white};
-  padding: ${({ theme }) => theme.spacing.sm};
 `;
 
 export default LandingPage;

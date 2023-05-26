@@ -80,6 +80,7 @@ const EditAll: React.FC<Props> = ({ voyageByMap, onSave }) => {
             unit="kn"
           />
           <TableIcon
+            colored
             disabled={[data.depth, data.length, data.speed].every(
               (d) => d == null
             )}
@@ -110,14 +111,15 @@ export const VoyageInput = styled(Input)`
   }
 `;
 
-export const TableIcon = styled(Icon)`
+export const TableIcon = styled(Icon)<{ colored?: boolean }>`
   margin-left: ${({ theme }) => theme.spacing.xs};
+  color: ${({ theme, colored }) => (colored ? theme.colors.primary : "")};
 `;
 
 const EditAllButton = styled(Button)`
-  grid-column: span 3;
   padding: 8px 4px;
   font-size: 0.8rem;
+  grid-column: span 3;
 `;
 
 export default EditAll;

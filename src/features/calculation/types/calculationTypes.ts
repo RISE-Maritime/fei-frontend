@@ -37,6 +37,22 @@ export interface CalculationVessel {
     | "service-other"
     | "miscellaneous-other";
   size: number;
+  average_fuel_consumption_lpnm: number;
+  propulsion_power_kw: number;
+}
+
+export interface ReferenceValues {
+  reference_fuel_cell_volume_m3: number;
+  reference_fuel_cell_weight_kg: number;
+  reference_fuel_cell_power_kw: number;
+  reference_fuel_cell_efficiency_pct: number;
+  reference_battery_pack_volume_m3: number;
+  reference_battery_pack_weight_kg: number;
+  reference_battery_pack_capacity_kwh: number;
+  reference_battery_pack_depth_of_discharge_pct: number;
+  reference_hydrogen_gas_tank_volume_m3: number;
+  reference_hydrogen_gas_tank_capacity_kg: number;
+  reference_hydrogen_gas_tank_weight_kg: number;
 }
 
 export interface VoyageData {

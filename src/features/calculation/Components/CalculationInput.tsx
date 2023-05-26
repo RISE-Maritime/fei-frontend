@@ -1,4 +1,4 @@
-import React, { memo, useContext } from "react";
+import React, { memo, useContext, useState } from "react";
 import Voyage from "./Voyage";
 import Vessel from "./Vessel";
 import { CalculationContext } from "../contexts/CalculationHandler";
@@ -6,10 +6,12 @@ import Tabs from "../../../common/components/Tabs";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components/macro";
 import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions";
+import CalculationParameters from "./CalculationParameters";
 
 const CalculationInput = () => {
   const { t } = useTranslation();
   const { isIndexActive } = useActiveFunctions();
+  const [activeTab, setActiveTab] = useState(0);
 
   const {
     onAddVoyageLeg,
@@ -25,15 +27,18 @@ const CalculationInput = () => {
     editAllVoyageLegs,
     overrideVesselInformation,
     overrideVoyageLegs,
+    setInputType,
   } = useContext(CalculationContext);
 
   return (
     <Container>
       <Tabs
-        initialTab={0}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
         headers={[
           t("calculationInput.information"),
           t("calculationInput.route"),
+          t("calculationInput.newDriveTrain"),
         ]}
       >
         <Vessel
@@ -41,6 +46,8 @@ const CalculationInput = () => {
           data={vesselInformation}
           updateData={onSetVesselInformation}
           overrideVesselInformation={overrideVesselInformation}
+          setActiveTab={setActiveTab}
+          onCancel={() => setInputType(null)}
         />
         <Voyage
           overrideVoyageLegs={overrideVoyageLegs}
@@ -54,13 +61,14 @@ const CalculationInput = () => {
           voyageByMap={voyageByMap}
           onEditAll={editAllVoyageLegs}
         />
+        <CalculationParameters />
       </Tabs>
     </Container>
   );
 };
 
 const Container = styled.div`
-  padding-top: ${({ theme }) => theme.spacing.sm};
+  padding-top: ${({ theme }) => theme.spacing.default};
 `;
 
 export default memo(CalculationInput);

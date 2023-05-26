@@ -48,7 +48,7 @@ const StyledInput = styled.input<Props>`
   :focus {
     outline: 1px solid ${({ theme }) => theme.colors.primary};
   }
-  
+
   :focus::placeholder {
     color: transparent;
   }
@@ -57,8 +57,8 @@ const StyledInput = styled.input<Props>`
     color: ${({ theme }) => theme.text.input.colorPlaceholder};
   }
 
-  ::-moz-placeholder{
-    opacity:1
+  ::-moz-placeholder {
+    opacity: 1;
   }
 
   :disabled {

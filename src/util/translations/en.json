@@ -1,18 +1,27 @@
 {
   "actions": {
     "add": "Add",
-    "submit": "Submit",
-    "clear": "Clear",
     "cancel": "Cancel",
+    "clear": "Clear",
     "delete": "Remove",
     "done": "Done",
     "help": "Help",
     "newRow": "New row",
     "open": "Open",
     "save": "Save",
-    "start": "Start"
+    "start": "Start",
+    "submit": "Submit"
+  },
+  "selectCalculationType": {
+    "calculationInputHeading": "Calculate energy demand",
+    "calculationInputExplanation": "Use this function to calculate your energy use to estimate the dimensions and capacity of an alternative powertrain.",
+    "calculationInputButtonText": "Calculate",
+    "simpleCalculationInputHeading": "Insert existing energy demand",
+    "simpleCalculationInputExplanation": "If the energy consumption is already known, enter it here (m3/nm).",
+    "simpleCalculationInputButtonText": "Insert"
   },
   "calculationInput": {
+    "newDriveTrain": "Input new drive-train",
     "addInList": "Add in list",
     "addOnMap": "Add on map",
     "atBerthLabel": "Time at berth",
@@ -39,11 +48,12 @@
     },
     "information": "Information",
     "inputHours": "Enter hours",
+    "nextTab": "Enter route data",
     "openExplanation": "No data saved",
     "propulsion": {
       "age": "Engine age",
       "count": "No. of engines",
-      "fuelType": "Engine type",
+      "fuelType": "Fuel type",
       "header": "Main Engine Information",
       "power": "Engine power",
       "powerTooltip": "This power corresponds to the installed power per engine (main engine only).",
@@ -96,21 +106,49 @@
     },
     "voyage": {
       "draft": "Draft",
+      "editAll": "Edit all",
       "length": "Distance",
-      "speed": "Speed",
-      "editAll": "Edit all"
+      "speed": "Speed"
     }
   },
+  "simpleVessel": {
+    "heading": "Insert existing energy demand",
+    "fuelTypeLabel": "Fuel type",
+    "averageFuelConsumptionLabel": "Average fuel consumption",
+    "installedEnginePowerLabel": "Installed engine power"
+  },
+
+  "calculationParameters": {
+    "heading": "Alternative drive-train",
+    "explanation": "In this section, the parameters that are the basis for the calculations of the alternative powertrain is shown (either for battery or hydrogen). If you wish to change any of the parameters, do so under the respective fields.",
+    "weightLabel": "Weight",
+    "capacityLabel": "Capacity",
+    "volumeLabel": "Volume",
+    "fuelCell": {
+      "heading": "Fuel cell system",
+      "fuelCellEfficiencyLabel": "Fuel cell efficiency",
+      "installedPowerLabel": "Installed power"
+    },
+    "batterySystem": {
+      "heading": "Battery system",
+      "depthOfDischargeLabel": "TBD:Depth of discharge"
+    },
+    "hydrogenStorageTank": {
+      "heading": "Hydrogen storage tanks"
+    }
+  },
+
   "calculationResult": {
     "batterySystem": "Battery system",
     "capacity": "Capacity",
     "draftChange": "Change in draft",
     "electricalEngines": "Electric motors",
-    "electricity": "Calculation Electricity",
+    "electricity": "Battery system",
     "engineCount": "Engine count",
     "fuelcellSystem": "Fuel cell system",
     "gastanks": "Hydrogen storage",
-    "hydrogen": "Calculation Hydrogen",
+    "hydrogen": "Fuel cell system",
+    "hydrogenHeading": "Hydrogen",
     "power": "Installed power",
     "powerPerEngine": "Installed power",
     "summation": "Summary",
@@ -135,10 +173,10 @@
     "weightPerEngine": "Motor weight"
   },
   "general": {
+    "error": "Something went wrong",
     "no": "No",
     "projectName": "FEIM - Future energy infrastructure: Maritime",
-    "yes": "Yes",
-    "error": "Something went wrong"
+    "yes": "Yes"
   },
   "helpDialog": {
     "contact": {
@@ -178,28 +216,30 @@
     }
   },
   "infrastructure": {
-    "name": "Name",
-    "nameHeading": "What is the infrastructure called?",
+    "addOnMap": "Add on map",
     "capacity": "Capacity",
     "capacityHeading": "What is the capacity of the infrastructure?",
+    "latitude": "Latitude",
+    "locationHeading": "Place the infrastructure",
+    "longitude": "Longitude",
+    "name": "Name",
+    "nameHeading": "What is the infrastructure called?",
     "operational": "Operational",
-    "public": "Public",
-    "publicHeading": "Is the infrastructure open to the public?",
-    "operationalHeading": "Is it an existing or upcoming installation?",
     "operationalFrom": "Operational from",
     "operationalFromYear": "Operational from year",
-    "plannedOperationalFromYear": "Planned to be operational from year",
+    "operationalHeading": "Is it an existing or upcoming installation?",
     "operationalInstallation": "Existing installation",
     "plannedInstallation": "Planned installation",
-    "locationHeading": "Place the infrastructure",
-    "latitude": "Latitude",
-    "longitude": "Longitude",
-    "addOnMap": "Add on map",
-    "type": "Type",
-    "typeHeading": "Which category does the infrastructure belong to?",
+    "plannedOperationalFromYear": "Planned to be operational from year",
+    "public": "Public",
+    "publicHeading": "Is the infrastructure open to the public?",
+    "publicLabel": "Yes, it is open to the public",
+    "submitInfrastructureSuccess": "",
     "subtype": "Subtype",
     "subtypeHeading": "Select the type of infrastructure",
     "subtypeHelpDescription": "Please, select category above to see options.",
+    "type": "Type",
+    "typeHeading": "Which category does the infrastructure belong to?",
     "website": "Website",
     "websiteHeading": "Website for more information",
     "hydrogenCapacityPerDay": "kgH2/day",
@@ -238,7 +278,6 @@
     "scenario": "Scenario analysis"
   },
   "typesubtype": {
-    "vessel": "Vessel",
     "charging": "Charging",
     "chargingelectricity": "Charging station",
     "compressed": "Compressed",
@@ -248,6 +287,7 @@
     "landcurrent": "Land current",
     "landcurrentelectricity": "Land current",
     "liquid": "Liquid",
-    "liquidhydrogen": "Liquid hydrogen"
+    "liquidhydrogen": "Liquid hydrogen",
+    "vessel": "Vessel"
   }
 }
