@@ -126,14 +126,26 @@
     "fuelCell": {
       "heading": "Bränslecellsystem",
       "fuelCellEfficiencyLabel": "Verkningsgrad",
-      "installedPowerLabel": "Installerad effekt"
+      "fuelCellEfficiencyTooltip": "Bränslecellsytemets verkningsgrad",
+      "installedPowerLabel": "Installerad effekt",
+      "installedPowerTooltip": "Installerad effekt per bränslecellsystem/enhet enligt leverantör.",
+      "volumeTooltip": "Volym per bränslecellsystem/enhet enligt leverantör.",
+      "weightTooltip": "Vikt per bränslecellsystem/enhet enligt leverantör."
     },
     "batterySystem": {
       "heading": "Batterisystem",
-      "depthOfDischargeLabel": "TBD:Depth of discharge"
+      "volumeTooltip": "Volym per batterisystem/enhet enligt leverantör.",
+      "capacityTooltip": "Kapacitet per batterisystem/enhet enligt leverantör (kWh).",
+      "depthOfDischargeLabel": "Depth of discharge",
+      "depthOfDischargeTooltip": "Depth of discharge (DoD) för batterisystemet enligt leverantör.",
+      "weightTooltip": "Vikt per batterisystem/enhet enligt leverantör."
     },
     "hydrogenStorageTank": {
-      "heading": "Vätgastankar"
+      "heading": "Vätgastankar",
+      "volumeTooltip": "Volym per vätgastank enligt leverantör.",
+      "capacityLabel": "Lagringskapacitet",
+      "capacityTooltip": "Vikt vätgas som ryms i tanken enligt leverantör.",
+      "weightTooltip": "Vätgastankens vikt exklusive vätgasen enligt leverantör."
     }
   },
   "calculationResult": {
