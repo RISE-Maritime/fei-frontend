@@ -127,14 +127,26 @@
     "fuelCell": {
       "heading": "Fuel cell system",
       "fuelCellEfficiencyLabel": "Fuel cell efficiency",
-      "installedPowerLabel": "Installed power"
+      "fuelCellEfficiencyTooltip": "Efficiency of the fuel cell system",
+      "installedPowerLabel": "Installed power",
+      "installedPowerTooltip": "Installed power for each fuel cell system/unit according to the supplier.",
+      "volumeTooltip": "Volume per fuel cell system/unit according to the supplier.",
+      "weightTooltip": "Weight per fuel cell system/unit according to the supplier."
     },
     "batterySystem": {
       "heading": "Battery system",
-      "depthOfDischargeLabel": "TBD:Depth of discharge"
+      "volumeTooltip": "Volume per battery system/unit according to the supplier.",
+      "capacityTooltip": "Capacity per battery system/unit according to the supplier (kWh).",
+      "depthOfDischargeLabel": "Depth of discharge",
+      "depthOfDischargeTooltip": "Depth of discharge (DoD) for the battery system according to the supplier.",
+      "weightTooltip": "Weight per battery system/unit according to the supplier."
     },
     "hydrogenStorageTank": {
-      "heading": "Hydrogen storage tanks"
+      "heading": "Hydrogen storage tanks",
+      "volumeTooltip": "Volume per hydrogen tank according to the supplier.",
+      "capacityLabel": "Storage capacity",
+      "capacityTooltip": "Weight of hydrogen that can be stored in the tank according to the supplier.",
+      "weightTooltip": "The weight of the hydrogen tank excluding the stored hydrogen according to the supplier."
     }
   },
 
