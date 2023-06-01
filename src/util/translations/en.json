@@ -12,16 +12,7 @@
     "start": "Start",
     "submit": "Submit"
   },
-  "selectCalculationType": {
-    "calculationInputHeading": "Calculate energy demand",
-    "calculationInputExplanation": "Use this function to calculate your energy use to estimate the dimensions and capacity of an alternative powertrain.",
-    "calculationInputButtonText": "Calculate",
-    "simpleCalculationInputHeading": "Insert existing energy demand",
-    "simpleCalculationInputExplanation": "If the energy consumption is already known, enter it here (m3/nm).",
-    "simpleCalculationInputButtonText": "Insert"
-  },
   "calculationInput": {
-    "newDriveTrain": "Input new drive-train",
     "addInList": "Add in list",
     "addOnMap": "Add on map",
     "atBerthLabel": "Time at berth",
@@ -48,6 +39,7 @@
     },
     "information": "Information",
     "inputHours": "Enter hours",
+    "newDriveTrain": "Input new drive-train",
     "nextTab": "Enter route data",
     "openExplanation": "No data saved",
     "propulsion": {
@@ -83,27 +75,6 @@
       "speedTooltip": "The speed at which the vessel is designed to operate.",
       "type": "Vessel type"
     },
-    "vesselType": {
-      "bulkcarrier": "Bulk carrier",
-      "chemicaltanker": "Chemical tanker",
-      "container": "Container",
-      "cruise": "Cruise",
-      "ferry-pax": "Ferry pax",
-      "ferry-ropax": "Ferry Ro-pax",
-      "generalcargo": "General cargo",
-      "liquifiedgastanker": "Liquified gas tanker",
-      "miscellaneous-fishing": "Fishing",
-      "miscellaneous-other": "Non-seagoing merchant ship",
-      "offshore": "Offshore",
-      "oiltanker": "Oil tanker",
-      "otherliquidstanker": "Other liquids tanker",
-      "refrigeratedcargo": "Refrigerated cargo",
-      "roro": "RoRo",
-      "service-other": "Service, other",
-      "service-tug": "Tug",
-      "vehicle": "Vehicle",
-      "yacht": "Yacht"
-    },
     "voyage": {
       "draft": "Draft",
       "editAll": "Edit all",
@@ -111,45 +82,37 @@
       "speed": "Speed"
     }
   },
-  "simpleVessel": {
-    "heading": "Insert existing energy demand",
-    "fuelTypeLabel": "Fuel type",
-    "averageFuelConsumptionLabel": "Average fuel consumption",
-    "installedEnginePowerLabel": "Installed engine power"
-  },
-
   "calculationParameters": {
-    "heading": "Alternative drive-train",
-    "explanation": "In this section, the parameters that are the basis for the calculations of the alternative powertrain is shown (either for battery or hydrogen). If you wish to change any of the parameters, do so under the respective fields.",
-    "weightLabel": "Weight",
+    "batterySystem": {
+      "capacityTooltip": "Capacity per battery system/unit according to the supplier (kWh).",
+      "depthOfDischargeLabel": "Depth of discharge",
+      "depthOfDischargeTooltip": "Depth of discharge (DoD) for the battery system according to the supplier.",
+      "heading": "Battery system",
+      "volumeTooltip": "Volume per battery system/unit according to the supplier.",
+      "weightTooltip": "Weight per battery system/unit according to the supplier."
+    },
     "capacityLabel": "Capacity",
-    "volumeLabel": "Volume",
+    "explanation": "In this section, the parameters that are the basis for the calculations of the alternative powertrain is shown (either for battery or hydrogen). If you wish to change any of the parameters, do so under the respective fields.",
     "fuelCell": {
-      "heading": "Fuel cell system",
       "fuelCellEfficiencyLabel": "Fuel cell efficiency",
       "fuelCellEfficiencyTooltip": "Efficiency of the fuel cell system",
+      "heading": "Fuel cell system",
       "installedPowerLabel": "Installed power",
       "installedPowerTooltip": "Installed power for each fuel cell system/unit according to the supplier.",
       "volumeTooltip": "Volume per fuel cell system/unit according to the supplier.",
       "weightTooltip": "Weight per fuel cell system/unit according to the supplier."
     },
-    "batterySystem": {
-      "heading": "Battery system",
-      "volumeTooltip": "Volume per battery system/unit according to the supplier.",
-      "capacityTooltip": "Capacity per battery system/unit according to the supplier (kWh).",
-      "depthOfDischargeLabel": "Depth of discharge",
-      "depthOfDischargeTooltip": "Depth of discharge (DoD) for the battery system according to the supplier.",
-      "weightTooltip": "Weight per battery system/unit according to the supplier."
-    },
+    "heading": "Alternative drive-train",
     "hydrogenStorageTank": {
-      "heading": "Hydrogen storage tanks",
-      "volumeTooltip": "Volume per hydrogen tank according to the supplier.",
       "capacityLabel": "Storage capacity",
       "capacityTooltip": "Weight of hydrogen that can be stored in the tank according to the supplier.",
+      "heading": "Hydrogen storage tanks",
+      "volumeTooltip": "Volume per hydrogen tank according to the supplier.",
       "weightTooltip": "The weight of the hydrogen tank excluding the stored hydrogen according to the supplier."
-    }
+    },
+    "volumeLabel": "Volume",
+    "weightLabel": "Weight"
   },
-
   "calculationResult": {
     "batterySystem": "Battery system",
     "capacity": "Capacity",
@@ -231,6 +194,13 @@
     "addOnMap": "Add on map",
     "capacity": "Capacity",
     "capacityHeading": "What is the capacity of the infrastructure?",
+    "capacityTooltipElectricity": "Installed power",
+    "capacityTooltipElectricityVessel": "Total bunker capacity",
+    "capacityTooltipHydrogen": "Maximal hydrogen capacity per day",
+    "capacityTooltipHydrogenVessel": "Total battery capacity",
+    "hydrogenCapacityPerDay": "kgH2/day",
+    "isNotPublicLabel": "No",
+    "isPublicLabel": "Yes",
     "latitude": "Latitude",
     "locationHeading": "Place the infrastructure",
     "longitude": "Longitude",
@@ -246,6 +216,8 @@
     "public": "Public",
     "publicHeading": "Is the infrastructure open to the public?",
     "publicLabel": "Yes, it is open to the public",
+    "submitInfrastructure": "Submit infrastructure",
+    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators.",
     "submitInfrastructureSuccess": "",
     "subtype": "Subtype",
     "subtypeHeading": "Select the type of infrastructure",
@@ -253,16 +225,7 @@
     "type": "Type",
     "typeHeading": "Which category does the infrastructure belong to?",
     "website": "Website",
-    "websiteHeading": "Website for more information",
-    "hydrogenCapacityPerDay": "kgH2/day",
-    "capacityTooltipHydrogen": "Maximal hydrogen capacity per day",
-    "capacityTooltipHydrogenVessel": "Total battery capacity",
-    "capacityTooltipElectricity": "Installed power",
-    "capacityTooltipElectricityVessel": "Total bunker capacity",
-    "isPublicLabel": "Yes",
-    "isNotPublicLabel": "No",
-    "submitInfrastructure": "Submit infrastructure",
-    "submitInfrastructureDescription": "Subtmit an existing or future energy infrastructure to the database. It will be published after being reviewed by the administrators."
+    "websiteHeading": "Website for more information"
   },
   "scenario": {
     "scenarios": {
@@ -284,10 +247,24 @@
     "results_one": "{{count}} result",
     "results_other": "{{count}} results"
   },
+  "selectCalculationType": {
+    "calculationInputButtonText": "Calculate",
+    "calculationInputExplanation": "Use this function to calculate your energy use to estimate the dimensions and capacity of an alternative powertrain.",
+    "calculationInputHeading": "Calculate energy demand",
+    "simpleCalculationInputButtonText": "Insert",
+    "simpleCalculationInputExplanation": "If the energy consumption is already known, enter it here (m3/nm).",
+    "simpleCalculationInputHeading": "Insert existing energy demand"
+  },
   "sidemenu": {
     "calculation": "Calculate powertrain",
     "infrastructure": "Infrastructure map",
     "scenario": "Scenario analysis"
+  },
+  "simpleVessel": {
+    "averageFuelConsumptionLabel": "Average fuel consumption",
+    "fuelTypeLabel": "Fuel type",
+    "heading": "Insert existing energy demand",
+    "installedEnginePowerLabel": "Installed engine power"
   },
   "typesubtype": {
     "charging": "Charging",
