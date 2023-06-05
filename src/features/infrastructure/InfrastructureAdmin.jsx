@@ -112,8 +112,7 @@ const validateCoordinate = [
   required("Mandatory input."),
 ];
 const validateCapacity = [
-  minValue(100, "Must be a value between 100 and 10,0000"),
-  maxValue(10000, "Must be a value between 100 and 10,0000"),
+  minValue(1, "Must be a value between 100 and 10,0000"),
   required("Mandatory input."),
 ];
 const validateOperationalFrom = [
