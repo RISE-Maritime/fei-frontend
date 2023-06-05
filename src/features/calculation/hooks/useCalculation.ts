@@ -7,8 +7,7 @@ import {
 import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions";
 
 const useCalculation = (
-  defaultReferenceValues: ReferenceValues,
-  referenceValuesLoading: boolean
+  defaultReferenceValues: ReferenceValues | undefined
 ) => {
   const { isIndexActive, setIndexActive } = useActiveFunctions();
   const [voyageLegs, setVoyageLegs] = useState<Array<Partial<VoyageLeg>>>([]);

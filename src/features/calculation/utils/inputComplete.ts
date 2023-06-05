@@ -28,9 +28,7 @@ const inputComplete = (
     !!vessel.propulsion_engine_age &&
     !!vessel.propulsion_engine_power &&
     !!vessel.propulsion_engine_type &&
-    !!vessel.propulsion_engine_fuel_type &&
-    !!vessel.type &&
-    !!vessel.size;
+    !!vessel.propulsion_engine_fuel_type;
 
   if (voyage) {
     fullCalculationDone =
