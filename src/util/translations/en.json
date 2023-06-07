@@ -75,27 +75,6 @@
       "speedTooltip": "The speed at which the vessel is designed to operate.",
       "type": "Vessel type"
     },
-    "vesselType": {
-      "bulkcarrier": "Bulk carrier",
-      "chemicaltanker": "Chemical tanker",
-      "container": "Container",
-      "cruise": "Cruise",
-      "ferry-pax": "Ferry pax",
-      "ferry-ropax": "Ferry Ro-pax",
-      "generalcargo": "General cargo",
-      "liquifiedgastanker": "Liquified gas tanker",
-      "miscellaneous-fishing": "Fishing",
-      "miscellaneous-other": "Non-seagoing merchant ship",
-      "offshore": "Offshore",
-      "oiltanker": "Oil tanker",
-      "otherliquidstanker": "Other liquids tanker",
-      "refrigeratedcargo": "Refrigerated cargo",
-      "roro": "RoRo",
-      "service-other": "Service, other",
-      "service-tug": "Tug",
-      "vehicle": "Vehicle",
-      "yacht": "Yacht"
-    },
     "voyage": {
       "draft": "Draft",
       "editAll": "Edit all",
@@ -105,19 +84,31 @@
   },
   "calculationParameters": {
     "batterySystem": {
-      "depthOfDischargeLabel": "TBD:Depth of discharge",
-      "heading": "Battery system"
+      "capacityTooltip": "Capacity per battery system/unit according to the supplier (kWh).",
+      "depthOfDischargeLabel": "Depth of discharge",
+      "depthOfDischargeTooltip": "Depth of discharge (DoD) for the battery system according to the supplier.",
+      "heading": "Battery system",
+      "volumeTooltip": "Volume per battery system/unit according to the supplier.",
+      "weightTooltip": "Weight per battery system/unit according to the supplier."
     },
     "capacityLabel": "Capacity",
     "explanation": "In this section, the parameters that are the basis for the calculations of the alternative powertrain is shown (either for battery or hydrogen). If you wish to change any of the parameters, do so under the respective fields.",
     "fuelCell": {
       "fuelCellEfficiencyLabel": "Fuel cell efficiency",
+      "fuelCellEfficiencyTooltip": "Efficiency of the fuel cell system",
       "heading": "Fuel cell system",
-      "installedPowerLabel": "Installed power"
+      "installedPowerLabel": "Installed power",
+      "installedPowerTooltip": "Installed power for each fuel cell system/unit according to the supplier.",
+      "volumeTooltip": "Volume per fuel cell system/unit according to the supplier.",
+      "weightTooltip": "Weight per fuel cell system/unit according to the supplier."
     },
     "heading": "Alternative drive-train",
     "hydrogenStorageTank": {
-      "heading": "Hydrogen storage tanks"
+      "capacityLabel": "Storage capacity",
+      "capacityTooltip": "Weight of hydrogen that can be stored in the tank according to the supplier.",
+      "heading": "Hydrogen storage tanks",
+      "volumeTooltip": "Volume per hydrogen tank according to the supplier.",
+      "weightTooltip": "The weight of the hydrogen tank excluding the stored hydrogen according to the supplier."
     },
     "volumeLabel": "Volume",
     "weightLabel": "Weight"

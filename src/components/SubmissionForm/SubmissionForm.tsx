@@ -62,7 +62,7 @@ const SubmissionForm = () => {
   } = useMutation((data: InfrastructureSubmission) => {
     return fetch("/api/infrastructure", {
       method: "POST",
-      body: humps.decamelize(JSON.stringify(data)),
+      body: JSON.stringify(humps.decamelizeKeys(data)),
       headers: {
         "Content-Type": "application/json",
       },

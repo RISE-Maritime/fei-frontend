@@ -75,27 +75,6 @@
       "speedTooltip": "Den fart som fartyget är designat för att framföras i.",
       "type": "Fartygstyp"
     },
-    "vesselType": {
-      "bulkcarrier": "Bulkfartyg",
-      "chemicaltanker": "Kemikalietanker",
-      "container": "Container",
-      "cruise": "Kryssningsfartyg",
-      "ferry-pax": "Passagerarfärja",
-      "ferry-ropax": "Ro-pax",
-      "generalcargo": "Allmänt gods",
-      "liquifiedgastanker": "Flytande gas",
-      "miscellaneous-fishing": "Fiske",
-      "miscellaneous-other": "Icke-havsgående handelsfartyg",
-      "offshore": "Offshore",
-      "oiltanker": "Oljetanker",
-      "otherliquidstanker": "Andra vätskor",
-      "refrigeratedcargo": "Kyllast",
-      "roro": "RoRo",
-      "service-other": "Service, annat",
-      "service-tug": "Bogserbåt",
-      "vehicle": "Fordon",
-      "yacht": "Yacht"
-    },
     "voyage": {
       "draft": "Djupg.",
       "editAll": "Redigera alla",
@@ -105,19 +84,31 @@
   },
   "calculationParameters": {
     "batterySystem": {
-      "depthOfDischargeLabel": "TBD:Depth of discharge",
-      "heading": "Batterisystem"
+      "capacityTooltip": "Kapacitet per batterisystem/enhet enligt leverantör (kWh).",
+      "depthOfDischargeLabel": "Depth of discharge",
+      "depthOfDischargeTooltip": "Depth of discharge (DoD) för batterisystemet enligt leverantör.",
+      "heading": "Batterisystem",
+      "volumeTooltip": "Volym per batterisystem/enhet enligt leverantör.",
+      "weightTooltip": "Vikt per batterisystem/enhet enligt leverantör."
     },
     "capacityLabel": "Kapacitet",
     "explanation": "Nedan visas de parametrar som ligger till grund för beräkningarna av den alternativa drivlinan (antingen för batteridrift eller vätgas). Önskar du ändra någon av parametrarna gör du det under respektive fält.",
     "fuelCell": {
       "fuelCellEfficiencyLabel": "Verkningsgrad",
+      "fuelCellEfficiencyTooltip": "Bränslecellsytemets verkningsgrad",
       "heading": "Bränslecellsystem",
-      "installedPowerLabel": "Installerad effekt"
+      "installedPowerLabel": "Installerad effekt",
+      "installedPowerTooltip": "Installerad effekt per bränslecellsystem/enhet enligt leverantör.",
+      "volumeTooltip": "Volym per bränslecellsystem/enhet enligt leverantör.",
+      "weightTooltip": "Vikt per bränslecellsystem/enhet enligt leverantör."
     },
     "heading": "Alternativ drivlina",
     "hydrogenStorageTank": {
-      "heading": "Vätgastankar"
+      "capacityLabel": "Lagringskapacitet",
+      "capacityTooltip": "Vikt vätgas som ryms i tanken enligt leverantör.",
+      "heading": "Vätgastankar",
+      "volumeTooltip": "Volym per vätgastank enligt leverantör.",
+      "weightTooltip": "Vätgastankens vikt exklusive vätgasen enligt leverantör."
     },
     "volumeLabel": "Volym",
     "weightLabel": "Vikt"

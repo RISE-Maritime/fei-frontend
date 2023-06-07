@@ -3,8 +3,6 @@ import {
   ENGINE_AGE,
   ENGINE_FUEL_TYPES,
   ENGINE_TYPES,
-  UNIT_PER_VESSEL_TYPE,
-  VESSEL_TYPE,
 } from "../model/vesselInformation";
 import { CalculationVessel } from "../types/calculationTypes";
 import { Flex, Grid } from "../../../common/containers";
@@ -46,49 +44,6 @@ const Vessel: React.FC<Props> = ({
 
   const { savedVesselName, setSavedVesselName } = useContext(
     CalculationNameContext
-  );
-
-  /*
-  const vesselTypeTranslations = new Map(
-    Object.entries({
-      bulk_carrier: t("calculationInput.vesselType.bulkcarrier"),
-      chemical_tanker: t("calculationInput.vesselType.chemicaltanker"),
-      container: t("calculationInput.vesselType.container"),
-      general_cargo: t("calculationInput.vesselType.generalcargo"),
-      liquified_gas_tanker: t("calculationInput.vesselType.liquifiedgastanker"),
-      oil_tanker: t("calculationInput.vesselType.oiltanker"),
-      other_liquids_tanker: t("calculationInput.vesselType.otherliquidstanker"),
-      "ferry-pax": t("calculationInput.vesselType.ferry-pax"),
-      cruise: t("calculationInput.vesselType.cruise"),
-      "ferry-ropax": t("calculationInput.vesselType.ferry-ropax"),
-      refrigerated_cargo: t("calculationInput.vesselType.refrigeratedcargo"),
-      roro: t("calculationInput.vesselType.roro"),
-      vehicle: t("calculationInput.vesselType.vehicle"),
-      yacht: t("calculationInput.vesselType.yacht"),
-      "miscellaneous-fishing": t(
-        "calculationInput.vesselType.miscellaneous-fishing"
-      ),
-      "service-tug": t("calculationInput.vesselType.service-tug"),
-      offshore: t("calculationInput.vesselType.offshore"),
-      "service-other": t("calculationInput.vesselType.service-other"),
-      "miscellaneous-other": t(
-        "calculationInput.vesselType.miscellaneous-other"
-      ),
-    })
-  )
-  */
-
-  const vesselTypeTranslations = new Map(
-    Object.entries({
-      yacht: t("calculationInput.vesselType.yacht"),
-      "miscellaneous-fishing": t(
-        "calculationInput.vesselType.miscellaneous-fishing"
-      ),
-      "service-other": t("calculationInput.vesselType.service-other"),
-      "miscellaneous-other": t(
-        "calculationInput.vesselType.miscellaneous-other"
-      ),
-    })
   );
 
   const engineTypeTranslations = new Map([
@@ -160,33 +115,6 @@ const Vessel: React.FC<Props> = ({
         />
       </Flex>
       <StyledGrid columnsTemplate="50% 1fr" gap="default">
-        <Label label={t("calculationInput.vessel.type")}>
-          <Select
-            side="bottom"
-            items={VESSEL_TYPE.flatMap((category) =>
-              category.types.flatMap((type) => ({
-                name: vesselTypeTranslations.get(type) ?? "Translation missing",
-                key: type,
-              }))
-            )}
-            selectedItem={data.type ?? null}
-            onChange={(value) => updateData("type", value)}
-          />
-        </Label>
-        <Label
-          label={t("calculationInput.vessel.size")}
-          tooltip={t("calculationInput.vessel.sizeTooltip")}
-        >
-          <Input
-            unit={UNIT_PER_VESSEL_TYPE[data.type ?? "missing"]}
-            disabled={!data.type}
-            type="number"
-            value={data.size ?? ""}
-            onChange={(e) =>
-              updateData("size", parseFloat(e.target.value), true)
-            }
-          />
-        </Label>
         <Label
           label={t("calculationInput.vessel.length")}
           tooltip={t("calculationInput.vessel.lengthTooltip")}
