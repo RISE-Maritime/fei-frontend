@@ -1,6 +1,6 @@
 import styled from "styled-components"
 import { latLngToCell } from "h3-js"
-import useScenarioData, { Entry } from "../hooks/useScenarioData"
+import useScenarioData, { H3CellAggregation } from "../hooks/useScenarioData"
 import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions"
 import { useTranslation } from "react-i18next"
 
@@ -9,11 +9,11 @@ type Props = {
   lng: number | undefined
   x: number | undefined
   y: number | undefined
-  setSelectedHex: (entry: Entry | null) => void
+  setSelectedHex: (cellAggregation: H3CellAggregation | null) => void
 }
 
 export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
-  const { data, scenarios } = useScenarioData()
+  const { data } = useScenarioData()
   const { isIndexActive } = useActiveFunctions()
   const { t } = useTranslation()
 
@@ -21,8 +21,8 @@ export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
 
   if (!lat || !lng || !x || !y) return null
 
-  const cell = latLngToCell(lat, lng, 5)
-  const entry = data.find(e => e.hexIds.includes(cell))
+  const cell = latLngToCell(lat, lng, 6)
+  const entry = data?.h3cells.find(e => e.h3cell.includes(cell))
 
   if (!entry) {
     setSelectedHex(null)
@@ -33,21 +33,26 @@ export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
 
   return (
     <Popup style={{ left: x + 20, top: y + 20 }}>
-      {scenarios.map(attr => (
-        <Row key={attr}>
-          <Text key={attr}>{t(`scenario.scenarios.${attr}` as any)}:</Text>
-          <Text>
-            <b>{Math.round((entry[attr] as number) / 1000)}k</b>
-          </Text>
-        </Row>
-      ))}
+      <Row>
+        <Label>{t("scenario.energy")}:</Label>
+        <Text>
+          <b>{Math.round(entry.energy).toLocaleString(t("locale"))} kWh</b>
+        </Text>
+      </Row>
+      {/* <Row>
+        <Text>ÖVERSÄTT: C02</Text>
+        <Text>
+          <b>{Math.round(entry.carbonDioxide)}</b>
+        </Text>
+      </Row> */}
     </Popup>
   )
 }
 
 const Popup = styled.div`
   position: absolute;
-  padding: 0.5em 1em;
+  padding: ${({ theme }) => theme.spacing.xxs} ${({ theme }) =>
+  theme.spacing.xs};
   background-color: ${({ theme }) => theme.colors.greyDark};
   color: ${({ theme }) => theme.colors.white}
   z-index: ${({ theme }) => theme.zIndex.popover};
@@ -63,4 +68,8 @@ const Text = styled.p`
   color: white;
   padding: 0;
   margin: 0;
+`
+
+const Label = styled(Text)`
+  margin-right: ${({ theme }) => theme.spacing.xs};
 `

@@ -12,16 +12,7 @@
     "start": "Starta",
     "submit": "Skicka"
   },
-  "selectCalculationType": {
-    "calculationInputHeading": "Beräkna energianvändning",
-    "calculationInputExplanation": "Använd denna funktion för att beräkna din energianvändning för att uppskatta dimensioner och kapacitet för en alternativ drivlina.",
-    "calculationInputButtonText": "Beräkna",
-    "simpleCalculationInputHeading": "Ange energianvändning",
-    "simpleCalculationInputExplanation": "Är energianvändningen redan känd ange den här (m3/nm).",
-    "simpleCalculationInputButtonText": "Ange"
-  },
   "calculationInput": {
-    "newDriveTrain": "Indata ny drivlina",
     "addInList": "Lägg till i lista",
     "addOnMap": "Lägg till i karta",
     "atBerthLabel": "Vid kaj",
@@ -48,6 +39,7 @@
     },
     "information": "Information",
     "inputHours": "Fyll i timmar",
+    "newDriveTrain": "Indata ny drivlina",
     "nextTab": "Redigera rutt",
     "openExplanation": "Ingen data sparad",
     "propulsion": {
@@ -111,30 +103,24 @@
       "speed": "Hast."
     }
   },
-  "simpleVessel": {
-    "heading": "Ange energianvändning",
-    "fuelTypeLabel": "Bränsletyp",
-    "averageFuelConsumptionLabel": "Genomsnittlig bränsleförbrukning",
-    "installedEnginePowerLabel": "Installerad effekt"
-  },
   "calculationParameters": {
-    "heading": "Alternativ drivlina",
-    "explanation": "Nedan visas de parametrar som ligger till grund för beräkningarna av den alternativa drivlinan (antingen för batteridrift eller vätgas). Önskar du ändra någon av parametrarna gör du det under respektive fält.",
-    "weightLabel": "Vikt",
+    "batterySystem": {
+      "depthOfDischargeLabel": "TBD:Depth of discharge",
+      "heading": "Batterisystem"
+    },
     "capacityLabel": "Kapacitet",
-    "volumeLabel": "Volym",
+    "explanation": "Nedan visas de parametrar som ligger till grund för beräkningarna av den alternativa drivlinan (antingen för batteridrift eller vätgas). Önskar du ändra någon av parametrarna gör du det under respektive fält.",
     "fuelCell": {
-      "heading": "Bränslecellsystem",
       "fuelCellEfficiencyLabel": "Verkningsgrad",
+      "heading": "Bränslecellsystem",
       "installedPowerLabel": "Installerad effekt"
     },
-    "batterySystem": {
-      "heading": "Batterisystem",
-      "depthOfDischargeLabel": "TBD:Depth of discharge"
-    },
+    "heading": "Alternativ drivlina",
     "hydrogenStorageTank": {
       "heading": "Vätgastankar"
-    }
+    },
+    "volumeLabel": "Volym",
+    "weightLabel": "Vikt"
   },
   "calculationResult": {
     "batterySystem": "Batterisystem",
@@ -222,6 +208,8 @@
     "capacityTooltipHydrogen": "Maximal vätgaskpacitet per dygn",
     "capacityTooltipHydrogenVessel": "Total batterikapacitet",
     "hydrogenCapacityPerDay": "kgH2/dygn",
+    "isNotPublicLabel": "Nej",
+    "isPublicLabel": "Ja",
     "latitude": "Latitud",
     "locationHeading": "Placera ut infrastruktur",
     "longitude": "Longitud",
@@ -236,8 +224,6 @@
     "plannedOperationalFromYear": "Planeras tas i drift från år",
     "public": "Publik",
     "publicHeading": "Är infrastrukturen öppen för allmänheten?",
-    "isPublicLabel": "Ja",
-    "isNotPublicLabel": "Nej",
     "submitInfrastructure": "Lämna in infrastruktur",
     "submitInfrastructureDescription": "Lämna in befintlig eller framtida energiinfrastruktur. Den kommer att publiceras efter granskning av administratörerna.",
     "submitInfrastructureSuccess": "Tack för ditt bidrag!",
@@ -249,12 +235,27 @@
     "website": "Websida",
     "websiteHeading": "Hemsida för mer information"
   },
+  "locale": "sv-SE",
   "scenario": {
+    "energy": "Energi",
+    "loading": "Laddar...",
+    "pastMonths_one": "Visar data från föregående månad",
+    "pastMonths_other": "Visar data från föregående {{count}} månader",
     "scenarios": {
       "accSpeed": "Ackumulerad fart",
       "emissions": "Utsläpp"
     },
-    "total": "Totalt"
+    "shipCategories": {
+      "all": "Alla",
+      "generalCargo": "General cargo",
+      "highSpeedCrafts": "High speed crafts",
+      "misc": "Övrigt",
+      "passenger": "Passenger",
+      "specialCrafts": "Special",
+      "tanker": "Tanker"
+    },
+    "shipCategoriesLabel": "Filtrera på fartygstyp",
+    "totalEnergy": "Total energianvändning"
   },
   "search": {
     "filter": "Filtrera",
@@ -267,10 +268,24 @@
     "results_one": "{{count}} träff",
     "results_other": "{{count}} träffar"
   },
+  "selectCalculationType": {
+    "calculationInputButtonText": "Beräkna",
+    "calculationInputExplanation": "Använd denna funktion för att beräkna din energianvändning för att uppskatta dimensioner och kapacitet för en alternativ drivlina.",
+    "calculationInputHeading": "Beräkna energianvändning",
+    "simpleCalculationInputButtonText": "Ange",
+    "simpleCalculationInputExplanation": "Är energianvändningen redan känd ange den här (m3/nm).",
+    "simpleCalculationInputHeading": "Ange energianvändning"
+  },
   "sidemenu": {
     "calculation": "Beräknad drivlina",
     "infrastructure": "Infrastrukturkarta",
     "scenario": "Scenarioanalys"
+  },
+  "simpleVessel": {
+    "averageFuelConsumptionLabel": "Genomsnittlig bränsleförbrukning",
+    "fuelTypeLabel": "Bränsletyp",
+    "heading": "Ange energianvändning",
+    "installedEnginePowerLabel": "Installerad effekt"
   },
   "typesubtype": {
     "charging": "Laddstation",
