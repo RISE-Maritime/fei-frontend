@@ -1,42 +1,42 @@
-import styled from "styled-components"
-import { latLngToCell } from "h3-js"
-import useScenarioData, { H3CellAggregation } from "../hooks/useScenarioData"
-import useActiveFunctions from "../../../components/Sidemenu/useActiveFunctions"
-import { useTranslation } from "react-i18next"
+import styled from 'styled-components';
+import { latLngToCell } from 'h3-js';
+import useScenarioData, { H3CellAggregation } from '../hooks/useScenarioData';
+import useActiveFunctions from '../../../components/Sidemenu/useActiveFunctions';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
-  lat: number | undefined
-  lng: number | undefined
-  x: number | undefined
-  y: number | undefined
-  setSelectedHex: (cellAggregation: H3CellAggregation | null) => void
-}
+  lat: number | undefined;
+  lng: number | undefined;
+  x: number | undefined;
+  y: number | undefined;
+  setSelectedHex: (cellAggregation: H3CellAggregation | null) => void;
+};
 
 export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
-  const { data } = useScenarioData()
-  const { isIndexActive } = useActiveFunctions()
-  const { t } = useTranslation()
+  const { data } = useScenarioData();
+  const { isIndexActive } = useActiveFunctions();
+  const { t } = useTranslation();
 
-  if (!isIndexActive(1)) return null
+  if (!isIndexActive(1)) return null;
 
-  if (!lat || !lng || !x || !y) return null
+  if (!lat || !lng || !x || !y) return null;
 
-  const cell = latLngToCell(lat, lng, 6)
-  const entry = data?.h3cells.find(e => e.h3cell.includes(cell))
+  const cell = latLngToCell(lat, lng, 6);
+  const entry = data?.h3cells.find((e) => e.h3cell.includes(cell));
 
   if (!entry) {
-    setSelectedHex(null)
-    return null
+    setSelectedHex(null);
+    return null;
   }
 
-  setSelectedHex(entry)
+  setSelectedHex(entry);
 
   return (
     <Popup style={{ left: x + 20, top: y + 20 }}>
       <Row>
-        <Label>{t("scenario.energy")}:</Label>
+        <Label>{t('scenario.energy')}:</Label>
         <Text>
-          <b>{Math.round(entry.energy).toLocaleString(t("locale"))} kWh</b>
+          <b>{Math.round(entry.energy).toLocaleString(t('locale'))} kWh</b>
         </Text>
       </Row>
       {/* <Row>
@@ -46,7 +46,7 @@ export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
         </Text>
       </Row> */}
     </Popup>
-  )
+  );
 }
 
 const Popup = styled.div`
@@ -57,19 +57,19 @@ const Popup = styled.div`
   color: ${({ theme }) => theme.colors.white}
   z-index: ${({ theme }) => theme.zIndex.popover};
   pointer-events: none
-`
+`;
 
 const Row = styled.div`
   display: flex;
   justify-content: space-between;
-`
+`;
 
 const Text = styled.p`
   color: white;
   padding: 0;
   margin: 0;
-`
+`;
 
 const Label = styled(Text)`
   margin-right: ${({ theme }) => theme.spacing.xs};
-`
+`;
