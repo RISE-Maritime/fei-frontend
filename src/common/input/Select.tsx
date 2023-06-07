@@ -1,21 +1,21 @@
-import React from "react"
-import styled from "styled-components/macro"
-import * as RadixSelect from "@radix-ui/react-select"
-import { Icon } from "../components"
-import { faChevronDown } from "@fortawesome/free-solid-svg-icons"
+import React from 'react';
+import styled from 'styled-components/macro';
+import * as RadixSelect from '@radix-ui/react-select';
+import { Icon } from '../components';
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 
 export type SelectItemProp<T extends string> = {
-  name: string
-  key: T
-}
+  name: string;
+  key: T;
+};
 
 type Props<T extends string> = {
-  items: SelectItemProp<T>[]
-  selectedItem: T | null | undefined
-  side?: "bottom" | "top" | "right" | "left"
-  onChange: (value: T) => void
-  disabled?: boolean
-}
+  items: SelectItemProp<T>[];
+  selectedItem: T | null | undefined;
+  side?: 'bottom' | 'top' | 'right' | 'left';
+  onChange: (value: T) => void;
+  disabled?: boolean;
+};
 
 const Select = <T extends string>({
   items,
@@ -38,25 +38,25 @@ const Select = <T extends string>({
       </SelectTrigger>
       <SelectPortal>
         <SelectContent
-          position={side != null ? "popper" : undefined}
+          position={side != null ? 'popper' : undefined}
           side={side}
         >
           <SelectViewPort>
-            {items.map(item => {
+            {items.map((item) => {
               return (
                 <SelectItem key={item.key} value={item.key}>
                   <SelectItemText>{item.name}</SelectItemText>
                 </SelectItem>
-              )
+              );
             })}
           </SelectViewPort>
         </SelectContent>
       </SelectPortal>
     </SelectRoot>
-  )
-}
+  );
+};
 
-const SelectRoot = styled(RadixSelect.Root)``
+const SelectRoot = styled(RadixSelect.Root)``;
 const SelectTrigger = styled(RadixSelect.Trigger)`
   display: inline-flex;
   align-items: center;
@@ -81,19 +81,19 @@ const SelectTrigger = styled(RadixSelect.Trigger)`
   &[data-disabled] {
     background-color: ${({ theme }) => theme.colors.greyLightest};
   }
-`
+`;
 
-const SelectValue = styled(RadixSelect.Value)``
-const SelectIcon = styled(RadixSelect.Icon)``
-const SelectPortal = styled(RadixSelect.Portal)``
+const SelectValue = styled(RadixSelect.Value)``;
+const SelectIcon = styled(RadixSelect.Icon)``;
+const SelectPortal = styled(RadixSelect.Portal)``;
 const SelectContent = styled(RadixSelect.Content)`
   background-color: ${({ theme }) => theme.colors.white};
   box-shadow: 0 0 3px 0 rgba(34, 34, 34, 0.25);
   width: var(--radix-select-trigger-width);
   z-index: ${({ theme }) => theme.zIndex.popover};
-`
+`;
 
-const SelectViewPort = styled(RadixSelect.Viewport)``
+const SelectViewPort = styled(RadixSelect.Viewport)``;
 
 const SelectItem = styled(RadixSelect.Item)`
   font-family: ${({ theme }) => theme.text.input.fontFamily};
@@ -104,7 +104,7 @@ const SelectItem = styled(RadixSelect.Item)`
   color: ${({ theme }) => theme.text.input.color};
   user-select: none; // RadixUI fix for selecting elements behind the popover on click
 
-  &[data-state="checked"] {
+  &[data-state='checked'] {
     background-color: ${({ theme }) => theme.colors.greyLightest};
   }
 
@@ -118,8 +118,8 @@ const SelectItem = styled(RadixSelect.Item)`
     background-color: ${({ theme }) => theme.colors.greyLightest};
     cursor: pointer;
   }
-`
+`;
 
-const SelectItemText = styled(RadixSelect.ItemText)``
+const SelectItemText = styled(RadixSelect.ItemText)``;
 
-export default Select
+export default Select;

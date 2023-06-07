@@ -4,7 +4,7 @@ import React, {
   useContext,
   useMemo,
   useState,
-} from "react"
+} from 'react';
 import MapGL, {
   GeolocateControl,
   Layer,
@@ -12,57 +12,57 @@ import MapGL, {
   Marker,
   Source,
   useMap,
-} from "react-map-gl"
-import VOYAGER from "./voyager.json"
+} from 'react-map-gl';
+import VOYAGER from './voyager.json';
 
-import maplibregl from "maplibre-gl" // ! is important here
+import maplibregl from 'maplibre-gl'; // ! is important here
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
 
-import InfrastructurePin from "./InfrastructurePin"
-import { useRecoilValue } from "recoil"
-import { infrastructureState } from "../../recoil/atoms"
-import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler"
-import CalculationPopup from "./CalculationPopup"
-import useInstallationSelection from "../../features/infrastructure/useInstallationSelection"
-import useFilter from "../../features/infrastructure/useFilter"
-import useActiveFunctions from "../Sidemenu/useActiveFunctions"
-import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit"
-import styled from "styled-components/macro"
-import distance from "@turf/distance"
-import { useHeatmapLayer } from "../../features/scenario/hooks/map"
-import HexTooltip from "../../features/scenario/components/HexTooltip"
-import { H3CellAggregation } from "../../features/scenario/hooks/useScenarioData"
-import { LocationSelectionContext } from "../SubmissionForm/contexts/LocationSelectionHandler"
-import MapLocationSelection from "../SubmissionForm/MapLocationSelection"
+import InfrastructurePin from './InfrastructurePin';
+import { useRecoilValue } from 'recoil';
+import { infrastructureState } from '../../recoil/atoms';
+import { CalculationContext } from '../../features/calculation/contexts/CalculationHandler';
+import CalculationPopup from './CalculationPopup';
+import useInstallationSelection from '../../features/infrastructure/useInstallationSelection';
+import useFilter from '../../features/infrastructure/useFilter';
+import useActiveFunctions from '../Sidemenu/useActiveFunctions';
+import VoyageMapEdit from '../../features/calculation/Components/VoyageMapEdit';
+import styled from 'styled-components/macro';
+import distance from '@turf/distance';
+import { useHeatmapLayer } from '../../features/scenario/hooks/map';
+import HexTooltip from '../../features/scenario/components/HexTooltip';
+import { H3CellAggregation } from '../../features/scenario/hooks/useScenarioData';
+import { LocationSelectionContext } from '../SubmissionForm/contexts/LocationSelectionHandler';
+import MapLocationSelection from '../SubmissionForm/MapLocationSelection';
 
 type VoyagePoint = {
-  key: string
-  lat: number
-  lng: number
-}
+  key: string;
+  lat: number;
+  lng: number;
+};
 
 type MouseCoordinates = {
-  lat: number
-  lng: number
-  x: number
-  y: number
-}
+  lat: number;
+  lng: number;
+  x: number;
+  y: number;
+};
 
 export default function Map() {
   const { selectInstallation, selectedInstallation } =
-    useInstallationSelection()
-  const infrastructure = useRecoilValue(infrastructureState)
+    useInstallationSelection();
+  const infrastructure = useRecoilValue(infrastructureState);
   const { isFilterActive, isAnyFilterActive, operational, filterOperational } =
-    useFilter()
-  const { map } = useMap()
-  const { isIndexActive } = useActiveFunctions()
-  const showScenario = isIndexActive(1)
+    useFilter();
+  const { map } = useMap();
+  const { isIndexActive } = useActiveFunctions();
+  const showScenario = isIndexActive(1);
   const [mouseCoordinates, setMouseCoordinates] =
-    useState<MouseCoordinates | null>(null)
+    useState<MouseCoordinates | null>(null);
   const [selectedScenarioHex, setSelectedScenarioHex] =
-    useState<H3CellAggregation | null>(null)
+    useState<H3CellAggregation | null>(null);
 
-  const heatmapLayer = useHeatmapLayer(selectedScenarioHex)
+  const heatmapLayer = useHeatmapLayer(selectedScenarioHex);
 
   const {
     onAddVoyageLeg,
@@ -71,51 +71,51 @@ export default function Map() {
     onReplaceVoyageLegs,
     editingVoyage,
     voyageByMap,
-  } = useContext(CalculationContext)
+  } = useContext(CalculationContext);
 
   const { onSelectCoordinates, cancelSelection, isSelectingLocation } =
-    useContext(LocationSelectionContext)
+    useContext(LocationSelectionContext);
 
-  const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([])
+  const [voyagePoints, setVoyagePoints] = useState<VoyagePoint[]>([]);
 
   useEffect(() => {
     if (selectedInstallation && map) {
       map.flyTo({
         center: [selectedInstallation.longitude, selectedInstallation.latitude],
         //zoom: 10,
-      })
+      });
     }
-  }, [selectedInstallation, map])
+  }, [selectedInstallation, map]);
 
   useEffect(() => {
     // Add layer if not present
     if (showScenario && !map?.getMap().getLayer(heatmapLayer.id)) {
-      map?.getMap().addLayer(heatmapLayer)
+      map?.getMap().addLayer(heatmapLayer);
     } else if (!showScenario && map?.getMap().getLayer(heatmapLayer.id)) {
-      map?.getMap().removeLayer(heatmapLayer.id)
+      map?.getMap().removeLayer(heatmapLayer.id);
     }
-  }, [map, showScenario, heatmapLayer])
+  }, [map, showScenario, heatmapLayer]);
 
   useEffect(() => {
-    if (voyageLegs.length <= 0) setVoyagePoints([])
-  }, [voyageLegs])
+    if (voyageLegs.length <= 0) setVoyagePoints([]);
+  }, [voyageLegs]);
 
   const pins = useMemo(
     () =>
       isIndexActive(0) // TODO: Don't have to use indexes, should be able to use names as well
         ? Object.values(infrastructure)
             .filter(
-              infra =>
+              (infra) =>
                 !isAnyFilterActive() ||
                 isFilterActive(
-                  `${infra.subtype.replace(" ", "")}${infra.type}` as any
+                  `${infra.subtype.replace(' ', '')}${infra.type}` as any
                 )
             )
             .filter(
-              infra =>
+              (infra) =>
                 !operational || filterOperational(infra.operational_from_year)
             )
-            .map(infra => (
+            .map((infra) => (
               <Marker
                 key={infra.id}
                 longitude={infra.longitude}
@@ -140,57 +140,60 @@ export default function Map() {
       selectedInstallation?.id,
       selectInstallation,
     ]
-  )
+  );
 
   const removeVoyagePoint = useCallback(
     (point: VoyagePoint) => {
-      const pointIndex = voyagePoints.findIndex(p => p.key === point.key)
+      const pointIndex = voyagePoints.findIndex((p) => p.key === point.key);
 
-      const isFirst = pointIndex === 0
-      const isLast = pointIndex === voyagePoints.length - 1
+      const isFirst = pointIndex === 0;
+      const isLast = pointIndex === voyagePoints.length - 1;
 
       const firstPoint = isFirst
         ? voyagePoints[0]
-        : voyagePoints[pointIndex - 1]
-      const secondPoint = isLast ? null : voyagePoints[pointIndex + 1]
+        : voyagePoints[pointIndex - 1];
+      const secondPoint = isLast ? null : voyagePoints[pointIndex + 1];
 
       const dist =
         !isLast && !isFirst && secondPoint != null
           ? distanceFromCoordinates(firstPoint, secondPoint)
-          : null
+          : null;
 
       onReplaceVoyageLegs(
         Math.max(pointIndex - 1, 0),
         isLast ? 1 : 2,
         dist != null ? { length: parseFloat(dist.toFixed(1)) } : undefined
-      )
+      );
 
       setVoyagePoints(
-        voyagePoints.filter(oldPoint => point.key !== oldPoint.key)
-      )
+        voyagePoints.filter((oldPoint) => point.key !== oldPoint.key)
+      );
     },
     [voyagePoints, onReplaceVoyageLegs]
-  )
+  );
 
   const onMapClick = useCallback(
     (e: MapLayerMouseEvent) => {
       if (editingVoyage) {
-        const { lng, lat } = e.lngLat
+        const { lng, lat } = e.lngLat;
         if (voyagePoints.length > 0) {
-          const lastVoyagePoint = voyagePoints.slice(-1)[0]
+          const lastVoyagePoint = voyagePoints.slice(-1)[0];
           const dist = distanceFromCoordinates(
             { lat, lng },
             { ...lastVoyagePoint }
-          )
+          );
 
-          onAddVoyageLeg(parseFloat(dist.toFixed(1)))
+          onAddVoyageLeg(parseFloat(dist.toFixed(1)));
         }
-        setVoyagePoints([...voyagePoints, { lng, lat, key: `(${lat},${lng})` }])
+        setVoyagePoints([
+          ...voyagePoints,
+          { lng, lat, key: `(${lat},${lng})` },
+        ]);
       }
 
       if (isSelectingLocation) {
-        const { lng, lat } = e.lngLat
-        onSelectCoordinates?.(lat, lng)
+        const { lng, lat } = e.lngLat;
+        onSelectCoordinates?.(lat, lng);
       }
     },
     [
@@ -200,65 +203,65 @@ export default function Map() {
       isSelectingLocation,
       onSelectCoordinates,
     ]
-  )
+  );
 
   const voyageMarkers = useMemo(
     () =>
       voyagePoints?.map((point, i) => (
         <VoyageMarker
           draggable
-          onDrag={e => {
-            setVoyagePoints(old => {
-              old[i].lat = e.lngLat.lat
-              old[i].lng = e.lngLat.lng
-              return [...old]
-            })
+          onDrag={(e) => {
+            setVoyagePoints((old) => {
+              old[i].lat = e.lngLat.lat;
+              old[i].lng = e.lngLat.lng;
+              return [...old];
+            });
           }}
           editingVoyage={editingVoyage}
           key={point.key}
           longitude={point.lng}
           latitude={point.lat}
           anchor="center"
-          onClick={e => {
-            e.originalEvent.stopPropagation()
-            return removeVoyagePoint(point)
+          onClick={(e) => {
+            e.originalEvent.stopPropagation();
+            return removeVoyagePoint(point);
           }}
         ></VoyageMarker>
       )),
     [voyagePoints, removeVoyagePoint, editingVoyage]
-  )
+  );
 
   const voyageLines = useMemo(() => {
     return (
       <Source
         type="geojson"
         data={{
-          type: "Feature",
+          type: 'Feature',
           properties: {},
           geometry: {
-            type: "LineString",
-            coordinates: voyagePoints.map(point => [point.lng, point.lat]),
+            type: 'LineString',
+            coordinates: voyagePoints.map((point) => [point.lng, point.lat]),
           },
         }}
       >
         <Layer
           type="line"
-          layout={{ "line-join": "round" }}
+          layout={{ 'line-join': 'round' }}
           paint={{
-            "line-width": 3,
-            "line-color": "#90caf9",
+            'line-width': 3,
+            'line-color': '#90caf9',
           }}
         />
       </Source>
-    )
-  }, [voyagePoints])
+    );
+  }, [voyagePoints]);
 
   const popups = useMemo(() => {
     return voyagePoints.map((vp, i) => {
-      if (i < 1) return null
+      if (i < 1) return null;
 
-      const prevPoint = voyagePoints[i - 1]
-      const coord = halfwayPoint(vp, prevPoint)
+      const prevPoint = voyagePoints[i - 1];
+      const coord = halfwayPoint(vp, prevPoint);
 
       return (
         <CalculationPopup
@@ -268,15 +271,15 @@ export default function Map() {
           onSetVoyageInformation={onSetVoyageInformation}
           voyageLeg={voyageLegs[i - 1]}
         />
-      )
-    })
-  }, [voyagePoints, onSetVoyageInformation, voyageLegs])
+      );
+    });
+  }, [voyagePoints, onSetVoyageInformation, voyageLegs]);
 
-  const crossHairCursor = (editingVoyage && voyageByMap) || isSelectingLocation
+  const crossHairCursor = (editingVoyage && voyageByMap) || isSelectingLocation;
   return (
     <>
       <MapGL
-        cursor={crossHairCursor ? "crosshair" : "auto"}
+        cursor={crossHairCursor ? 'crosshair' : 'auto'}
         id="map"
         mapLib={maplibregl}
         mapStyle={VOYAGER as any}
@@ -287,7 +290,7 @@ export default function Map() {
           pitch: 0,
         }}
         onClick={onMapClick}
-        onMouseMove={e =>
+        onMouseMove={(e) =>
           setMouseCoordinates({
             lat: e.lngLat.lat,
             lng: e.lngLat.lng,
@@ -295,7 +298,7 @@ export default function Map() {
             y: e.point.y,
           })
         }
-        onMouseOut={e => setMouseCoordinates(null)}
+        onMouseOut={(e) => setMouseCoordinates(null)}
       >
         <HexTooltip
           lat={mouseCoordinates?.lat}
@@ -313,47 +316,47 @@ export default function Map() {
       {isSelectingLocation && isIndexActive(0) && <MapLocationSelection />}
       {editingVoyage && isIndexActive(2) && <VoyageMapEdit />}
     </>
-  )
+  );
 }
 
 const VoyageMarker = styled(Marker)<{ editingVoyage?: boolean }>`
   ${({ editingVoyage }) => editingVoyage && `cursor: e-resize !important;`}
-`
+`;
 
 type Point = {
-  lng: number
-  lat: number
-}
+  lng: number;
+  lat: number;
+};
 
 function distanceFromCoordinates(p1: Point, p2: Point): number {
   return distance([p1.lng, p1.lat], [p2.lng, p2.lat], {
-    units: "nauticalmiles",
-  })
+    units: 'nauticalmiles',
+  });
 }
 
 /**
  * Halfwaypoint between p1 and p2
  */
 function halfwayPoint(p1: Point, p2: Point): Point {
-  const lat1 = p1.lat * (Math.PI / 180)
-  const lat2 = p2.lat * (Math.PI / 180)
-  const lng1 = p1.lng * (Math.PI / 180)
+  const lat1 = p1.lat * (Math.PI / 180);
+  const lat2 = p2.lat * (Math.PI / 180);
+  const lng1 = p1.lng * (Math.PI / 180);
 
-  const dLon = (p2.lng - p1.lng) * (Math.PI / 180)
+  const dLon = (p2.lng - p1.lng) * (Math.PI / 180);
 
-  const Bx = Math.cos(lat2) * Math.cos(dLon)
-  const By = Math.cos(lat2) * Math.sin(dLon)
+  const Bx = Math.cos(lat2) * Math.cos(dLon);
+  const By = Math.cos(lat2) * Math.sin(dLon);
   const lat3 = Math.atan2(
     Math.sin(lat1) + Math.sin(lat2),
     Math.sqrt((Math.cos(lat1) + Bx) * (Math.cos(lat1) + Bx) + By * By)
-  )
-  const lon3 = lng1 + Math.atan2(By, Math.cos(lat1) + Bx)
+  );
+  const lon3 = lng1 + Math.atan2(By, Math.cos(lat1) + Bx);
 
-  const lat = lat3 * (180 / Math.PI)
-  const lng = lon3 * (180 / Math.PI)
+  const lat = lat3 * (180 / Math.PI);
+  const lng = lon3 * (180 / Math.PI);
 
   return {
     lat,
     lng,
-  }
+  };
 }
