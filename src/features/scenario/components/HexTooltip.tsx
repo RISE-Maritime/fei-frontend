@@ -32,7 +32,7 @@ export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
   setSelectedHex(entry);
 
   return (
-    <Popup style={{ left: x + 20, top: y + 20 }}>
+    <Popup x={x} y={y}>
       <Row>
         <Label>{t('scenario.energy')}:</Label>
         <Text>
@@ -49,14 +49,16 @@ export default function HexTooltip({ lat, lng, x, y, setSelectedHex }: Props) {
   );
 }
 
-const Popup = styled.div`
+const Popup = styled.div<{ x: number; y: number }>`
   position: absolute;
-  padding: ${({ theme }) => theme.spacing.xxs} ${({ theme }) =>
-  theme.spacing.xs};
+  padding: ${({ theme }) => theme.spacing.xxs}
+    ${({ theme }) => theme.spacing.xs};
   background-color: ${({ theme }) => theme.colors.greyDark};
-  color: ${({ theme }) => theme.colors.white}
+  color: ${({ theme }) => theme.colors.white};
   z-index: ${({ theme }) => theme.zIndex.popover};
-  pointer-events: none
+  pointer-events: none;
+  left: ${({ x }) => x + 20}px;
+  top: ${({ y }) => y + 20}px;
 `;
 
 const Row = styled.div`
