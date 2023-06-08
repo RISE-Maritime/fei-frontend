@@ -4,7 +4,7 @@ import React, {
   useContext,
   useMemo,
   useState,
-} from "react";
+} from 'react';
 import MapGL, {
   GeolocateControl,
   Layer,
@@ -12,28 +12,28 @@ import MapGL, {
   Marker,
   Source,
   useMap,
-} from "react-map-gl";
-import VOYAGER from "./voyager.json";
+} from 'react-map-gl';
+import VOYAGER from './voyager.json';
 
-import maplibregl from "maplibre-gl"; // ! is important here
+import maplibregl from 'maplibre-gl'; // ! is important here
 // import maplibreglWorker from "maplibre-gl/dist/maplibre-gl-csp-worker";
 
-import InfrastructurePin from "./InfrastructurePin";
-import { useRecoilValue } from "recoil";
-import { infrastructureState } from "../../recoil/atoms";
-import { CalculationContext } from "../../features/calculation/contexts/CalculationHandler";
-import CalculationPopup from "./CalculationPopup";
-import useInstallationSelection from "../../features/infrastructure/useInstallationSelection";
-import useFilter from "../../features/infrastructure/useFilter";
-import useActiveFunctions from "../Sidemenu/useActiveFunctions";
-import VoyageMapEdit from "../../features/calculation/Components/VoyageMapEdit";
-import styled from "styled-components/macro";
-import distance from "@turf/distance";
-import { useHeatmapLayer } from "../../features/scenario/hooks/map";
-import HexTooltip from "../../features/scenario/components/HexTooltip";
-import { Entry } from "../../features/scenario/hooks/useScenarioData";
-import { LocationSelectionContext } from "../SubmissionForm/contexts/LocationSelectionHandler";
-import MapLocationSelection from "../SubmissionForm/MapLocationSelection";
+import InfrastructurePin from './InfrastructurePin';
+import { useRecoilValue } from 'recoil';
+import { infrastructureState } from '../../recoil/atoms';
+import { CalculationContext } from '../../features/calculation/contexts/CalculationHandler';
+import CalculationPopup from './CalculationPopup';
+import useInstallationSelection from '../../features/infrastructure/useInstallationSelection';
+import useFilter from '../../features/infrastructure/useFilter';
+import useActiveFunctions from '../Sidemenu/useActiveFunctions';
+import VoyageMapEdit from '../../features/calculation/Components/VoyageMapEdit';
+import styled from 'styled-components/macro';
+import distance from '@turf/distance';
+import { useHeatmapLayer } from '../../features/scenario/hooks/map';
+import HexTooltip from '../../features/scenario/components/HexTooltip';
+import { H3CellAggregation } from '../../features/scenario/hooks/useScenarioData';
+import { LocationSelectionContext } from '../SubmissionForm/contexts/LocationSelectionHandler';
+import MapLocationSelection from '../SubmissionForm/MapLocationSelection';
 
 type VoyagePoint = {
   key: string;
@@ -59,9 +59,8 @@ export default function Map() {
   const showScenario = isIndexActive(1);
   const [mouseCoordinates, setMouseCoordinates] =
     useState<MouseCoordinates | null>(null);
-  const [selectedScenarioHex, setSelectedScenarioHex] = useState<Entry | null>(
-    null
-  );
+  const [selectedScenarioHex, setSelectedScenarioHex] =
+    useState<H3CellAggregation | null>(null);
 
   const heatmapLayer = useHeatmapLayer(selectedScenarioHex);
 
@@ -109,7 +108,7 @@ export default function Map() {
               (infra) =>
                 !isAnyFilterActive() ||
                 isFilterActive(
-                  `${infra.subtype.replace(" ", "")}${infra.type}` as any
+                  `${infra.subtype.replace(' ', '')}${infra.type}` as any
                 )
             )
             .filter(
@@ -237,20 +236,20 @@ export default function Map() {
       <Source
         type="geojson"
         data={{
-          type: "Feature",
+          type: 'Feature',
           properties: {},
           geometry: {
-            type: "LineString",
+            type: 'LineString',
             coordinates: voyagePoints.map((point) => [point.lng, point.lat]),
           },
         }}
       >
         <Layer
           type="line"
-          layout={{ "line-join": "round" }}
+          layout={{ 'line-join': 'round' }}
           paint={{
-            "line-width": 3,
-            "line-color": "#90caf9",
+            'line-width': 3,
+            'line-color': '#90caf9',
           }}
         />
       </Source>
@@ -280,7 +279,7 @@ export default function Map() {
   return (
     <>
       <MapGL
-        cursor={crossHairCursor ? "crosshair" : "auto"}
+        cursor={crossHairCursor ? 'crosshair' : 'auto'}
         id="map"
         mapLib={maplibregl}
         mapStyle={VOYAGER as any}
@@ -331,7 +330,7 @@ type Point = {
 
 function distanceFromCoordinates(p1: Point, p2: Point): number {
   return distance([p1.lng, p1.lat], [p2.lng, p2.lat], {
-    units: "nauticalmiles",
+    units: 'nauticalmiles',
   });
 }
 

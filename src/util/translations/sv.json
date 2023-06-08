@@ -226,12 +226,27 @@
     "website": "Websida",
     "websiteHeading": "Hemsida för mer information"
   },
+  "locale": "sv-SE",
   "scenario": {
+    "energy": "Energi",
+    "loading": "Laddar...",
+    "pastMonths_one": "Visar data från föregående månad",
+    "pastMonths_other": "Visar data från föregående {{count}} månader",
     "scenarios": {
       "accSpeed": "Ackumulerad fart",
       "emissions": "Utsläpp"
     },
-    "total": "Totalt"
+    "shipCategories": {
+      "all": "Alla",
+      "generalCargo": "General cargo",
+      "highSpeedCrafts": "High speed crafts",
+      "misc": "Övrigt",
+      "passenger": "Passenger",
+      "specialCrafts": "Special",
+      "tanker": "Tanker"
+    },
+    "shipCategoriesLabel": "Filtrera på fartygstyp",
+    "totalEnergy": "Total energianvändning"
   },
   "search": {
     "filter": "Filtrera",

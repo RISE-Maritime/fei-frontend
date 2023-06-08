@@ -1,33 +1,33 @@
-import React, { Suspense, useRef } from "react";
-import styled from "styled-components/macro";
-import { useQuery } from "@tanstack/react-query";
-import "maplibre-gl/dist/maplibre-gl.css";
-import { useSetRecoilState } from "recoil";
-import { infrastructureState } from "../recoil/atoms";
-import { MapProvider } from "react-map-gl";
-import CalculationHandler from "../features/calculation/contexts/CalculationHandler";
-import CalculationResult from "../features/calculation/Components/CalculationResult";
-import useActiveFunctions from "./Sidemenu/useActiveFunctions";
-import LocationSelectionHandler from "./SubmissionForm/contexts/LocationSelectionHandler";
-import { useTranslation } from "react-i18next";
-import Version from "./Sidemenu/Version";
-import CalculationNameHandler from "../features/calculation/contexts/CalculationNameHandler";
+import React, { Suspense, useRef } from 'react';
+import styled from 'styled-components/macro';
+import { useQuery } from '@tanstack/react-query';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { useSetRecoilState } from 'recoil';
+import { infrastructureState } from '../recoil/atoms';
+import { MapProvider } from 'react-map-gl';
+import CalculationHandler from '../features/calculation/contexts/CalculationHandler';
+import CalculationResult from '../features/calculation/Components/CalculationResult';
+import useActiveFunctions from './Sidemenu/useActiveFunctions';
+import LocationSelectionHandler from './SubmissionForm/contexts/LocationSelectionHandler';
+import { useTranslation } from 'react-i18next';
+import Version from './Sidemenu/Version';
+import CalculationNameHandler from '../features/calculation/contexts/CalculationNameHandler';
 
-const LazyMap = React.lazy(() => import("./Map"));
-const LazyMenu = React.lazy(() => import("./Sidemenu"));
+const LazyMap = React.lazy(() => import('./Map'));
+const LazyMenu = React.lazy(() => import('./Sidemenu'));
 
 const LandingPage = () => {
   const containerRef = useRef(null);
   const setInfrastructure = useSetRecoilState(infrastructureState);
-  const { isError, data, error } = useQuery(["all_infrastructure"], () =>
-    fetch("/api/approved_infrastructure").then((res) => res.json())
+  const { isError, data, error } = useQuery(['all_infrastructure'], () =>
+    fetch('/api/approved_infrastructure').then((res) => res.json())
   );
   const { isIndexActive } = useActiveFunctions();
 
   const { t } = useTranslation();
 
   React.useEffect(() => {
-    document.title = t("general.projectName");
+    document.title = t('general.projectName');
   }, [t]);
 
   React.useEffect(() => {
