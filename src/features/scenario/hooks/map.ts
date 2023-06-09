@@ -4,8 +4,11 @@ import hexRgb from 'hex-rgb';
 import useScenarioData, { H3CellAggregation } from './useScenarioData';
 import { useCallback, useEffect, useRef } from 'react';
 import useSelectShipCategory from './useSelectShipCategory';
+import { da } from 'date-fns/locale';
 
 const MAX_ALPHA = 200;
+
+type ObjectInfo = { index: number; data: H3CellAggregation[] };
 
 export const useHeatmapLayer = (
   selectedCellAggregation: H3CellAggregation | null | undefined
@@ -15,11 +18,11 @@ export const useHeatmapLayer = (
   const selectedTypeOfShipAndCargoType = getSelectedShipCategory();
 
   const getFillColor = useCallback(
-    (d: any) => {
-      const maxValue = data?.maxEnergy || 1;
+    (d: any, objectInfo: any) => {
+      const maxValue = data?.maxEnergy ?? 1;
 
       // Type seems to be wrong
-      const value = d.__source.object.energy || 0;
+      const value = data?.h3cells[objectInfo.index].energy ?? 0;
       const fraction = value / maxValue;
       const alpha = MAX_ALPHA - MAX_ALPHA * Math.pow(fraction - 1, 2);
 
@@ -29,10 +32,11 @@ export const useHeatmapLayer = (
   );
 
   const getLineWidth = useCallback(
-    (d: any) => {
+    (d: any, objectInfo: any) => {
       if (
         selectedCellAggregation &&
-        selectedCellAggregation?.h3cell[0] === d.__source.object.h3cell[0]
+        selectedCellAggregation?.h3cell[0] ===
+          objectInfo.data[objectInfo.index].h3cell[0]
       ) {
         return 5;
       }
