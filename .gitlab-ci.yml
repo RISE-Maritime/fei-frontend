@@ -10,11 +10,11 @@ build:
       alias: docker
   variables:
     DOCKER_HOST: tcp://docker:2375/
-    DOCKER_TLS_CERTDIR: ""
+    DOCKER_TLS_CERTDIR: ''
   script:
     - IMAGE_TAG="$CI_REGISTRY_IMAGE"
     # Not the best way of finding version but it works :D (förlåt Johan)
-    - CURRENT_VERSION=`cat src/components/Sidemenu/Version.tsx | grep -oE '[0-99]\.[0-99]\.[0-99]'`
+    - CURRENT_VERSION=`cat src/components/Sidemenu/Version.tsx | grep -oE '[0-99]*\.[0-99]*\.[0-99]*'`
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
     - docker build -t "$IMAGE_TAG:$CURRENT_VERSION" .
     - docker push "$IMAGE_TAG:$CURRENT_VERSION"
