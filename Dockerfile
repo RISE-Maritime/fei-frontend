@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.2
-FROM node:14 AS builder
+FROM node:20 AS builder
 
 # Build the frontend application
 WORKDIR /.
