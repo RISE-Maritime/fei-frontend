@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1.2
-FROM node:14 as builder
+FROM node:14 AS builder
 
 # Build the frontend application
 WORKDIR /.
 COPY package.json .
+COPY package-lock.json .
 COPY src ./src
 COPY tsconfig.json .
 COPY public ./public
