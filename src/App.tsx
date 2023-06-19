@@ -30,7 +30,7 @@ const App = () => (
       <ThemeProvider theme={theme}>
         <BrowserRouter>
           <Routes>
-            <Route caseSensitive path="/admin" element={<LazyReactAdmin />} />
+            <Route path="/admin/*" element={<LazyReactAdmin />} />
             <Route
               path="/*"
               element={
