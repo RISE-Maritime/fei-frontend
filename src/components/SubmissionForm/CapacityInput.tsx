@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "../../common/buttons";
 import { Grid } from "../../common/containers";
-import { Input, RadioGroup } from "../../common/input";
+import { Input } from "../../common/input";
 import Label from "../../common/input/Label";
 import { InfrastructureSubmission } from "./SubmissionForm";
+import { unitForInstallationType } from "../../util/unitForInstallationType";
 
 type Props = {
   capacity?: number;
@@ -14,14 +14,6 @@ type Props = {
 
 const CapacityInput = (props: Props) => {
   const { t } = useTranslation();
-
-  const labelForType = {
-    electricity: props.subtype === "vessel" ? "MWh" : "MW",
-    hydrogen:
-      props.subtype === "vessel"
-        ? "kgH2"
-        : t("infrastructure.hydrogenCapacityPerDay"),
-  };
 
   const tooltipForType = {
     electricity:
@@ -41,7 +33,9 @@ const CapacityInput = (props: Props) => {
         tooltip={props.type && tooltipForType[props.type]}
       >
         <Input
-          unit={props.type && labelForType[props.type]}
+          unit={
+            props.type && unitForInstallationType(props.type, props.subtype, t)
+          }
           type="number"
           value={props.capacity ?? ""}
           onChange={(event) =>
