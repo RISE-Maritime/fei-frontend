@@ -21,6 +21,7 @@ import {
   minLength,
   maxLength,
   useTranslate,
+  EmailField,
 } from "react-admin";
 import { useWatch } from "react-hook-form";
 import { Chip } from "@mui/material";
@@ -80,6 +81,7 @@ export const InfrastructureList = (props) => (
     <Datagrid rowClick="edit">
       <TextField source="id" />
       <TextField source="name" />
+      <BooleanField source="approved" />
       <NumberField source="capacity" />
       <BooleanField source="operational" />
       <BooleanField source="public" />
@@ -91,7 +93,9 @@ export const InfrastructureList = (props) => (
       <UrlField source="website" />
       <TextField source="created" />
       <TextField source="updated" />
-      <BooleanField source="approved" />
+      <TextField source="contact_name" />
+      <EmailField source="contact_email" />
+      <BooleanField source="gdpr_accept" />
     </Datagrid>
   </List>
 );

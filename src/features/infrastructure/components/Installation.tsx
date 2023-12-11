@@ -20,6 +20,7 @@ import { Icon } from "../../../common/components";
 import { SizeOptions } from "../../../theme";
 import { InfrastructureInstallation } from "../../../recoil/atoms";
 import { Flex } from "../../../common/containers";
+import { unitForInstallationType } from "../../../util/unitForInstallationType";
 
 const ICONS = {
   liquid: faDroplet,
@@ -61,6 +62,8 @@ const Installation: React.FC<Props> = (props) => {
     "land currentelectricity": t("typesubtype.landcurrentelectricity"),
   };
 
+  const unitLabel = unitForInstallationType(props.type, props.subtype, t);
+
   const expandedInfo: Value[] = [
     {
       values: [
@@ -82,7 +85,7 @@ const Installation: React.FC<Props> = (props) => {
           icon: faBatteryEmpty,
           iconSize: "sm",
           label: t("infrastructure.capacity"),
-          value: props.capacity ? props.capacity : null,
+          value: props.capacity ? `${props.capacity} ${unitLabel}` : null,
         },
       ],
     },

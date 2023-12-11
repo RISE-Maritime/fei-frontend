@@ -224,7 +224,12 @@
     "type": "Typ",
     "typeHeading": "Till vilken kategori tillhör infrastukturen?",
     "website": "Websida",
-    "websiteHeading": "Hemsida för mer information"
+    "websiteHeading": "Hemsida för mer information",
+    "contactHeading": "Kontaktperson",
+    "contactName": "Namn",
+    "contactEmail": "E-post",
+    "gdprCheckbox": "Jag accepterar att personuppgifterna lagras",
+    "gdprExplanation": "Kontaktuppgifter kommer ej spridas, utan endast användas av administratör för frågor rörande de inlämnade uppgifterna"
   },
   "locale": "sv-SE",
   "scenario": {

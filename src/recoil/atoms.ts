@@ -11,7 +11,7 @@ export type InfrastructureInstallation = {
   operational: boolean;
   operational_from_year: number;
   public: boolean;
-  subtype: "liquid" | "compressed" | "charging" | "land current";
+  subtype: "liquid" | "compressed" | "charging" | "land current" | "vessel";
   telephone: string;
   type: "hydrogen" | "electricity";
   website: string;

@@ -225,7 +225,12 @@
     "type": "Type",
     "typeHeading": "Which category does the infrastructure belong to?",
     "website": "Website",
-    "websiteHeading": "Website for more information"
+    "websiteHeading": "Website for more information",
+    "contactHeading": "Contact",
+    "contactName": "Name",
+    "contactEmail": "Email",
+    "gdprCheckbox": "I accept the storage of this data",
+    "gdprExplanation": "Contact information will not be disseminated, but only used by the administrator for questions regarding the submitted information"
   },
   "locale": "en-UK",
   "scenario": {
