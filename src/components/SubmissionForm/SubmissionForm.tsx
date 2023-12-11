@@ -17,6 +17,9 @@ import styled from "styled-components/macro";
 import { LocationSelectionContext } from "./contexts/LocationSelectionHandler";
 import NameInput from "./NameInput";
 import Section from "./Section";
+import { Checkbox, Input } from "../../common/input";
+import { Flex, Grid } from "../../common/containers";
+import Label from "../../common/input/Label";
 
 export type InfrastructureSubmission = {
   name: string;
@@ -25,6 +28,9 @@ export type InfrastructureSubmission = {
   longitude: number;
   operationalFromYear: number;
   website: string;
+  contactName: string;
+  contactEmail: string;
+  gdprAccept: boolean | "indeterminate";
   operational: boolean;
   public: "yes" | "no";
   type: "hydrogen" | "electricity";
@@ -42,6 +48,9 @@ const initialState = {
   website: "",
   type: undefined,
   subtype: undefined,
+  contactName: "",
+  contactEmail: "",
+  gdprAccept: undefined,
 };
 
 const SubmissionForm = () => {
@@ -60,6 +69,7 @@ const SubmissionForm = () => {
     error,
     reset: resetMutation,
   } = useMutation((data: InfrastructureSubmission) => {
+    console.log(data);
     return fetch("/api/infrastructure", {
       method: "POST",
       body: JSON.stringify(humps.decamelizeKeys(data)),
@@ -174,6 +184,42 @@ const SubmissionForm = () => {
                 onWebsiteChanged={(website) => setData({ ...data, website })}
               />
             </Section>
+            <Section step={9} header={t("infrastructure.contactHeading")}>
+              <Grid gap="lg" columnsTemplate="1fr 1fr 1fr">
+                <Label label={t("infrastructure.contactName")}>
+                  <Input
+                    type="text"
+                    value={data.contactName}
+                    onChange={(e) =>
+                      setData({ ...data, contactName: e.target.value })
+                    }
+                  />
+                </Label>
+                <Label label={t("infrastructure.contactEmail")}>
+                  <Input
+                    type="text"
+                    value={data.contactEmail}
+                    onChange={(e) =>
+                      setData({ ...data, contactEmail: e.target.value })
+                    }
+                  />
+                </Label>
+              </Grid>
+              <Grid gap="lg" columnsTemplate="1fr">
+                <GdprWrapper column gap="sm">
+                  <Checkbox
+                    id="gdpr_accept"
+                    onCheckedChange={(checked) =>
+                      setData({ ...data, gdprAccept: checked })
+                    }
+                    checked={data.gdprAccept === true}
+                    label={t("infrastructure.gdprCheckbox")}
+                  />
+                  <p>{t("infrastructure.gdprExplanation")}</p>
+                </GdprWrapper>
+              </Grid>
+            </Section>
+
             <ButtonWrapper>
               <Button
                 variant="cancel"
@@ -208,6 +254,10 @@ const ButtonWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   margin-top: ${({ theme }) => theme.spacing.lg};
+`;
+
+const GdprWrapper = styled(Flex)`
+  padding-top: ${({ theme }) => theme.spacing.sm};
 `;
 
 export default SubmissionForm;
