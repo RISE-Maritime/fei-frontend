@@ -184,6 +184,7 @@ const SubmissionForm = () => {
               />
             </Section>
             <Section step={9} header={t('infrastructure.contactHeading')}>
+              <p>{t('infrastructure.gdprExplanation')}</p>
               <Grid gap="lg" columnsTemplate="1fr 1fr 1fr">
                 <Label label={t('infrastructure.contactName')}>
                   <Input
@@ -214,7 +215,6 @@ const SubmissionForm = () => {
                     checked={data.gdprAccept === true}
                     label={t('infrastructure.gdprCheckbox')}
                   />
-                  <p>{t('infrastructure.gdprExplanation')}</p>
                 </GdprWrapper>
               </Grid>
             </Section>

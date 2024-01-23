@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from "react";
-import styled from "styled-components/macro";
+import React, { useEffect, useRef } from 'react';
+import styled from 'styled-components/macro';
 import {
   faAtom,
   faDroplet,
@@ -10,22 +10,22 @@ import {
   faPlug,
   faChargingStation,
   faShip,
-} from "@fortawesome/free-solid-svg-icons";
+} from '@fortawesome/free-solid-svg-icons';
 import {
   faCalendarCheck,
   faCircleCheck,
-} from "@fortawesome/free-regular-svg-icons";
-import { useTranslation } from "react-i18next";
-import { Icon } from "../../../common/components";
-import { SizeOptions } from "../../../theme";
-import { InfrastructureInstallation } from "../../../recoil/atoms";
-import { Flex } from "../../../common/containers";
-import { unitForInstallationType } from "../../../util/unitForInstallationType";
+} from '@fortawesome/free-regular-svg-icons';
+import { useTranslation } from 'react-i18next';
+import { Icon } from '../../../common/components';
+import { SizeOptions } from '../../../theme';
+import { InfrastructureInstallation } from '../../../recoil/atoms';
+import { Flex } from '../../../common/containers';
+import { unitForInstallationType } from '../../../util/unitForInstallationType';
 
 const ICONS = {
   liquid: faDroplet,
   compressed: faAtom,
-  "land current": faPlug,
+  'land current': faPlug,
   charging: faChargingStation,
   vessel: faShip,
 };
@@ -51,15 +51,15 @@ const Installation: React.FC<Props> = (props) => {
 
   useEffect(() => {
     if (props.selected) {
-      ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, [props.selected]);
 
   const translations: { [key: string]: string } = {
-    liquidhydrogen: t("typesubtype.liquidhydrogen"),
-    compressedhydrogen: t("typesubtype.compressedhydrogen"),
-    chargingelectricity: t("typesubtype.chargingelectricity"),
-    "land currentelectricity": t("typesubtype.landcurrentelectricity"),
+    liquidhydrogen: t('typesubtype.liquidhydrogen'),
+    compressedhydrogen: t('typesubtype.compressedhydrogen'),
+    chargingelectricity: t('typesubtype.chargingelectricity'),
+    'land currentelectricity': t('typesubtype.landcurrentelectricity'),
   };
 
   const unitLabel = unitForInstallationType(props.type, props.subtype, t);
@@ -69,23 +69,29 @@ const Installation: React.FC<Props> = (props) => {
       values: [
         {
           icon: faCircleCheck,
-          iconSize: "sm",
-          label: t("infrastructure.operational"),
-          value: props.operational ? t("general.yes") : t("general.no"),
+          iconSize: 'sm',
+          label: t('infrastructure.operational'),
+          value: props.operational ? t('general.yes') : t('general.no'),
         },
         {
           icon: faCalendarCheck,
-          iconSize: "sm",
-          label: t("infrastructure.operationalFrom"),
+          iconSize: 'sm',
+          label: t('infrastructure.operationalFrom'),
           value: props.operational_from_year
             ? props.operational_from_year
             : null,
         },
         {
           icon: faBatteryEmpty,
-          iconSize: "sm",
-          label: t("infrastructure.capacity"),
-          value: props.capacity ? `${props.capacity} ${unitLabel}` : null,
+          iconSize: 'sm',
+          label: t('infrastructure.capacity'),
+          value: props.capacity
+            ? `${
+                Number.isInteger(props.capacity)
+                  ? props.capacity
+                  : props.capacity.toFixed(1)
+              } ${unitLabel}`
+            : null,
         },
       ],
     },
@@ -93,7 +99,7 @@ const Installation: React.FC<Props> = (props) => {
       values: [
         {
           icon: faUpRightFromSquare,
-          iconSize: "sm",
+          iconSize: 'sm',
           label: null,
           value: props.website ? (
             <ExternalLink
@@ -176,7 +182,7 @@ const Container = styled.li<{ open: boolean }>`
   display: flex;
   flex-direction: column;
   border: 1px solid
-    ${({ open, theme }) => (open ? theme.colors.primary : "#c8c8c8")}; // TODO: ta från tema
+    ${({ open, theme }) => (open ? theme.colors.primary : '#c8c8c8')}; // TODO: ta från tema
   transition: height 5s ease-in-out;
 
   ${({ open }) =>
