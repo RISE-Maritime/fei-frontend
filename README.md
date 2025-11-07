@@ -1,44 +1,20 @@
-# fei
+# Future Energy Infrastructure - FRONTEND
 
-Future Energy Infrastructure
+## Development
 
-# Develop
-
-Open three terminals:
-
-1. Run `uvicorn backend.main:app --reload --port 8000`
-
-## Develop
-
-1. Install the python requirements in a virtual environment:
+1. Install the dependencies
 
 ```cmd
-
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt -r requirements_dev.txt
-
-# with Conda
-conda create -n cn-auth python=3.8
-conda activate cn-auth
-pip install -r requirements.txt -r requirements_dev.txt
+npm install
 ```
 
-2. Install the frontend dependencies:
-
-```cmd
-npm install frontend
-```
-
-3. Start the React server.
+2. Start the React server.
 
 ```cmd
 npm start
 ```
 
-The API's documentation is available at `http://localhost/api/docs`
-
---- Translations
+## Translations
 
 Translations are stored in
 
@@ -57,10 +33,10 @@ const { t } = useTranslation();
 // code completion should work (ctrl+space)
 
 // straight up use
-const header = t("mainPanel.header");
+const header = t('mainPanel.header');
 
 // use with a default
-const header2 = t("mainPanel.header", "Det här är min rubrik");
+const header2 = t('mainPanel.header', 'Det här är min rubrik');
 ```
 
 New translations can be manually added in the .json files for each language, but can also be extracted
